@@ -349,15 +349,15 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
   else if(kind==='write'){const Wr=M.write,prev=S.writing[id];
     stage.innerHTML=`<div class="card"><p class="eyebrow">Writing · ${esc(Wr.type||'')}</p><h2>${esc(Wr.title||'Schrijfopdracht')}</h2><div class="task">${md(Wr.task)}</div>${Wr.en?`<p class="small mut">${esc(Wr.en)}</p>`:''}
       ${Wr.useful?`<details class="useful"><summary>Useful phrases</summary><ul>${Wr.useful.map(u=>'<li>'+esc(u)+'</li>').join('')}</ul></details>`:''}
+      <div id="chk" class="chkbox"><h3>Check your own text</h3><p class="small mut">Your text should do all of this. Keep the list in mind while you write, then tick each point.</p><ul class="checks">${Wr.check.map((c,k)=>`<li><label><input type="checkbox" data-k="${k}"> ${md(c).replace(/^<p>|<\/p>$/g,'')}</label></li>`).join('')}</ul><p class="small mut" id="chkn" hidden>Something missing? Fix it now, then compare with a model answer.</p></div>
       <textarea id="wt" rows="9" lang="nl" spellcheck="false" placeholder="Schrijf hier…">${esc(prev?prev.text:'')}</textarea><p class="small mut"><span id="wc">0</span> words · aim for ${Wr.min}–${Wr.max}. Write first, look things up after.</p>
-      <div id="chk" hidden><h3>Check your own text</h3><ul class="checks">${Wr.check.map((c,k)=>`<li><label><input type="checkbox" data-k="${k}"> ${md(c).replace(/^<p>|<\/p>$/g,'')}</label></li>`).join('')}</ul><p class="small mut">Fix what you can, then compare with a model answer.</p></div>
       <div id="mdl" hidden><h3>Model answer</h3><div class="model">${md(Wr.model)}</div><p class="small">Your text is saved and synced. When Claude builds a new module from your synced progress, that module opens with personal feedback on it. Want feedback right now? <button class="linkbtn" type="button" id="cp">Copy a feedback request</button> and paste it into Claude.</p></div></div>`;
     const ta=$('#wt'),wc=()=>{const n=(ta.value.match(/\S+/g)||[]).length;const el=$('#wc');if(el)el.textContent=n;return n};wc();
     const store=()=>{S.writing[id]={ts:Date.now(),task:Wr.task,text:ta.value,words:wc()};save()};
     let t;ta.addEventListener('input',()=>{wc();clearTimeout(t);t=setTimeout(store,800)});
-    let phase=prev&&prev.text?1:0;const adv=()=>{if(phase===0){if(wc()<Math.min(10,Wr.min)){ta.focus();return}store();$('#chk').hidden=false;phase=1;setAct('Compare with a model',adv,true);$('#chk').scrollIntoView({behavior:'smooth'})}
-      else if(phase===1){store();$('#chk').hidden=false;$('#mdl').hidden=false;phase=2;setAct(nxl,nxt,true);$('#mdl').scrollIntoView({behavior:'smooth'})}};
-    if(phase===1){$('#chk').hidden=false;setAct('Compare with a model',adv,true)}else setAct('I\'m done writing',adv);
+    let phase=prev&&prev.text?1:0;const adv=()=>{if(phase===0){if(wc()<Math.min(10,Wr.min)){ta.focus();return}store();$('#chkn').hidden=false;phase=1;setAct('Compare with a model',adv,true);$('#chk').scrollIntoView({behavior:'smooth'})}
+      else if(phase===1){store();$('#mdl').hidden=false;phase=2;setAct(nxl,nxt,true);$('#mdl').scrollIntoView({behavior:'smooth'})}};
+    if(phase===1){$('#chkn').hidden=false;setAct('Compare with a model',adv,true)}else setAct('I\'m done writing',adv);
     stage.addEventListener('click',e=>{if(e.target.id!=='cp')return;const p=`Ik leer Nederlands (A2 → B1). Wil je mijn tekst corrigeren? Geef per fout: wat ik schreef, de verbeterde versie, en een korte uitleg in het Engels. Geef daarna een verbeterde versie van de hele tekst en een schatting van het niveau (A2/B1/B2).\n\nOpdracht: ${Wr.task}\n\nMijn tekst:\n${ta.value}`;
       (navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(()=>{e.target.textContent='Copied ✓'}).catch(()=>{ta.select()})})}
   else if(kind==='speak'){const Sp=M.speak;const lines=Sp.lines;
