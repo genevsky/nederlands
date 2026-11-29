@@ -72,6 +72,7 @@ def tense_check(m, where):
         items += m["practice"] + m.get("review", [])
     else:
         items += m["gram"]["items"] + m["gram"].get("check", []) + m["gram"].get("review", []) + m.get("personal", [])
+    items += tense_items(m)
     past = set().union(*GATE_FORMS.values())
     for it in items:
         q = it.get("q", "")
@@ -83,6 +84,13 @@ def tense_check(m, where):
             w = ans.lower().strip(" .")
             if w in past or (len(w) > 4 and re.fullmatch(r"[a-zà-ÿ]+(te|de|ten|den)", w) and w[:-2] != h.group(1)[:-2]) or re.fullmatch(r"ge[a-zà-ÿ]+[dt]|[a-zà-ÿ]+ge[a-zà-ÿ]+[dt]", w):
                 raise Bad(f"{where}: {q[-50:]!r} asks for {ans!r} but the hint doesn't say the tense; write '({h.group(1)}, past)' or '({h.group(1)}, participle)'")
+
+
+TENSE_PRE = {"perfectum": "tp", "imperfectum": "ti"}
+
+
+def tense_items(m):
+    return [it for k in TENSE_PRE for it in (m.get("tenses") or {}).get(k, [])]
 
 
 def hint_check(it, where):
@@ -120,8 +128,10 @@ def gate_check(m, mid):
             check(produced(c["items"]), self_, f"chunks[{k}]")
         check(produced(m["practice"]), self_, "practice")
         check(produced(m.get("review")), self_, "review")
+        check(produced(tense_items(m)), self_, "tenses")
         check([w["nl"] for w in m["words"] + m.get("preps", [])] + [w.get("cz", "") for w in m["words"] + m.get("preps", [])], self_, "words")
     else:
+        check(produced(tense_items(m)), self_, "tenses")
         need(m.get("flow") == 2, "modules from now on need \"flow\": 2 (grammar explained before it is practised)")
         need(2 <= len(m["gram"].get("check", [])) <= 4, "gram.check: 2–4 easy items after the explanation")
         check(produced(m["gram"]["check"]) + produced(m["gram"]["items"]) + produced(m["gram"].get("review")), self_, "gram")
@@ -228,6 +238,15 @@ def validate(m, mid):
     for k, it in enumerate(G["items"] + G.get("check", []) + G.get("review", []) + m.get("personal", [])):
         hint_check(it, f"{mid} gram/personal item {k}")
     check_items(m.get("personal", []), "personal")
+    T = m.get("tenses") or {}
+    need(set(T) <= set(TENSE_PRE), f"tenses: use the keys {sorted(TENSE_PRE)}")
+    if int(re.sub(r"\D", "", mid) or 0) >= 8:  # Alex, 2026-11-29: the past tenses must keep coming back
+        for k in TENSE_PRE:
+            need(3 <= len(T.get(k, [])) <= 6, f"tenses.{k}: 3–6 new self-contained items for the daily past-tense strand")
+    for k in TENSE_PRE:
+        check_items(T.get(k, []), f"tenses.{k}")
+        for i, it in enumerate(T.get(k, [])):
+            hint_check(it, f"{mid} tenses.{k}[{i}]")
     Wr = m["write"]
     need(all(Wr.get(k) for k in ("task", "min", "max", "check", "model")), "write: needs task, min, max, check, model")
     Sp = m["speak"]
@@ -380,6 +399,32 @@ def gram_pools(ready):
     return out
 
 
+# Strands: grammar that must come back in EVERY daily review, not only when its topic is due (Alex, 2026-11-29:
+# "the review doesn't bring back the perfectum or the past tense"). Each review asks one item per strand,
+# from all finished sessions listed here, preferring items missed before. A later session joins a strand
+# with "strand": "<name>" (module: inside "gram"; lesson: top level), e.g. l03 and l05 → imperfectum / perfectum.
+STRANDS = {
+    "perfectum": ("Perfectum (heb/ben + participle)", ["m02"]),
+    "imperfectum": ("Imperfectum (past tense)", ["m05", "l01", "m06"]),
+}
+
+
+def strand_pools(ready, gp):
+    out = {k: {"t": t, "ids": []} for k, (t, _) in STRANDS.items()}
+    for mid in ready:
+        m = json.load(open(os.path.join(CONTENT, mid + ".json"), encoding="utf-8"))
+        names = [k for k, (_, ids) in STRANDS.items() if mid in ids]
+        st = m.get("strand") or (m.get("gram") or {}).get("strand")
+        if st:
+            need(st in STRANDS, f"{mid}: unknown strand {st!r}; use {sorted(STRANDS)}")
+            names.append(st)
+        for k in set(names):
+            out[k]["ids"] += gp[mid]["ids"]
+        for k, pre in TENSE_PRE.items():
+            out[k]["ids"] += [f"{mid}.{pre}.{i}" for i in range(len((m.get("tenses") or {}).get(k, [])))]
+    return out
+
+
 def word_forms(ready):
     """word -> the form its gap asks for; cards already in the review pick it up by word."""
     out = {}
@@ -404,9 +449,11 @@ def item_index(ready):
             groups += [(f"{mid}.c{k}.", c["items"]) for k, c in enumerate(m["chunks"])]
             groups.append((f"{mid}.g.", m["practice"]))
             groups.append((f"{mid}.gr.", m.get("review", [])))
+            groups += [(f"{mid}.{pre}.", (m.get("tenses") or {}).get(k, [])) for k, pre in TENSE_PRE.items()]
         else:
             groups += [(f"{mid}.g.", m["gram"]["items"]), (f"{mid}.c.", m["gram"].get("check", [])),
                        (f"{mid}.gr.", m["gram"].get("review", [])), (f"{mid}.p.", m.get("personal", [])), (f"{mid}.r.", m["read"]["qs"]), (f"{mid}.l.", m["listen"]["qs"])]
+            groups += [(f"{mid}.{pre}.", (m.get("tenses") or {}).get(k, [])) for k, pre in TENSE_PRE.items()]
         for pre, items in groups:
             for k, it in enumerate(items):
                 idx[pre + str(k)] = {f: it[f] for f in keep if f in it}
@@ -446,7 +493,9 @@ def main():
         f.write("/* the form a word's gap asks for (past, participle, plural…), for cards already in the review */\n")
         f.write("window.NL_WF=%s;\n" % json.dumps(word_forms(ready), ensure_ascii=False, separators=(",", ":")))
         f.write("/* grammar review deck: topic per session + the items it asks from */\n")
-        f.write("window.NL_GP=%s;\n" % json.dumps(gram_pools(ready), ensure_ascii=False, separators=(",", ":")))
+        gp = gram_pools(ready)
+        f.write("window.NL_GP=%s;\n" % json.dumps(gp, ensure_ascii=False, separators=(",", ":")))
+        f.write("window.NL_ST=%s;\n" % json.dumps(strand_pools(ready, gp), ensure_ascii=False, separators=(",", ":")))
     sys.exit(1 if bad else 0)
 
 

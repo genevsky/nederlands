@@ -1,0 +1,179 @@
+{
+ "id": "m08", "n": 8, "lvl": "A2+",
+ "title": "Het huis", "en": "Home and rooms",
+ "flow": 2,
+ "goals": [
+  "Understand an email from an estate agent about a house",
+  "Describe rooms and things: een grote kamer, een klein huis",
+  "Ask and say what something looks like",
+  "Write a short ad to sell furniture"
+ ],
+ "feedback": {
+  "for": ["m07"],
+  "text": "Beste buren,\nOp zaterdag vieren we pakjesavond met een feestje. Jullie zijn [[haartelijk|SP|hartelijk|One **a**: *har-te-lijk*. The syllable *har* ends in a consonant, so a single a already sounds short. *haar* would be a long a (and means *hair*).]] [[uitgenodiged|VERB|uitgenodigd|Participle of *uitnodigen*: stem *nodig*, **g** is not in 't kofschip → **-d**. Separable, so *ge* goes in the middle: *uit-==ge==-nodig-==d==*.]]. Het feest begint om zes uur. [[Eerste,|WORD|Eerst|*eerst* = first (then…), on its own. *eerste* = the first one, before a noun: *de eerste dag*. And no comma: your verb is already in the right place (*Eerst ==gaan we==*).]] gaan we lootjes trekken. [[Daarna,|PUNCT|Daarna|No comma after *daarna, eerst, toen*: they are part of the sentence. Your word order (*Daarna ==zijn er==*) is right.]] [[zullen we surprises en gedichten hebben|WORD|zijn er surprises en gedichten|For a plan, Dutch normally uses the **present**: *Daarna ==zijn er== surprises en gedichten*. *zullen … hebben* sounds like a promise or a guess.]]. Jullie [[moeten niets meenemen|WORD|hoeven niets mee te nemen|*not have to* = **niet/niets hoeven te** + infinitive: *Jullie ==hoeven== niets mee ==te== nemen.* *niets moeten* sounds like 'you must bring nothing'.]], maar [[mischien|SP|misschien|Double **s**: *mis-schien*.]] een fles wijn. We gaan gourmeten met het lekkerste vlees [[en groenten|ART|en de lekkerste groenten|*het lekkerste* goes with *vlees* (a het-word). *groenten* is a plural, so it needs its own **de**: *==de== lekkerste groenten* (Les 2).]]. Als jullie [[bijzonder nodigen heeft|WORD|iets niet mogen eten|*nodigen* is not a word (it's the end of *uitnodigen*, to invite). For food: *iets niet mogen eten* (can't eat something). And *jullie* takes the plural verb: *hebben/mogen*, not *heeft*.]], [[we horren|WO|horen we|A sentence that starts with an **als**-clause: that whole clause is the first place, so the verb comes next: *Als …, ==horen we== het graag* (Module 4). And *horen* has one r: *ho-ren*.]] het graag. Tot zaterdag!",
+  "items": [
+   {"you": "Als jullie …, we horren het graag.", "better": "Als jullie …, horen we het graag.", "why": "An *als*-clause at the start counts as the first place, so the verb comes right after it: *Als …, ==horen we==*."},
+   {"you": "Jullie moeten niets meenemen", "better": "Jullie hoeven niets mee te nemen", "why": "*not have to* = **niet hoeven te** + infinitive. The separable *meenemen* splits around *te*: *mee ==te== nemen*."},
+   {"you": "Eerste, gaan we lootjes trekken.", "better": "Eerst gaan we lootjes trekken.", "why": "*eerst* (first, then …) has no -e. No comma; your verb is already second."},
+   {"you": "uitgenodiged", "better": "uitgenodigd", "why": "*nodig* ends in g, not in 't kofschip → **-d**: *uitgenodig==d==*."},
+   {"you": "het lekkerste vlees en groenten", "better": "het lekkerste vlees en de lekkerste groenten", "why": "*vlees* is a het-word, *groenten* a plural (de). Each noun gets its own article."}
+  ],
+  "note": "**Your pakjesavond invitation.** 61 words, and it covers the date, the time, the programme and what to bring. Good: *het lekkerste vlees* (superlative from Module 7, right) and the verb straight after *Eerst* and *Daarna*. Only the commas have to go. Level: A2+. One point is missing: ask them to **let you know if they're coming** (*Laten jullie even weten of jullie komen?*). Next: no comma after *eerst, daarna, toen*, and after an *als*-clause the verb comes next. In Module 6 you opened the box but didn't change the text: try fixing the marks yourself before you tap them. That's the part that makes it stick."
+ },
+ "personal": [
+  {"t": "type", "q": "Rewrite, starting with **Eerst**:\n\n*We drinken koffie.*", "a": ["Eerst drinken we koffie.", "Eerst drinken wij koffie."], "x": "*Eerst* takes the first place, then the verb: *Eerst ==drinken we==*. No comma."},
+  {"t": "mc", "q": "Which sentence is correct?", "o": ["Daarna, gaan we eten.", "Daarna gaan we eten.", "Daarna we gaan eten."], "a": 1, "keep": true, "x": "Verb second, no comma: *Daarna ==gaan we==*."},
+  {"t": "type", "q": "**Ik wist niet dat de bus vol _____.** (zijn, past)", "a": ["was"], "x": "In a *dat*-clause the verb goes to the end: *dat de bus vol ==was==*."},
+  {"t": "type", "q": "**Gisteren _____ mijn buren geen tijd.** (hebben, past)", "a": ["hadden"], "x": "*mijn buren* is plural → *hadden*."},
+  {"t": "type", "q": "**Heb jij een _____ voor zaterdag? Wat gaan we doen?**\n\n*(proposal, suggestion)*", "a": ["voorstel"], "x": "*het voorstel* (Module 4)."}
+ ],
+ "words": [
+  {"nl": "de woonkamer", "en": "living room", "ex": "We eten meestal in de woonkamer.", "cz": "woonkamer"},
+  {"nl": "de slaapkamer", "en": "bedroom", "ex": "Mijn slaapkamer is boven.", "cz": "slaapkamer"},
+  {"nl": "de keuken", "en": "kitchen", "ex": "De keuken is klein maar praktisch.", "cz": "keuken"},
+  {"nl": "de badkamer", "en": "bathroom", "ex": "Er is maar één badkamer voor vijf mensen.", "cz": "badkamer"},
+  {"nl": "de zolder", "en": "attic", "ex": "Op zolder staan de oude dozen.", "cz": "zolder"},
+  {"nl": "de tuin", "en": "garden", "ex": "In de zomer eten we in de tuin.", "cz": "tuin"},
+  {"nl": "het balkon", "en": "balcony", "ex": "Het appartement heeft een balkon op het zuiden.", "cz": "balkon"},
+  {"nl": "de verdieping", "en": "floor, storey", "ex": "We wonen op de derde verdieping.", "cz": "verdieping"},
+  {"nl": "huren", "en": "to rent", "ex": "Wij huren dit huis al vijf jaar.", "cz": "huren"},
+  {"nl": "de huur", "en": "rent", "ex": "De huur is elk jaar hoger.", "cz": "huur"},
+  {"nl": "verhuizen", "en": "to move (house)", "ex": "In maart gaan we verhuizen.", "cz": "verhuizen"},
+  {"nl": "de buurt", "en": "neighbourhood", "ex": "Er zijn veel kinderen in de buurt.", "cz": "buurt"},
+  {"nl": "ruim", "en": "spacious, roomy", "ex": "De woonkamer is groot en ruim.", "cz": "ruim"},
+  {"nl": "licht", "en": "light, bright", "ex": "Met de grote ramen is het huis heel licht.", "cz": "licht"},
+  {"nl": "de verwarming", "en": "heating", "ex": "Kun je de verwarming hoger zetten?", "cz": "verwarming"}
+ ],
+ "preps": [
+  {"nl": "bestaan uit", "en": "to consist of", "ex": "Het huis bestaat uit drie verdiepingen.", "cz": "uit"},
+  {"nl": "uitkijken op", "en": "to look out on, overlook", "ex": "Onze slaapkamer kijkt uit op de tuin.", "cz": "op"},
+  {"nl": "zoeken naar", "en": "to look for, search for", "ex": "We zoeken al een jaar naar een groter huis.", "cz": "naar"},
+  {"nl": "betalen voor", "en": "to pay for", "ex": "Hoeveel betaal je voor je appartement?", "cz": "voor"}
+ ],
+ "read": {
+  "type": "E-mail van een makelaar",
+  "title": "Bezichtiging Kastanjelaan 12",
+  "intro": "Mrs Jansen wants to rent a house. The estate agent writes to her. Read it once for the main idea, then answer the questions.",
+  "text": "Beste mevrouw Jansen,\n\nBedankt voor uw interesse in de woning aan de Kastanjelaan 12. Helaas moet ik onze afspraak van donderdag verzetten: de huidige huurders zijn dan nog niet weg. Kunt u ook op vrijdag om half vijf? Een andere tijd is ook mogelijk. Laat u het mij even weten? Dan regel ik het.\n\nHieronder vindt u nog wat informatie over het huis.\n\nHet is een {rijtjeshuis|terraced house} uit 1965 met drie verdiepingen. Beneden is een ruime woonkamer met grote ramen. Daardoor is het er de hele dag licht. De open keuken is twee jaar oud. Achter het huis ligt een kleine tuin op het zuiden.\n\nOp de eerste verdieping zijn drie slaapkamers en een badkamer met een nieuwe douche. Op zolder is nog een vierde kamer. Die is klein en heeft maar één raam, maar het is een fijne werkplek.\n\nDe huur is € 1.450 per maand. Gas, water en licht betaalt u zelf. De verwarming is vorig jaar {vervangen|replaced}, dus de {energierekening|energy bill} is niet zo hoog. Huisdieren zijn helaas niet {toegestaan|allowed}, omdat de eigenaar {allergisch|allergic} is.\n\nDe buurt is rustig en {kindvriendelijk|child-friendly}. De basisschool en de supermarkt zijn om de hoek, en met de fiets bent u in tien minuten op het station. Er is geen {parkeerplaats|parking space} bij het huis, maar in de straat kunt u gratis parkeren.\n\nHeeft u nog vragen? Bel of mail mij gerust.\n\nMet vriendelijke groet,\n\nErik Bakker\nBakker Makelaars",
+  "qs": [
+   {"t": "mc", "q": "Waarom schrijft de makelaar deze e-mail vooral?", "o": ["Hij wil de afspraak voor de bezichtiging verzetten", "Hij wil de huur verhogen", "Het huis is al verhuurd", "Hij zoekt zelf een huis"], "a": 0, "ctx": "Helaas moet ik onze afspraak van donderdag verzetten: de huidige huurders zijn dan nog niet weg."},
+   {"t": "type", "q": "Op welke dag stelt de makelaar de nieuwe afspraak voor?", "a": ["vrijdag", "op vrijdag", "vrijdag om half vijf"], "ctx": "Kunt u ook op vrijdag om half vijf?"},
+   {"t": "tf", "q": "De tuin ligt op het noorden.", "a": false, "ctx": "Achter het huis ligt een kleine tuin op het zuiden."},
+   {"t": "type", "q": "Hoeveel slaapkamers zijn er op de eerste verdieping?", "a": ["drie", "3"], "ctx": "Op de eerste verdieping zijn drie slaapkamers en een badkamer met een nieuwe douche."},
+   {"t": "mc", "q": "Waarvoor betaalt mevrouw Jansen apart, naast de huur?", "o": ["Gas, water en licht", "De nieuwe verwarming", "De parkeerplaats", "De open keuken"], "a": 0, "ctx": "Gas, water en licht betaalt u zelf."},
+   {"t": "mc", "q": "Voor wie is dit huis waarschijnlijk níét geschikt?", "o": ["Een gezin met een hond", "Een gezin met jonge kinderen", "Iemand die thuis werkt", "Iemand die met de trein naar zijn werk gaat"], "a": 0, "ctx": "Huisdieren zijn helaas niet toegestaan, omdat de eigenaar allergisch is."}
+  ]
+ },
+ "listen": {
+  "type": "Conversation between friends",
+  "title": "Het nieuwe huis",
+  "intro": "Femke has just moved. Her friend Ruben asks about the new house. Listen for: what's better than in the old house, and what went wrong during the move.",
+  "voices": {"Ruben": "Xander (Enhanced)", "Femke": "Claire (Enhanced)"},
+  "lines": [
+   {"who": "Ruben", "t": "Femke, gefeliciteerd met je nieuwe huis!"},
+   {"who": "Femke", "t": "Dank je! We zijn vorige maand verhuisd."},
+   {"who": "Ruben", "t": "En, is het groter dan je oude huis?"},
+   {"who": "Femke", "t": "Ja, veel groter. We hebben nu drie slaapkamers."},
+   {"who": "Ruben", "t": "Wat fijn. Heeft het ook een tuin?"},
+   {"who": "Femke", "t": "Nee, maar wel een groot balkon op het zuiden."},
+   {"who": "Ruben", "t": "Dan zit je in de zomer lekker buiten."},
+   {"who": "Femke", "t": "Precies. En de woonkamer is heel licht."},
+   {"who": "Ruben", "t": "Was de verhuizing niet erg zwaar?"},
+   {"who": "Femke", "t": "Ja, de oude kast paste niet door de deur."},
+   {"who": "Ruben", "t": "Oei. Wat hebben jullie toen gedaan?"},
+   {"who": "Femke", "t": "We hebben een nieuwe kast gekocht. Een witte."},
+   {"who": "Ruben", "t": "Wanneer mag ik komen kijken?"},
+   {"who": "Femke", "t": "Kom zaterdag eten! Dan laat ik alles zien."}
+  ],
+  "qs": [
+   {"t": "mc", "q": "Wanneer is Femke verhuisd?", "o": ["Vorige maand", "Vorige week", "Vorig jaar", "Gisteren"], "a": 0, "l": [1]},
+   {"t": "type", "q": "Hoeveel slaapkamers heeft het nieuwe huis?", "a": ["drie", "3"], "l": [3]},
+   {"t": "tf", "q": "Het nieuwe huis heeft een tuin.", "a": false, "l": [4, 5]},
+   {"t": "mc", "q": "Wat ging er mis bij de verhuizing?", "o": ["De oude kast paste niet door de deur", "De nieuwe kast was te duur", "Het balkon was te klein", "De verhuizers kwamen te laat"], "a": 0, "l": [9]},
+   {"t": "mc", "q": "Wat doet Ruben zaterdag waarschijnlijk?", "o": ["Hij eet bij Femke", "Hij helpt Femke verhuizen", "Hij koopt een kast", "Hij gaat naar zijn oude huis"], "a": 0, "l": [12, 13]}
+  ],
+  "dict": [1, 3, 7, 9]
+ },
+ "gram": {
+  "title": "Bijvoeglijk naamwoord: -e of niet?",
+  "explain": "Adjectives (*groot, mooi, nieuw*) can stand **after the verb** or **before a noun**.\n\n**1. After the verb: never an ending**\n\n*Het huis is ==groot==. De kamers zijn ==licht==.*\n\n**2. Before a noun: add ==-e==**\n\n*de ==grote== tuin · het ==grote== huis · ==grote== kamers · een ==grote== tuin · mijn ==grote== huis*\n\n**3. The one exception: ==een + het-word==, singular → no -e**\n\n| | de-word | het-word | plural |\n|---|---|---|---|\n| de / het / deze / dit / die / dat / mijn / onze | de ==grote== tuin | het ==grote== huis | de ==grote== huizen |\n| een / geen / elk | een ==grote== tuin | een ==groot== huis | ==grote== huizen |\n\nOnly **one** box has no -e. That's why you need de or het (Les 2): *een klein==e== keuken* (de keuken), but *een klein balkon* (het balkon).\n\n**4. Spelling: the same rules as the comparative (Module 7)**\n\n| | + -e |\n|---|---|\n| groot | ==grote== (one o) |\n| wit | ==witte== (double t) |\n| lief | ==lieve== (f → v) |\n| grijs | ==grijze== (s → z) |\n| duur | ==dure== |\n\nThe comparative follows the same rule: *een ==grotere== tuin*, but *een ==groter== huis*.\n\n**Traps**\n- After the verb there's no -e, ever: *De kamer is ==klein==*, not *kleine*.\n- *een klein huis*, but *het klein==e== huis* and *mijn klein==e== huis*: only **een/geen** keep the het-word bare.\n- Materials ending in -en never change: *een houten tafel*.",
+  "check": [
+   {"t": "mc", "q": "Het huis is _____. *groot*", "o": ["groot", "grote"], "a": 0, "keep": true, "x": "After the verb: no ending."},
+   {"t": "mc", "q": "Wij hebben een _____ tuin. *mooi*", "o": ["mooie", "mooi"], "a": 0, "keep": true, "x": "*de tuin* → **-e**, also after *een*."},
+   {"t": "mc", "q": "Ze wonen in een _____ huis. *klein*", "o": ["klein", "kleine"], "a": 0, "keep": true, "x": "**een + het-word** → no -e."}
+  ],
+  "items": [
+   {"t": "mc", "q": "De _____ kamer is van mijn zoon. *klein*", "o": ["kleine", "klein"], "a": 0, "keep": true},
+   {"t": "mc", "q": "Dat is een _____ appartement. *mooi*", "o": ["mooi", "mooie"], "a": 0, "keep": true, "x": "*het appartement* (-ment → het) + *een* → no -e."},
+   {"t": "type", "q": "**Wij hebben een _____ keuken.** *nieuw*", "a": ["nieuwe"]},
+   {"t": "type", "q": "**Het _____ raam is kapot.** *groot*", "a": ["grote"], "x": "*gro-te*: one o is enough."},
+   {"t": "type", "q": "**Ik zoek een _____ huis.** *goedkoop*", "a": ["goedkoop"], "x": "**een + het-word** → no -e."},
+   {"t": "type", "q": "**Mijn dochter wil een _____ kamer.** *wit*", "a": ["witte"], "x": "Short vowel → double the t: *wi==tt==e*."},
+   {"t": "type", "q": "**Ze hebben _____ buren.** *lief*", "a": ["lieve"], "x": "Plural → -e; **f → v**: *lie==v==e*."},
+   {"t": "type", "q": "**Wij wonen nu in een _____ huis dan vroeger.** *groot, comparative*", "a": ["groter"], "x": "*een + het-word* → no -e, also on a comparative: *een groter huis* (but *een grotere tuin*)."},
+   {"t": "type", "q": "**Het oude huis _____ geen tuin.** (hebben, past)", "a": ["had"], "x": "Mixed with Les 1: *hebben* → ==had==."},
+   {"t": "type", "q": "Make one sentence:\n\n*Wij hebben een tuin. De tuin is mooi.*", "a": ["Wij hebben een mooie tuin.", "We hebben een mooie tuin."]},
+   {"t": "type", "q": "Make one sentence:\n\n*Ik huur een appartement. Het appartement is klein.*", "a": ["Ik huur een klein appartement."], "x": "*een + het appartement* → **klein**, no -e."},
+   {"t": "order", "q": "*We are looking for a big house with a green garden.*", "a": ["We zoeken een groot huis met een groene tuin."], "x": "*een groot huis* (het), *een groene tuin* (de)."},
+   {"t": "type", "q": "Translate: *The old kitchen is small, but the new bathroom is big.*", "a": ["De oude keuken is klein, maar de nieuwe badkamer is groot.", "De oude keuken is klein maar de nieuwe badkamer is groot."], "x": "Before the noun **-e** (*de oude keuken*); after the verb none (*is klein*)."}
+  ],
+  "review": [
+   {"t": "type", "q": "**Ik heb een _____ fiets gekocht.** *nieuw*", "a": ["nieuwe"], "x": "*de fiets* → -e."},
+   {"t": "type", "q": "**Het is een _____ boek.** *dik*", "a": ["dik"], "x": "**een + het-word** → no -e."},
+   {"t": "type", "q": "**Dit _____ boek is van mijn zoon.** *dik*", "a": ["dikke"], "x": "*dit* + het-word → -e; short vowel → double k."},
+   {"t": "type", "q": "**We hebben _____ ramen.** *groot*", "a": ["grote"]},
+   {"t": "mc", "q": "Which is correct?", "o": ["een gezellig huis", "een gezellige huis"], "a": 0, "x": "*het huis* + *een* → no -e."},
+   {"t": "type", "q": "Make one sentence:\n\n*Ik heb een jas. De jas is warm.*", "a": ["Ik heb een warme jas."]},
+   {"t": "type", "q": "Translate: *My neighbours have a beautiful garden.*", "a": ["Mijn buren hebben een mooie tuin."]}
+  ]
+ },
+ "tenses": {
+  "perfectum": [
+   {"t": "type", "q": "**Ik heb de huur al _____.** (betalen, participle)", "a": ["betaald"], "x": "*be-* gets no extra ge-; *betaal* → **-d**: ==betaald==."},
+   {"t": "type", "q": "**We zijn vorige maand _____.** (verhuizen, participle)", "a": ["verhuisd"], "x": "*ver-* gets no ge-; *verhuizen*: z is not in 't kofschip → **-d**: ==verhuisd== (like *verhuisde*). *zijn*, because you change place."},
+   {"t": "type", "q": "**Mijn zoon heeft zijn kamer _____.** (opruimen, participle)", "a": ["opgeruimd"], "x": "Separable: *ge* in the middle, *op-==ge==-ruim-d*."},
+   {"t": "type", "q": "**_____ jullie gisteren naar de stad gegaan?** (zijn or hebben, present)", "a": ["zijn"], "x": "*gaan* takes **zijn**: *Zijn jullie … gegaan?*"},
+   {"t": "type", "q": "Make it perfectum: **We eten in de tuin.**", "a": ["We hebben in de tuin gegeten.", "Wij hebben in de tuin gegeten."], "x": "*eten* → ==gegeten== (irregular), with *hebben*."}
+  ],
+  "imperfectum": [
+   {"t": "type", "q": "**Vroeger _____ wij in een klein dorp.** (wonen, past)", "a": ["woonden"], "x": "*woon* → **-de**; plural **-den**."},
+   {"t": "type", "q": "**De verhuizers _____ de hele dag.** (werken, past)", "a": ["werkten"], "x": "*werk*: k is in 't kofschip → **-te**; plural **-ten**."},
+   {"t": "type", "q": "**Mijn ouders _____ vroeger naar hun werk.** (fietsen, past)", "a": ["fietsten"], "x": "*fiets*: s → **-te**; plural: fiets-==ten==."},
+   {"t": "type", "q": "**De kinderen _____ blij met hun nieuwe kamer.** (zijn, past)", "a": ["waren"]},
+   {"t": "type", "q": "**Ik _____ de buren nog niet.** (kennen, past)", "a": ["kende"], "x": "*ken* → **-de**: ==kende==."}
+  ]
+ },
+ "write": {
+  "type": "Advert",
+  "title": "Te koop op Marktplaats",
+  "task": "U verhuist naar een kleiner huis. U verkoopt twee meubels op Marktplaats. Schrijf een advertentie. Schrijf over allebei:\n- wat het is, hoe groot en welke kleur;\n- hoe oud het is en of het nog goed is;\n- de prijs;\n- wanneer mensen het kunnen ophalen.",
+  "en": "Use adjectives before nouns (een grote witte kast, een klein bureau) and after the verb (de kast is wit). One perfectum is a plus: Ik heb de kast in 2022 gekocht.",
+  "min": 50, "max": 90,
+  "useful": ["Te koop: …", "een grote witte kast", "een klein bureau", "De kast is twee meter hoog.", "Ik heb de tafel vorig jaar gekocht.", "Nog in goede staat.", "Prijs: 50 euro.", "Ophalen kan op zaterdag."],
+  "check": ["For both things: what it is, size and colour, age, price, when to pick it up.", "Before a noun: **-e** (*een witte kast, de grote tafel*), except **een + het-word** (*een groot bed*).", "After the verb, no -e: *De kast is wit.*", "Spelling with -e: *groot → grote, wit → witte*.", "50–90 words."],
+  "model": "Te koop: twee meubels\n\nWe gaan verhuizen naar een kleiner huis. Daarom verkopen we een grote witte kast. De kast is twee meter hoog en heeft vier laden. We hebben de kast drie jaar geleden gekocht. Hij is nog in goede staat. Prijs: 60 euro.\n\nOok te koop: een klein bureau voor een kinderkamer. Het bureau is zes jaar oud, maar nog heel stevig. Prijs: 25 euro.\n\nOphalen kan op zaterdag. Stuur me een berichtje!"
+ },
+ "speak": {
+  "tip": "**a** or **aa**? A short **a** (*kam, man, tak*) is quick and made at the back of the mouth. A long **aa** (*kamer, maan, taak*) is open and bright, like the *a* in *father* but longer. *kamer* is spelled with one a, but you hear a long aa: the syllable *ka-* ends in a vowel. Same rule as *gro-te*.",
+  "lines": [
+   {"t": "We wonen in een klein huis met een grote tuin."},
+   {"t": "De woonkamer is licht en ruim."},
+   {"t": "Mijn slaapkamer kijkt uit op de tuin."}
+  ],
+  "task": "Describe your home in 30–60 seconds: how many rooms, which room you like best and why, and what you would like to change. Use at least four adjectives before a noun (*een lichte woonkamer, een klein balkon…*).",
+  "func": {
+   "title": "Iets beschrijven: hoe ziet het eruit?",
+   "tip": "To ask about something you can't see (a thing for sale, a lost bag, a house), ask **Hoe ziet het eruit?** Describe it with size, colour and material: *Het is groot, wit en van hout.*",
+   "phrases": [
+    {"nl": "Hoe ziet het eruit?", "en": "What does it look like?"},
+    {"nl": "Welke kleur is het?", "en": "What colour is it?"},
+    {"nl": "Het is ongeveer twee meter breed.", "en": "It's about two metres wide."},
+    {"nl": "Het is van hout.", "en": "It's made of wood."},
+    {"nl": "Is het nog in goede staat?", "en": "Is it still in good condition?"},
+    {"nl": "Mag ik het eerst komen bekijken?", "en": "May I come and look at it first?"}
+   ]
+  },
+  "role": "Jij verkoopt een kast op Marktplaats. Ik bel je, want ik wil de kast misschien kopen. Ik stel vragen: hoe ziet de kast eruit, hoe groot is hij, welke kleur, hoe oud, is hij nog in goede staat, en wanneer kan ik hem ophalen? Geef korte antwoorden en vraag één keer of ik eerst wil komen kijken. Praat eenvoudig Nederlands (niveau A2) en verbeter aan het eind mijn belangrijkste fouten, vooral de uitgangen van bijvoeglijke naamwoorden (een grote kast, een groot bed)."
+ },
+ "extra": "- Open **funda.nl**, pick three house ads and find the adjectives before a noun: *een ruime woonkamer, een zonnige tuin*. Is the noun de or het?\n- On **marktplaats.nl**, read two ads for a *kast* or a *bureau*. Which words from this module do you see?"
+}

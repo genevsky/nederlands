@@ -175,7 +175,19 @@ function gramItem(id){const g=S.gram[id],P=(window.NL_GP||{})[id],Q=window.NL_Q|
   const wt=x=>1+2*((g.miss||{})[x]||0)+((S.errs[x]||{}).n||0);let r=Math.random()*pool.reduce((a,x)=>a+wt(x),0),pick=pool[0];
   for(const x of pool){r-=wt(x);if(r<=0){pick=x;break}}
   return Object.assign({},Q[pick],{id:'gr:'+pick,_gram:id,_gid:pick,kind:'Grammar review · '+P.t})}
-function dueGram(){addGram();const d=today();return Object.entries(S.gram).filter(([k,g])=>g.due<=d).sort((a,b)=>a[1].due-b[1].due||b[1].w-a[1].w).map(([k])=>gramItem(k)).filter(Boolean)}
+function dueGram(){addGram();const d=today();return Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&g.due<=d).sort((a,b)=>a[1].due-b[1].due||b[1].w-a[1].w).map(([k])=>gramItem(k)).filter(Boolean)}
+/* strands (NL_ST): the perfectum and the past tense come back in EVERY daily review, one item each, from all finished
+   sessions that teach them, preferring items you missed and never one you saw recently. Asked once a day per strand;
+   their state lives in S.gram['_st:<name>'] (synced with the grammar deck). */
+function strandItems(max,skip){const d=today(),ST=window.NL_ST||{},Q=window.NL_Q||{},out=[];skip=new Set(skip||[]);
+  const names=Object.keys(ST).filter(k=>((S.gram['_st:'+k]||{}).day||0)<d).sort((a,b)=>((S.gram['_st:'+a]||{}).day||0)-((S.gram['_st:'+b]||{}).day||0));
+  for(const k of names){if(out.length>=max)break;const g=S.gram['_st:'+k]||{};
+    const ids=ST[k].ids.filter(x=>Q[x]&&(S.mods[x.split('.')[0]]||{}).done&&!skip.has(x));if(!ids.length)continue;
+    const recent=new Set((g.seen||[]).slice(-Math.min(20,Math.floor(ids.length/2)))),c=ids.filter(x=>!recent.has(x)),pool=c.length?c:ids;
+    const wt=x=>1+3*((g.miss||{})[x]||0)+((S.errs[x]||{}).n||0);let r=Math.random()*pool.reduce((a,x)=>a+wt(x),0),pick=pool[0];
+    for(const x of pool){r-=wt(x);if(r<=0){pick=x;break}}
+    out.push(Object.assign({},Q[pick],{id:'gr:'+pick,_st:k,_gid:pick,kind:'Every day · '+ST[k].t}))}
+  return out}
 /* a dictation mistake comes back as a different sentence from the same module (preferring ones that share words with
    the original), so you practise the sounds and spellings, not one memorised sentence; it never repeats the last one served */
 function varyDict(it,e){const P=(window.NL_POOL||{})[e.mod||it.id.split('.')[0]];if(it.t!=='dict'||!P||!P.length)return it;
@@ -198,6 +210,7 @@ function reviewHook(it,ok){const d=today();
   if(it._err){const e=S.errs[it.id];if(e){e.ts=Date.now();if(it.t==='dict')e.last=it._var||it.a[0];
     if(isCheck(e)){if(ok){if(e.cb===1){e.cb=2;e.due=d+jit(28)}else e.cb=3}else{e.res=false;e.cb=0;e.ok=0;e.n=(e.n||0)+1;e.due=d+1}}
     else if(ok){e.ok=(e.ok||0)+1;if(e.ok>=2){e.res=true;e.cb=1;e.due=d+jit(14)}else e.due=d+jit(3)}else{e.ok=0;e.n=(e.n||0)+1;e.due=d+1}}}
+  if(it._st){const k='_st:'+it._st,g=S.gram[k]||(S.gram[k]={seen:[],miss:{}});g.ts=Date.now();g.day=d;g.n=(g.n||0)+1;g.seen=(g.seen||[]).concat(it._gid).slice(-30);if(!ok){g.miss=g.miss||{};g.miss[it._gid]=(g.miss[it._gid]||0)+1}}
   if(it._gram){const g=S.gram[it._gram];if(g){g.ts=Date.now();g.n=(g.n||0)+1;g.seen=(g.seen||[]).concat(it._gid).slice(-12);
     if(ok){g.b=Math.min(7,(g.b||1)+1);g.due=d+nextIv(g.b,g.w)}else{g.w=(g.w||0)+1;g.b=1;g.due=d+1;g.miss=g.miss||{};g.miss[it._gid]=(g.miss[it._gid]||0)+1}}}
   save()}
@@ -294,7 +307,7 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
         <dl class="codes">${used.map(c=>`<div><dt>${esc(c)}</dt><dd>${esc(CODES[c]||'')}</dd></div>`).join('')}</dl><p class="mtext">${marked}</p><div class="ecx" id="ecx" hidden></div>
         <textarea id="fbt" rows="6" lang="nl" spellcheck="false">${esc(rev||plain)}</textarea><div class="row"><button class="btn sm ghost" type="button" id="fbs">Show the corrections</button></div><div id="fbc" hidden>${fixed?`<h3>Your text, corrected</h3><p class="wtext fixed">${fixed}</p>${full?'<p class="small mut">Green = changed.</p>':''}`:''}${corr?'<h3>The main points</h3>'+corr:''}</div></div>`}
     else if(fb&&fb.items&&fb.items.length)h+=`<div class="card fbcard"><h2>Feedback on your writing</h2>${fb.note?md(fb.note):''}${corr}</div>`;
-    const warm=pickErrs(dueErrs(),5).concat(dueGram().slice(0,2),shuffle(dueWords()).slice(0,5)).concat((M.personal||[]).map((p,k)=>Object.assign({id:id+'.p.'+k,kind:'Made for you'},p)));
+    const wg=dueGram().slice(0,2),warm=pickErrs(dueErrs(),5).concat(wg,strandItems(1,wg.map(g=>g._gid)),shuffle(dueWords()).slice(0,5)).concat((M.personal||[]).map((p,k)=>Object.assign({id:id+'.p.'+k,kind:'Made for you'},p)));
     const bindFb=()=>{const x=$('#ecx');$$('.mtext .ec').forEach(e=>{const show=()=>{const m=mk[+e.dataset.k],on=!e.classList.contains('on');$$('.mtext .ec.on').forEach(o=>o.classList.remove('on'));x.hidden=!on;if(!on)return;e.classList.add('on');
         x.innerHTML=`<p><b class="code">${esc(m.c)}</b> <span class="mut">${esc(CODES[m.c]||'')}</span></p>${m.fix!==undefined?`<p class="fx"><s>${esc(m.t)}</s> → ${m.fix?`<b>${esc(m.fix)}</b>`:'<i>(leave it out)</i>'}</p>`:''}${m.why?`<div class="small">${md(m.why)}</div>`:''}`};
       e.onclick=show;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show()}}});
@@ -392,11 +405,11 @@ function bindGloss(root){$$('.gl',root).forEach(b=>b.onclick=e=>{e.stopPropagati
 
 /* ----- daily review ----- */
 function viewReview(){setNav('review');ticking=true;
-  const errs=pickErrs(dueErrs(),12),gram=dueGram().slice(0,5),words=dueWords().slice(0,Math.max(8,26-errs.length-gram.length));const items=[];
+  const errs=pickErrs(dueErrs(),12),gram=dueGram().slice(0,5);gram.push(...strandItems(2,gram.map(g=>g._gid)));const words=dueWords().slice(0,Math.max(8,26-errs.length-gram.length)),items=[];
   while(errs.length||words.length||gram.length){if(words.length)items.push(words.shift());if(errs.length)items.push(errs.shift());if(gram.length)items.push(gram.shift());if(words.length)items.push(words.shift())}
-  if(!items.length){ticking=false;const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.values(S.gram).map(g=>g.due)).sort((a,b)=>a-b)[0];
+  if(!items.length){ticking=false;const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.entries(S.gram).filter(([k])=>k[0]!=='_').map(([k,g])=>g.due)).sort((a,b)=>a-b)[0];
     view.innerHTML=`<div class="card"><h1>Daily review</h1><p>Nothing due right now. ${nx?'Next cards: '+fmt(dayDate(nx))+'.':'Finish a module to fill your review deck.'}</p><p class="small mut">Spacing works because you forget a little in between. Coming back tomorrow is the point.</p><a class="btn" href="#/">Back</a></div>`;return}
-  view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut">${items.length} cards. Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks).</p><div id="run"></div></div>`;
+  view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut">${items.length} cards. Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks). Every day there is also one perfectum and one past-tense question, from everything you've done so far.</p><div id="run"></div></div>`;
   runItems($('#run'),items,{retry:true,review:reviewHook,onDone:s=>{ticking=false;$('#run').innerHTML=`<p class="good-t">✓ Review done: ${Math.round(s[0])}/${s[1]} right first time.</p>`;setAct('Back to overview',()=>{location.hash='#/'},true)}})}
 
 /* ----- word bank ----- */
