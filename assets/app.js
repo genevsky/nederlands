@@ -158,7 +158,14 @@ function pastItem(w,pl,base){const F=pastForms(w),gl=w.en.replace(/^past of \S+\
   return Object.assign({t:'type',kind:'Past tense · '+(pl?'plural':'singular'),q:'Past of **'+F[0]+'**, '+(pl?'plural: **wij / jullie / zij** _____':'singular: **ik / jij / hij / zij** _____')+'\n\n*'+gl+'*',a:[pl?F[2]:F[1]],x:xOf(w)},base)}
 const xOf=w=>(w.ex||'')+(w.say&&w.say!==w.nl?'\n\n**'+w.say.replace(/, /g,' – ')+'**':'');
 /* a session's new cards are spread over the next 3 days (Alex, 2026-12-02: the review after a lesson day was too big) */
-const loadOn=day=>Object.values(S.srs).filter(w=>w.due===day).length+Object.values(S.errs).filter(e=>(!e.res||isCheck(e))&&e.due===day).length;
+const loadOn=day=>Object.values(S.srs).filter(w=>w.due===day).length+Object.values(S.errs).filter(e=>(!e.res||isCheck(e))&&e.due===day).length+Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&g.due===day).length;
+/* a session day counts as a review day (Alex, 2026-12-04): when you finish a session, the review cards still due today
+   are spread over the next 3 days (least-loaded day first; mistakes, then grammar, then words), instead of all landing
+   on tomorrow on top of tomorrow's own cards. 'was' keeps the original due day, so being late still earns its bonus. */
+function deferDue(){const d=today(),L=[1,2,3].map(k=>loadOn(d+k)),mv=x=>{const k=L.indexOf(Math.min(...L));L[k]++;if(x.was==null)x.was=x.due;x.due=d+1+k};
+  Object.values(S.errs).filter(e=>(!e.res||isCheck(e))&&e.due<=d).sort((a,b)=>a.due-b.due).forEach(mv);
+  Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&g.due<=d).map(([k,g])=>g).sort((a,b)=>a.due-b.due).forEach(mv);
+  Object.values(S.srs).filter(w=>w.due<=d).sort((a,b)=>a.due-b.due).forEach(mv);save()}
 function addWords(modId,words){const d=today(),L=[1,2,3].map(k=>loadOn(d+k));words.forEach(w=>{if(S.srs[w.nl])return;const k=L.indexOf(Math.min(...L));L[k]++;S.srs[w.nl]={ts:Date.now(),nl:w.nl,en:w.en,ex:w.ex,cz:w.cz,au:w.au,kind:w.kind,say:w.say,form:w.form,b:1,due:d+1+k,n:0,w:0,mod:modId}});save()}
 
 /* review deck: open errors due + words due */
@@ -211,13 +218,13 @@ function wordItem(w){const b=w.b||1;const ex=w.ex||'';const cz=w.cz&&ex.includes
   return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · '+(b<=1?'new':'box '+b),q:'In Dutch: **'+w.en+'**',a:[w.nl],art:true,x:xOf(w)}}
 function dueWords(){const d=today();return Object.values(S.srs).filter(w=>w.due<=d).sort((a,b)=>a.due-b.due||a.b-b.b).map(wordItem)}
 function reviewHook(it,ok){const d=today();
-  if(it._word){const w=S.srs[it._word];if(w){w.ts=Date.now();w.n=(w.n||0)+1;if(ok){const late=Math.max(0,d-w.due);w.b=Math.min(7,(w.b||1)+1);w.due=d+nextIv(w.b,w.w)+lateBonus(late,w.b)}else{w.w=(w.w||0)+1;w.b=1;w.due=d+1}}}
+  if(it._word){const w=S.srs[it._word];if(w){w.ts=Date.now();w.n=(w.n||0)+1;if(ok){const late=Math.max(0,d-(w.was??w.due));w.b=Math.min(7,(w.b||1)+1);w.due=d+nextIv(w.b,w.w)+lateBonus(late,w.b)}else{w.w=(w.w||0)+1;w.b=1;w.due=d+1}delete w.was}}
   if(it._err){const e=S.errs[it.id];if(e){e.ts=Date.now();if(it.t==='dict')e.last=it._var||it.a[0];
     if(isCheck(e)){if(ok){if(e.cb===1){e.cb=2;e.due=d+jit(28)}else e.cb=3}else{e.res=false;e.cb=0;e.ok=0;e.n=(e.n||0)+1;e.due=d+1}}
     else if(ok){e.ok=(e.ok||0)+1;if(e.ok>=2){e.res=true;e.cb=1;e.due=d+jit(14)}else e.due=d+jit(3)}else{e.ok=0;e.n=(e.n||0)+1;e.due=d+1}}}
   if(it._st){const k='_st:'+it._st,g=S.gram[k]||(S.gram[k]={seen:[],miss:{}});g.ts=Date.now();g.day=d;g.n=(g.n||0)+1;g.seen=(g.seen||[]).concat(it._gid).slice(-30);if(!ok){g.miss=g.miss||{};g.miss[it._gid]=(g.miss[it._gid]||0)+1}}
   if(it._gram){const g=S.gram[it._gram];if(g){g.ts=Date.now();g.n=(g.n||0)+1;g.seen=(g.seen||[]).concat(it._gid).slice(-12);
-    if(ok){const late=Math.max(0,d-g.due);g.b=Math.min(7,(g.b||1)+1);g.due=d+nextIv(g.b,g.w)+lateBonus(late,g.b)}else{g.w=(g.w||0)+1;g.b=1;g.due=d+1;g.miss=g.miss||{};g.miss[it._gid]=(g.miss[it._gid]||0)+1}}}
+    if(ok){const late=Math.max(0,d-(g.was??g.due));g.b=Math.min(7,(g.b||1)+1);g.due=d+nextIv(g.b,g.w)+lateBonus(late,g.b);delete g.was}else{g.w=(g.w||0)+1;g.b=1;g.due=d+1;delete g.was;g.miss=g.miss||{};g.miss[it._gid]=(g.miss[it._gid]||0)+1}}}
   save()}
 
 /* ---------- action bar ---------- */
@@ -294,7 +301,7 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
   const STEPS=M.kind==='les'?STL:M.flow===2?ST2:ST1;const CM=C.find(c=>c.id===id)||{n:M.n,les:M.les};
   let step=stepArg!=null?(stepArg<0?STEPS.length-1:Math.min(stepArg,STEPS.length-1)):(st.done?0:Math.min(st.step||0,STEPS.length-1));
   const nxt=()=>go(step+1),nxl='Next: '+(STEPS[step+1]||['',''])[1];
-  const go=k=>{step=k;st.step=Math.max(st.step||0,k);if(k>=STEPS.length-1){st.done=st.done||Date.now()}st.ts=Date.now();save();location.hash='#/m/'+id+'/'+k};
+  const go=k=>{step=k;st.step=Math.max(st.step||0,k);if(k>=STEPS.length-1&&!st.done){st.done=Date.now();deferDue()}st.ts=Date.now();save();location.hash='#/m/'+id+'/'+k};
   const head=()=>`<div class="mhead"><a href="#/" class="back" aria-label="Back to overview">←</a><div><p class="eyebrow">${nameOf(CM)} · ${esc(M.lvl)}</p><h1>${esc(M.title)}</h1></div></div>
     <ol class="steps">${STEPS.map((s,k)=>`<li class="${k<step?'ok':k===step?'cur':''}${k<=(st.step||0)||st.done?' reach':''}"><a href="#/m/${id}/${k}" ${k<=(st.step||0)||st.done?'':'tabindex="-1" aria-disabled="true"'}><i></i><span>${s[1]}</span></a></li>`).join('')}</ol>`;
   view.innerHTML=head()+'<section id="stage"></section>';const stage=$('#stage');window.scrollTo(0,0);
