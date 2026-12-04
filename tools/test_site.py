@@ -101,11 +101,11 @@ def main():
                 page.wait_for_selector("#run .item", timeout=8000)
             except Exception:
                 print("REVIEW PAGE:", page.url, page.locator("#view").inner_text()[:400]); raise
-            # batches: 20 cards first, then "Do 10 more" until nothing is due
+            # batches: 40 cards first, then "Do 10 more" until nothing is due
             batches, n = [], 0
             while True:
                 k = int(re.search(r"(\d+) cards", page.locator("#rvn").inner_text()).group(1))
-                assert k <= (20 if not batches else 10), (batches, k)
+                assert k <= (40 if not batches else 10), (batches, k)
                 batches.append(k); n += run_items(page, 200)
                 lbl = page.locator("#act button").inner_text()
                 if "more" not in lbl: break

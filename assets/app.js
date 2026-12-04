@@ -409,7 +409,7 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
 function bindGloss(root){$$('.gl',root).forEach(b=>b.onclick=e=>{e.stopPropagation();$$('.gtip').forEach(t=>t.remove());const t=document.createElement('span');t.className='gtip';t.textContent=b.dataset.g;b.after(t);setTimeout(()=>document.addEventListener('click',()=>t.remove(),{once:true}),0)})}
 
 /* ----- daily review ----- */
-/* the daily review comes in batches (Alex, 2026-12-02): 20 cards, then "Do 10 more" for as long as cards are due.
+/* the daily review comes in batches (Alex, 2026-12-02; 40 since 2026-12-04): 40 cards, then "Do 10 more" for as long as cards are due.
    Each batch: oldest mistakes ~40%, grammar ~25% (+ the daily perfectum/imperfectum), most overdue words for the rest;
    if one kind runs out, the others fill the batch. Unanswered cards stay due and come first next time. */
 const stillDue=()=>dueErrs().length+dueGram().length+dueWords().length+strandItems(9).length;
@@ -424,7 +424,7 @@ function reviewBatch(n){const eDue=x=>(S.errs[x.id]||{}).due||0;
   while(errs.length||words.length||gram.length){if(words.length)items.push(words.shift());if(errs.length)items.push(errs.shift());if(gram.length)items.push(gram.shift());if(words.length)items.push(words.shift())}
   return items}
 function viewReview(){setNav('review');ticking=true;
-  const items=reviewBatch(20);
+  const items=reviewBatch(40);
   if(!items.length){ticking=false;const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.entries(S.gram).filter(([k])=>k[0]!=='_').map(([k,g])=>g.due)).sort((a,b)=>a-b)[0];
     view.innerHTML=`<div class="card"><h1>Daily review</h1><p>Nothing due right now. ${nx?'Next cards: '+fmt(dayDate(nx))+'.':'Finish a module to fill your review deck.'}</p><p class="small mut">Spacing works because you forget a little in between. Coming back tomorrow is the point.</p><a class="btn" href="#/">Back</a></div>`;return}
   const left=stillDue()-items.length;
