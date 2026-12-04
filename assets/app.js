@@ -228,7 +228,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!act.hidden&&actFn&&
 
 /* ---------- helpers ---------- */
 const DAY=['zo','ma','di','wo','do','vr','za'],MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
-function planDate(n){const [y,m,d]=CO.start.split('-').map(Number);const s=new Date(y,m-1,d);const wk=Math.floor((n-1)/2),slot=(n-1)%2;const dt=new Date(s);dt.setDate(s.getDate()+wk*7+(CO.days[slot]-CO.days[0]));return dt}
+/* dates: two a week from COURSE.start; from COURSE.every.from on, one session every COURSE.every.days days */
+const ymd=t=>{const [y,m,d]=t.split('-').map(Number);return new Date(y,m-1,d)};
+function planDate(n){const E=CO.every,f=E&&C.find(c=>c.id===E.from);if(f&&n>=f.slot){const dt=ymd(E.date);dt.setDate(dt.getDate()+(n-f.slot)*E.days);return dt}
+  const [y,m,d]=CO.start.split('-').map(Number);const s=new Date(y,m-1,d);const wk=Math.floor((n-1)/2),slot=(n-1)%2;const dt=new Date(s);dt.setDate(s.getDate()+wk*7+(CO.days[slot]-CO.days[0]));return dt}
 const fmt=dt=>DAY[dt.getDay()]+' '+dt.getDate()+' '+MND[dt.getMonth()];
 const pct=s=>s&&s[1]?Math.round(100*s[0]/s[1]):null;
 function modScore(m){if(!m||!m.sc)return null;const v=Object.values(m.sc).filter(s=>s&&s[1]);if(!v.length)return null;return Math.round(100*v.reduce((a,s)=>a+s[0],0)/v.reduce((a,s)=>a+s[1],0))}
