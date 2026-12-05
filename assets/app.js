@@ -127,13 +127,26 @@ function runItems(root,items,opts){
   next()}
 
 /* word-level diff for dictation */
+/* letter-level diff of one word: [['=',c]|['+',c missing from yours]|['-',c extra in yours]] */
+function charOps(x,y){x=[...x];y=[...y];const m=x.length,n=y.length,L=[...Array(m+1)].map(()=>Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=x[i]===y[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const out=[];let i=0,j=0;while(i<m||j<n){if(i<m&&j<n&&x[i]===y[j]){out.push(['=',x[i]]);i++;j++}else if(j<n&&(i>=m||L[i][j+1]>=L[i+1][j])){out.push(['+',y[j]]);j++}else{out.push(['-',x[i]]);i++}}
+  return out}
 function diffWords(input,target){const a=nrm(input).split(' ').filter(Boolean),b=nrm(target).split(' ').filter(Boolean);
   const m=a.length,n=b.length,D=[...Array(m+1)].map(()=>Array(n+1).fill(0));for(let i=0;i<=m;i++)D[i][0]=i;for(let j=0;j<=n;j++)D[0][j]=j;
-  const cost=(x,y)=>x===y?0:deacc(x)===deacc(y)||(y.length>4&&lev(x,y)===1)?.4:1;
+  const cost=(x,y)=>x===y?0:deacc(x)===deacc(y)||(y.length>4&&lev(x,y)===1)?.4:1.01;/* a different word costs a hair more than a missing/extra one, so matching words stay aligned */
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+cost(a[i-1],b[j-1]));
-  let i=m,j=n;const ops=[];while(i||j){if(i&&j&&D[i][j]===D[i-1][j-1]+cost(a[i-1],b[j-1])){ops.unshift([cost(a[i-1],b[j-1])===0?'=':'~',a[i-1],b[j-1]]);i--;j--}else if(j&&D[i][j]===D[i][j-1]+1){ops.unshift(['-',null,b[j-1]]);j--}else{ops.unshift(['+',a[i-1],null]);i--}}
-  const bad=ops.filter(o=>o[0]==='-'||o[0]==='+').length,minor=ops.filter(o=>o[0]==='~').length;
-  const html='<div class="diff">'+ops.map(o=>o[0]==='='?`<span>${esc(o[1])}</span>`:o[0]==='~'?`<span class="dm" title="you: ${esc(o[1])}">${esc(o[2])}</span>`:o[0]==='-'?`<span class="dmiss">${esc(o[2])}</span>`:`<s>${esc(o[1])}</s>`).join(' ')+'</div><p class="small mut">Correct: <b>'+esc(target)+'</b></p>';
+  let i=m,j=n;const ops=[];while(i||j){if(i&&j&&D[i][j]===D[i-1][j-1]+cost(a[i-1],b[j-1])){{const c=cost(a[i-1],b[j-1]);ops.unshift([c===0?'=':c<1?'~':'x',a[i-1],b[j-1]])};i--;j--}else if(j&&D[i][j]===D[i][j-1]+1){ops.unshift(['-',null,b[j-1]]);j--}else{ops.unshift(['+',a[i-1],null]);i--}}
+  const bad=ops.filter(o=>o[0]==='-'||o[0]==='+'||o[0]==='x').length,minor=ops.filter(o=>o[0]==='~').length;
+  /* every difference is spelled out (Alex, 2026-12-05: "make the error more explicit"): in the sentence, a slip shows
+     your word with extra letters struck out and missing letters inserted; below, one line per difference. */
+  const why=o=>{if(o[0]==='x')return`<li>Wrong word: you wrote <s>${esc(o[1])}</s>, correct is <b>${esc(o[2])}</b></li>`;if(o[0]==='-')return`<li>Missing word: <b>${esc(o[2])}</b></li>`;if(o[0]==='+')return`<li>Extra word: <s>${esc(o[1])}</s> is not in the sentence</li>`;
+    const c=charOps(o[1],o[2]),ins=c.filter(x=>x[0]==='+').map(x=>x[1]),del=c.filter(x=>x[0]==='-').map(x=>x[1]);
+    const what=deacc(o[1])===deacc(o[2])?'accent':ins.length&&!del.length?`missing letter${ins.length>1?'s':''} <b>${esc(ins.join(', '))}</b>`:del.length&&!ins.length?`extra letter${del.length>1?'s':''} <b>${esc(del.join(', '))}</b>`:`<b>${esc(ins.join(''))}</b> instead of <b>${esc(del.join(''))}</b>`;
+    return`<li>You wrote <s>${esc(o[1])}</s>, correct is <b>${esc(o[2])}</b>: ${what}</li>`};
+  const merged=(x,y)=>charOps(x,y).map(c=>c[0]==='='?esc(c[1]):c[0]==='+'?`<ins>${esc(c[1])}</ins>`:`<del>${esc(c[1])}</del>`).join('');
+  const html='<div class="diff">'+ops.map(o=>o[0]==='='?`<span>${esc(o[1])}</span>`:o[0]==='~'?`<span class="dm">${merged(o[1],o[2])}</span>`:o[0]==='x'?`<s>${esc(o[1])}</s> <span class="dmiss">${esc(o[2])}</span>`:o[0]==='-'?`<span class="dmiss">${esc(o[2])}</span>`:`<s>${esc(o[1])}</s>`).join(' ')+'</div>'+
+    `<ul class="dwhy">${ops.filter(o=>o[0]!=='=').map(why).join('')}</ul><p class="small mut">Correct: <b>${esc(target)}</b></p>`;
   return{ok:bad===0&&minor<=1,minor:minor>0,html:bad||minor?html:''}}
 
 /* ---------- logging: error bank + SRS ---------- */
