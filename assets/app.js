@@ -72,15 +72,19 @@ function play(src,rate,btn){return new Promise(res=>{stopAudio();if(!src){res();
   let fin=false;const end=()=>{if(fin)return;fin=true;if(btn)btn.classList.remove('playing');if(AUD===a)AUD=null;res()};a._end=end;a.onended=end;a.onerror=end;a.play().catch(end)})}
 /* play a list of clips in order; tapping the button again stops */
 let seqId=0;
-async function playSeq(list,btn,gap){if(btn&&btn.classList.contains('playing')){seqId++;stopAudio();return}const my=++seqId;
-  for(const s of list||[]){if(my!==seqId)break;await play(s,rate(),btn);if(btn&&my===seqId)btn.classList.add('playing');if(gap)await new Promise(r=>setTimeout(r,gap))}
+/* pause (Alex, 2026-12-05): pauseSeq() holds the current clip and the sequence where they are; calling it again resumes */
+let paused=false;const holdWhilePaused=async my=>{while(paused&&my===seqId)await new Promise(r=>setTimeout(r,150))};
+function pauseSeq(){if(!paused){paused=true;if(AUD)AUD.pause()}else{paused=false;if(AUD)AUD.play().catch(()=>{})}return paused}
+function stopSeq(){seqId++;paused=false;stopAudio()}
+async function playSeq(list,btn,gap){if(btn&&btn.classList.contains('playing')){stopSeq();return}paused=false;const my=++seqId;
+  for(const s of list||[]){await holdWhilePaused(my);if(my!==seqId)break;await play(s,rate(),btn);if(btn&&my===seqId)btn.classList.add('playing');if(gap)await new Promise(r=>setTimeout(r,gap));await holdWhilePaused(my)}
   if(my===seqId&&btn)btn.classList.remove('playing')}
 /* listening speed: normal, slow (0.75) or slower (0.6); the two buttons toggle, one at a time, and stay set across steps */
 let slow=0;const SPEEDS=[[1,'🐢 Slow'],[2,'🐌 Slower']];
 const speedBtn=()=>SPEEDS.map(([k,l])=>`<button class="chip speed${slow===k?' on':''}" type="button" data-speed="${k}">${l}</button>`).join(' ');
 function bindSpeed(root){$$('[data-speed]',root).forEach(b=>b.onclick=()=>{const k=+b.dataset.speed;slow=slow===k?0:k;$$('[data-speed]').forEach(x=>x.classList.toggle('on',+x.dataset.speed===slow))})}
 const rate=()=>slow===2?.6:slow===1?.75:1;
-const icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',icoPause='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 
 /* ---------- item runner ----------
    items: [{t:'mc'|'tf'|'type'|'order'|'dict'|'card', id, q, ...}]
@@ -264,7 +268,7 @@ function loadModule(id){return new Promise((res,rej)=>{if(window.NL_MOD&&NL_MOD[
 
 /* ---------- views ---------- */
 let curMod=null;
-function route(){stopAudio();ticking=false;curMod=null;setAct(null);busyItem=false;
+function route(){stopSeq();ticking=false;curMod=null;setAct(null);busyItem=false;
   const h=location.hash.replace(/^#\/?/,'').split('/');
   if(h[0]==='m'&&h[1])return viewModule(h[1],h[2]==='end'?-1:h[2]!=null&&h[2]!==''?+h[2]:null);
   if(h[0]==='grammar')return viewGrammar();
@@ -358,9 +362,12 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
     bindGloss(stage);bindSpeed(stage);const ra=$('#rau');if(ra)ra.onclick=()=>AUD?stopAudio():play(R.au,rate(),ra);
     runItems($('#run'),R.qs.map((q,k)=>Object.assign({id:id+'.r.'+k},q)),{sk:'read',mod:id,onDone:s=>{sc('read',s);$('#run').innerHTML=`<p class="good-t">✓ ${s[0]}/${s[1]} correct.</p>`+(R.after?md(R.after):'');setAct(nxl,nxt,true)}})}
   else if(kind==='listen'){const L=M.listen;
-    stage.innerHTML=`<div class="card"><p class="eyebrow">${esc(L.type||'Listening')}</p><h2>${esc(L.title)}</h2>${L.intro?`<p class="small">${esc(L.intro)}</p>`:''}<p class="small mut">Listen once without reading, then a second time if you need it. The transcript appears after the questions.</p><div class="row"><button class="btn ghost" type="button" id="lall">${icoPlay} Play</button>${speedBtn()}<span class="small mut" id="lcount"></span></div><div id="tr" hidden></div></div><div class="card"><h2>Questions</h2><div id="run"></div></div>`;
+    stage.innerHTML=`<div class="card"><p class="eyebrow">${esc(L.type||'Listening')}</p><h2>${esc(L.title)}</h2>${L.intro?`<p class="small">${esc(L.intro)}</p>`:''}<p class="small mut">Listen once without reading, then a second time if you need it. The transcript appears after the questions.</p><div class="row"><button class="btn ghost" type="button" id="lall">${icoPlay} Play</button><button class="btn ghost" type="button" id="lpause" hidden>${icoPause} Pause</button>${speedBtn()}<span class="small mut" id="lcount"></span></div><div id="tr" hidden></div></div><div class="card"><h2>Questions</h2><div id="run"></div></div>`;
     bindSpeed(stage);let plays=0;const lb=$('#lall');
-    lb.onclick=()=>{if(!lb.classList.contains('playing')){plays++;$('#lcount').textContent='played '+plays+'×'}playSeq(L.lines.map(l=>l.au),lb,250)};
+    const pb=$('#lpause');pb.onclick=()=>{pb.innerHTML=pauseSeq()?icoPlay+' Resume':icoPause+' Pause'};
+    lb.onclick=async()=>{if(lb.classList.contains('playing')){stopSeq();return}plays++;$('#lcount').textContent='played '+plays+'×';
+      lb.innerHTML='■ Stop';pb.hidden=false;pb.innerHTML=icoPause+' Pause';await playSeq(L.lines.map(l=>l.au),lb,250);
+      if(!lb.classList.contains('playing')){lb.innerHTML=icoPlay+' Play again';pb.hidden=true}};
     const showTr=()=>{const t=$('#tr');t.hidden=false;t.innerHTML='<h3>Transcript</h3>'+L.lines.map((l,k)=>`<p class="tl"><button class="pbtn sm" type="button" data-l="${k}" aria-label="Replay">${icoPlay}</button>${l.who?`<b>${esc(l.who)}:</b> `:''}${inline(l.t)}</p>`).join('');bindGloss(t);$$('[data-l]',t).forEach(b=>b.onclick=()=>play(L.lines[+b.dataset.l].au,rate(),b))};
     /* in the module the whole recording is above; lau (the relevant lines) is kept so the error bank can replay just that part later */
     const qs=L.qs.map((q,k)=>Object.assign({id:id+'.l.'+k},q,{lau:(q.l||[]).map(n=>L.lines[n].au)}));
