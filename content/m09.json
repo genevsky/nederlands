@@ -1,0 +1,172 @@
+{
+ "id": "m09", "n": 9, "lvl": "A2+", "title": "Bij de huisarts", "en": "Health", "flow": 2,
+ "goals": [
+  "Say what's wrong when you're ill: *Mijn keel doet pijn, ik heb koorts.*",
+  "Understand how a GP practice works: appointments, cancelling, prescriptions, the huisartsenpost",
+  "Say which person or thing you mean with **die** and **dat**: *de huisarts die ik heb, het medicijn dat ik neem*",
+  "Cancel an appointment by email"
+ ],
+ "feedback": {
+  "for": ["m08"],
+  "text": "Ik verkoop een mooie bank en een grote kast. De bank is grijs en ook groot. Er [[Kunnen|PUNCT|kunnen|No capital letter in the middle of a sentence.]] acht mensen op de bank zitten. De kast is wit en [[170cm lang|WORD|170 cm hoog|Things that stand up are **hoog** (tall, high); **lang** is for length: *een lange bank*. And put a space between the number and the unit: *170 cm*.]]. De prijzen zijn €500 voor de bank en €200 voor de kast. Als je beide [[koop dan|VERB|koopt, dan|*je* + verb = stem **+ t**: *je ==koopt==*. Only when *je* comes **after** the verb is there no -t: *Koop je beide?* And a comma closes the *als*-clause.]] krijg je €100 korting. Je mag deze meubels op zaterdag [[or|WORD|of|*or* is English. Dutch: **of**.]] zondag ophalen.",
+  "items": [
+   {"you": "Als je beide koop dan krijg je €100 korting.", "better": "Als je beide koopt, dan krijg je €100 korting.", "why": "*je/jij* + verb: stem **+ t** (*je koopt, jij woont*). Only when *je* comes after the verb is there no -t: *Koop je beide?*"},
+   {"you": "De kast is wit en 170cm lang.", "better": "De kast is wit en 170 cm hoog.", "why": "Things that stand up are **hoog**; **lang** is for length. A space before *cm*."},
+   {"you": "op zaterdag or zondag", "better": "op zaterdag of zondag", "why": "*or* = **of**."},
+   {"you": "Er Kunnen acht mensen op de bank zitten.", "better": "Er kunnen acht mensen op de bank zitten.", "why": "Capitals only at the start of a sentence and for names."}
+  ],
+  "note": "**Your Marktplaats ad.** 61 words, clear and friendly. Good: *een mooie bank, een grote kast* (an -e before the noun) and *De bank is grijs* (no -e after the verb): exactly the rule from Module 8. Level: A2+. Two points of the task are missing: **how old** the furniture is and **whether it's still in good condition** (*De bank is drie jaar oud en nog in goede staat.*). From your Les 2 text: *Ik geeef weg dit speelhuisje* should be *Dit speelhuisje geef ik weg* (one e in *geef*, and the small part of a separable verb goes to the end). Next: *je/jij* + verb gets **-t** (*je koopt*)."
+ },
+ "personal": [
+  {"t": "type", "q": "**Als je de bank en de kast _____, krijg je korting.** (kopen, present)", "a": ["koopt"], "x": "*je* + verb → stem **+ t**: *je ==koopt==*. No -t only when *je* comes after the verb: *Koop je …?*"},
+  {"t": "order", "q": "*I'm taking this lamp with me.*", "a": ["Ik neem deze lamp mee.", "Deze lamp neem ik mee."], "x": "*de lamp* → **deze**. Separable *meenemen*: *mee* goes to the end."},
+  {"t": "type", "q": "**_____ huis daar is van mijn zus.**\n\n*that house, over there*", "a": ["Dat"], "x": "*het huis*, over there → **dat** (Les 2)."},
+  {"t": "type", "q": "Translate: *I like tea better than coffee.* (use *vinden* + *lekker*)", "a": ["Ik vind thee lekkerder dan koffie."], "x": "*vinden* + comparative: *Ik vind thee ==lekkerder== dan koffie.*"},
+  {"t": "type", "q": "**Wat is er met je fiets _____?** (gebeuren, participle)", "a": ["gebeurd"], "x": "*ge-* verbs get no extra ge-; *gebeur* ends in r → **-d**: ==gebeurd==, with *zijn*."}
+ ],
+ "words": [
+  {"nl": "de huisarts", "en": "GP, family doctor", "ex": "Ik moet morgen naar de huisarts.", "cz": "huisarts"},
+  {"nl": "de doktersassistent", "en": "doctor's assistant (practice nurse at reception)", "ex": "De doktersassistent vraagt wat uw klachten zijn.", "cz": "doktersassistent"},
+  {"nl": "de koorts", "en": "fever", "ex": "Mijn dochter heeft hoge koorts.", "cz": "koorts"},
+  {"nl": "hoesten", "en": "to cough", "ex": "Ik hoest al drie dagen.", "cz": "hoest", "form": "present"},
+  {"nl": "pijn doen", "en": "to hurt", "ex": "Mijn knie doet pijn.", "cz": "doet pijn", "form": "present"},
+  {"nl": "de keel", "en": "throat", "ex": "Ik heb pijn in mijn keel.", "cz": "keel"},
+  {"nl": "de rug", "en": "back (of the body)", "ex": "Hij slaapt altijd op zijn rug.", "cz": "rug"},
+  {"nl": "verkouden", "en": "having a cold", "ex": "Ik ben al een week verkouden.", "cz": "verkouden"},
+  {"nl": "het recept", "en": "prescription", "ex": "De huisarts schrijft een recept voor antibiotica.", "cz": "recept"},
+  {"nl": "de apotheek", "en": "pharmacy", "ex": "Je haalt de medicijnen bij de apotheek.", "cz": "apotheek"},
+  {"nl": "het medicijn", "en": "medicine (one kind)", "ex": "Neemt u dit medicijn drie keer per dag.", "cz": "medicijn"},
+  {"nl": "het ziekenhuis", "en": "hospital", "ex": "Hij ligt al een week in het ziekenhuis.", "cz": "ziekenhuis"},
+  {"nl": "afzeggen", "en": "to cancel (an appointment)", "ex": "Ik moet mijn afspraak helaas afzeggen.", "cz": "afzeggen"},
+  {"nl": "de huisartsenpost", "en": "out-of-hours GP service", "ex": "In het weekend belt u de huisartsenpost.", "cz": "huisartsenpost"},
+  {"nl": "beterschap", "en": "get well soon (to someone who is ill)", "ex": "Ik hoor dat je ziek bent. Veel beterschap!", "cz": "beterschap"}
+ ],
+ "preps": [
+  {"nl": "last hebben van", "en": "to suffer from, be bothered by", "ex": "Ik heb al weken last van mijn rug.", "cz": "van"},
+  {"nl": "zorgen voor", "en": "to take care of", "ex": "Wie zorgt voor de kinderen als je ziek bent?", "cz": "voor"},
+  {"nl": "bang zijn voor", "en": "to be afraid of", "ex": "Mijn zoon is bang voor de tandarts.", "cz": "voor"},
+  {"nl": "beginnen met", "en": "to start (with)", "ex": "U begint morgen met de antibiotica.", "cz": "met"}
+ ],
+ "read": {
+  "type": "Website van een huisarts",
+  "title": "Welkom bij Huisartsenpraktijk De Brug",
+  "intro": "You've just moved and registered with a new GP. Read the practice's information page once for the main idea, then answer the questions.",
+  "text": "Bent u nieuw in de buurt? Welkom! Hieronder leest u hoe onze praktijk werkt.\n\nVoor een afspraak belt u tussen 8.00 en 10.00 uur. Daarna is de lijn vaak druk. Een doktersassistent stelt u eerst een paar vragen over uw klachten. Zij is geen arts, maar zij {beoordeelt|judges, assesses} wel hoe snel u moet komen. Voor een kort gesprek van tien minuten kunt u ook online een afspraak maken. Heeft u meer tijd nodig, bijvoorbeeld voor twee problemen? Zeg dat dan meteen. Dan regelen wij een dubbele afspraak.\n\nKunt u niet komen? Zeg uw afspraak dan minstens 24 uur van tevoren af, of verzet hem naar een andere dag. Een afspraak die u niet op tijd afzegt, moet u zelf betalen. Dat kost 25 euro.\n\nHeeft u medicijnen nodig die u al vaker heeft gehad? Dan hoeft u niet langs te komen. Vraag een {herhaalrecept|repeat prescription} aan via onze website. Na twee werkdagen ligt het medicijn klaar bij de apotheek die u heeft gekozen. Vergeet uw {verzekeringspas|health insurance card} niet.\n\nNa 17.00 uur en in het weekend is onze praktijk gesloten. Is er iets {dringends|urgent} gebeurd dat niet kan wachten tot de volgende werkdag? Bel dan de huisartsenpost. Het nummer staat op onze website. Bij {levensgevaar|danger to life} belt u altijd direct 112.\n\nElk najaar krijgen mensen van 60 jaar en ouder een uitnodiging voor de gratis {griepprik|flu jab}. Heeft u een uitnodiging gekregen, maar kunt u niet op de datum die in de brief staat? Bel ons, dan spreken we samen een ander moment af.\n\nWe zien u graag in onze praktijk!",
+  "qs": [
+   {"t": "mc", "q": "Voor wie is deze tekst vooral bedoeld?", "o": ["Nieuwe patiënten van de praktijk", "Doktersassistenten", "Apothekers", "Mensen die in het ziekenhuis liggen"], "a": 0, "ctx": "Bent u nieuw in de buurt? Welkom! Hieronder leest u hoe onze praktijk werkt."},
+   {"t": "type", "q": "Tussen hoe laat en hoe laat belt u voor een afspraak?", "a": ["tussen 8.00 en 10.00 uur", "tussen 8.00 en 10.00", "8.00 en 10.00", "8.00 en 10.00 uur", "tussen 8 en 10", "tussen 8 en 10 uur", "8 en 10", "van 8 tot 10", "van 8.00 tot 10.00", "8.00-10.00", "8-10", "tussen acht en tien", "tussen acht en tien uur"], "ctx": "Voor een afspraak belt u tussen 8.00 en 10.00 uur."},
+   {"t": "tf", "q": "De doktersassistent is ook arts.", "a": false, "ctx": "Zij is geen arts, maar zij beoordeelt wel hoe snel u moet komen."},
+   {"t": "type", "q": "Hoeveel betaalt u als u een afspraak niet op tijd afzegt?", "a": ["25 euro", "€25", "€ 25", "25", "vijfentwintig euro", "25 euro zelf"], "ctx": "Een afspraak die u niet op tijd afzegt, moet u zelf betalen. Dat kost 25 euro."},
+   {"t": "mc", "q": "Het is zaterdagavond. Uw kind heeft hoge koorts en u maakt zich zorgen. Wat doet u?", "o": ["U belt de huisartsenpost", "U belt maandag om 8 uur de praktijk", "U maakt online een afspraak van tien minuten", "U vraagt een herhaalrecept aan"], "a": 0, "ctx": "Is er iets dringends gebeurd dat niet kan wachten tot de volgende werkdag? Bel dan de huisartsenpost."},
+   {"t": "mc", "q": "U wilt met de huisarts over uw rug én over uw slechte slaap praten. Wat is het beste?", "o": ["Bij het bellen meteen zeggen dat het om twee problemen gaat", "Online een afspraak van tien minuten maken", "Na 17.00 uur de huisartsenpost bellen", "Een herhaalrecept aanvragen"], "a": 0, "ctx": "Heeft u meer tijd nodig, bijvoorbeeld voor twee problemen? Zeg dat dan meteen. Dan regelen wij een dubbele afspraak."}
+  ]
+ },
+ "listen": {
+  "type": "Consult",
+  "title": "Een week verkouden",
+  "intro": "Mrs Smit sees her GP. Listen for: what's wrong, what the doctor says it is, and what she should do.",
+  "voices": {"Dokter Meijer": "Xander (Enhanced)", "Mevrouw Smit": "Claire (Enhanced)"},
+  "lines": [
+   {"who": "Dokter Meijer", "t": "Goedemiddag, gaat u zitten. Wat kan ik voor u doen?"},
+   {"who": "Mevrouw Smit", "t": "Ik ben al een week verkouden. En ik hoest veel, vooral 's nachts."},
+   {"who": "Dokter Meijer", "t": "Heeft u ook koorts gehad?"},
+   {"who": "Mevrouw Smit", "t": "Ja, gisteren had ik een beetje koorts."},
+   {"who": "Dokter Meijer", "t": "En doet uw keel pijn?"},
+   {"who": "Mevrouw Smit", "t": "Ja, en ik slaap ook slecht."},
+   {"who": "Dokter Meijer", "t": "Ik ga even naar uw longen luisteren."},
+   {"who": "Mevrouw Smit", "t": "Is het iets ernstigs?"},
+   {"who": "Dokter Meijer", "t": "Nee, het is een virus. Antibiotica helpen daar niet."},
+   {"who": "Mevrouw Smit", "t": "Wat kan ik dan het beste doen?"},
+   {"who": "Dokter Meijer", "t": "Veel water drinken en goed rusten. Paracetamol helpt tegen de pijn."},
+   {"who": "Mevrouw Smit", "t": "Moet ik thuisblijven van mijn werk?"},
+   {"who": "Dokter Meijer", "t": "Ja, tot de koorts weg is. Bent u na een week niet beter? Bel dan opnieuw."},
+   {"who": "Mevrouw Smit", "t": "Dank u wel, dokter. Tot ziens."}
+  ],
+  "qs": [
+   {"t": "type", "q": "Hoe lang is mevrouw Smit al verkouden?", "a": ["een week", "al een week", "1 week", "één week", "een week lang"], "l": [1]},
+   {"t": "tf", "q": "Ze hoest vooral overdag.", "a": false, "l": [1]},
+   {"t": "mc", "q": "Waarom krijgt ze geen antibiotica?", "o": ["Het is een virus", "Ze heeft geen koorts", "De apotheek is gesloten", "Ze is bang voor medicijnen"], "a": 0, "l": [8]},
+   {"t": "mc", "q": "Wat zegt de dokter dat ze moet doen?", "o": ["Veel drinken en rusten", "Morgen terugkomen", "Naar het ziekenhuis gaan", "Morgen weer gaan werken"], "a": 0, "l": [10]},
+   {"t": "mc", "q": "Wanneer moet ze opnieuw bellen?", "o": ["Als ze na een week nog niet beter is", "Morgenochtend om acht uur", "Zodra de koorts weg is", "Als ze weer gaat werken"], "a": 0, "l": [12]}
+  ],
+  "dict": [3, 4, 5, 9]
+ },
+ "gram": {
+  "title": "Die of dat: welke persoon, welk ding?",
+  "explain": "A **relative clause** (*betrekkelijke bijzin*) says *which* person or thing you mean. English uses *who, which, that*: *the doctor **who** helped me*, *the medicine **that** I take*. Dutch uses **die** or **dat**, with the same choice as in Les 2.\n\n| the noun is … | relative word | example |\n|---|---|---|\n| a de-word | ==die== | *de huisarts ==die== ik bel* |\n| a het-word | ==dat== | *het recept ==dat== ik krijg* |\n| plural (also of het-words) | ==die== | *de kinderen ==die== ziek zijn* |\n\n**The verb goes to the end.** A relative clause is a bijzin, like *omdat* and *dat* in Module 4, so all its verbs go to the end:\n- *de apotheek ==die== naast de school ==zit==*\n- *het medicijn ==dat== ik gisteren ==heb gehaald==* (or *gehaald heb*)\n- Separable verbs join up again: *de afspraak ==die== ik ==afzeg==*\n\n**Right after the noun.** If the main clause goes on after it, put a comma, and the main verb comes straight after it:\n\n*De dokter ==die== ik gisteren ==zag==, ==was== heel aardig.*\n\n**Two sentences → one:**\n\n*Ik heb een huisarts. ==De huisarts== luistert goed.* → *Ik heb een huisarts ==die== goed ==luistert==.*\n\n*die* replaces the second *de huisarts*.\n\n**Traps**\n- Look at the **noun**, not at *een*: *een huis ==dat==* (het huis), *een arts ==die==* (de arts).\n- Plural is always **die**: *de medicijnen ==die==*, *de huizen ==die==*.\n- Don't add *hij* or *het* again: *de arts die ~~hij~~ aardig is* ✗ → *de arts die aardig is*.\n- After *zeggen, denken, weten*, **dat** means *that* (Module 4): *Ik denk ==dat== ik griep heb.* That *dat* never changes to *die*.",
+  "check": [
+   {"t": "mc", "q": "de huisarts _____ ik bel", "o": ["die", "dat"], "a": 0, "keep": true, "x": "*de huisarts* → **die**."},
+   {"t": "mc", "q": "het medicijn _____ ik neem", "o": ["die", "dat"], "a": 1, "keep": true, "x": "*het medicijn* → **dat**."},
+   {"t": "mc", "q": "Which is correct?", "o": ["de kinderen die ziek zijn", "de kinderen dat ziek zijn", "de kinderen die zijn ziek"], "a": 0, "keep": true, "x": "Plural → **die**, and the verb at the end: *die ziek ==zijn==*."}
+  ],
+  "items": [
+   {"t": "mc", "q": "**Het ziekenhuis _____ bij ons in de buurt staat, is nieuw.**", "o": ["die", "dat"], "a": 1, "keep": true, "x": "*het ziekenhuis* → **dat**."},
+   {"t": "mc", "q": "**De pillen _____ ik van de dokter kreeg, helpen goed.**", "o": ["die", "dat"], "a": 0, "keep": true, "x": "Plural → always **die**."},
+   {"t": "tf", "q": "*Ik heb een recept die ik moet ophalen.*\n\nThis sentence is correct.", "a": false, "x": "*het recept* → **dat**: *een recept ==dat== ik moet ophalen*. Look at the noun, not at *een*."},
+   {"t": "type", "q": "**Ik bel de apotheek _____ naast de supermarkt zit.**", "a": ["die"], "x": "*de apotheek* → **die**."},
+   {"t": "type", "q": "**Mijn zoon heeft een vriendje _____ ook ziek is.**", "a": ["dat"], "x": "Words ending in **-je** are always het (Les 2): *het vriendje* → **dat**."},
+   {"t": "type", "q": "**De buren _____ naast ons wonen, hebben griep.**", "a": ["die"], "x": "Plural → **die**."},
+   {"t": "mc", "q": "Which is correct?", "o": ["De arts die ik gisteren zag, was aardig.", "De arts die zag ik gisteren, was aardig.", "De arts die ik zag gisteren, was aardig."], "a": 0, "keep": true, "x": "In the relative clause the verb goes to the **end** (*die ik gisteren ==zag==*); then the main verb follows: *, ==was== aardig*."},
+   {"t": "type", "q": "Make one sentence with **die** or **dat**:\n\n*Ik heb een huisarts. De huisarts luistert goed.*", "a": ["Ik heb een huisarts die goed luistert."], "x": "*die* replaces *de huisarts*; the verb goes to the end: *die goed ==luistert==*."},
+   {"t": "type", "q": "Make one sentence with **die** or **dat**:\n\n*Ik neem het medicijn. Het medicijn helpt tegen de pijn.*", "a": ["Ik neem het medicijn dat tegen de pijn helpt.", "Ik neem het medicijn dat helpt tegen de pijn."], "x": "*het medicijn* → **dat**, verb at the end: *dat tegen de pijn ==helpt==*."},
+   {"t": "type", "q": "Make one sentence with **die** or **dat** (*afzeggen* is separable):\n\n*Dit is de afspraak. Ik zeg de afspraak af.*", "a": ["Dit is de afspraak die ik afzeg."], "x": "At the end of a bijzin, a separable verb joins up again: *die ik ==afzeg==* (Module 3)."},
+   {"t": "order", "q": "*We are looking for a GP who speaks English.*", "a": ["We zoeken een huisarts die Engels spreekt."], "x": "*de huisarts* → **die**; the verb goes to the end: *die Engels ==spreekt==*."},
+   {"t": "type", "q": "Translate: *The medicine that I take is expensive.*", "a": ["Het medicijn dat ik neem, is duur.", "Het medicijn dat ik neem is duur."], "x": "*het medicijn* → **dat**; *ik neem* at the end of the bijzin, then *is* straight after."}
+  ],
+  "review": [
+   {"t": "type", "q": "**Het boek _____ op tafel ligt, is van mij.**", "a": ["dat"], "x": "*het boek* → **dat**."},
+   {"t": "type", "q": "**De vrouw _____ daar loopt, is mijn buurvrouw.**", "a": ["die"], "x": "*de vrouw* → **die**."},
+   {"t": "type", "q": "**Waar zijn de schoenen _____ ik gisteren heb gekocht?**", "a": ["die"], "x": "Plural → **die**."},
+   {"t": "mc", "q": "Which is correct?", "o": ["Ik heb een fiets die snel is.", "Ik heb een fiets dat snel is.", "Ik heb een fiets die is snel."], "a": 0, "keep": true, "x": "*de fiets* → **die**, and the verb at the end: *die snel ==is==*."},
+   {"t": "type", "q": "Make one sentence with **die** or **dat**:\n\n*We hebben een nieuw huis. Het huis heeft een grote tuin.*", "a": ["We hebben een nieuw huis dat een grote tuin heeft.", "Wij hebben een nieuw huis dat een grote tuin heeft."], "x": "*het huis* → **dat**, verb at the end."},
+   {"t": "type", "q": "Translate: *The train that I take is often late.*", "a": ["De trein die ik neem, is vaak te laat.", "De trein die ik neem is vaak te laat.", "De trein die ik neem, heeft vaak vertraging.", "De trein die ik neem heeft vaak vertraging."], "x": "*de trein* → **die**; then the main verb: *, ==is== vaak te laat*."},
+   {"t": "type", "q": "**Het meisje _____ naast mijn dochter zit, heet Sara.**", "a": ["dat"], "x": "*het meisje* (-je → het) → **dat**."}
+  ]
+ },
+ "tenses": {
+  "perfectum": [
+   {"t": "type", "q": "**Ik heb gisteren de huisarts _____.** (bellen, participle)", "a": ["gebeld"], "x": "*bel* ends in l → **-d**: ==gebeld==."},
+   {"t": "type", "q": "**Mijn dochter is twee dagen in bed _____.** (blijven, participle)", "a": ["gebleven"], "x": "Irregular: *blijven* → ==gebleven==, with **zijn**."},
+   {"t": "type", "q": "**Hebben jullie de medicijnen al _____?** (halen, participle)", "a": ["gehaald"], "x": "*haal* → **-d**: ==gehaald==."},
+   {"t": "type", "q": "**Mijn zoon heeft de hele nacht _____.** (hoesten, participle)", "a": ["gehoest"], "x": "*hoest* already ends in t → no extra t: ==gehoest==."},
+   {"t": "type", "q": "**_____ je al naar de apotheek geweest?** (zijn or hebben, present)", "a": ["Ben"], "x": "*zijn* → participle *geweest*, with **zijn**: *==Ben== je … geweest?*"}
+  ],
+  "imperfectum": [
+   {"t": "type", "q": "**Gisteren _____ ik koorts.** (hebben, past)", "a": ["had"]},
+   {"t": "type", "q": "**Mijn dochter _____ de hele nacht.** (hoesten, past)", "a": ["hoestte"], "x": "*hoest*: t is in 't kofschip → **-te**: hoest-==te==."},
+   {"t": "type", "q": "**De kinderen _____ vorige week ziek.** (zijn, past)", "a": ["waren"]},
+   {"t": "type", "q": "**Ik _____ niet dat de apotheek gesloten was.** (weten, past)", "a": ["wist"], "x": "Irregular: *weten* → ==wist== (Les 1)."},
+   {"t": "type", "q": "**We _____ een uur in de wachtkamer.** (wachten, past)", "a": ["wachtten"], "x": "*wacht*: t → **-te**, plural **-ten**: wacht-==ten==."},
+   {"t": "type", "q": "**Mijn man _____ gisteren naar het ziekenhuis.** (gaan, past)", "a": ["ging"], "x": "Irregular: *gaan* → ==ging== (Les 1)."}
+  ]
+ },
+ "write": {
+  "type": "E-mail",
+  "title": "Een afspraak afzeggen",
+  "task": "U heeft morgen om 10.15 uur een afspraak bij uw huisarts, dokter Meijer. U kunt niet komen. Schrijf een e-mail aan de praktijk. Schrijf:\n- welke afspraak u afzegt;\n- waarom u niet kunt komen;\n- wanneer u wel kunt;\n- één vraag (bijvoorbeeld over een herhaalrecept).",
+  "en": "Formal: u, Geachte heer/mevrouw, Met vriendelijke groet. Use die or dat at least once: de afspraak die ik morgen heb, het medicijn dat ik gebruik.",
+  "min": 50, "max": 90,
+  "useful": ["Geachte heer/mevrouw,", "Ik heb morgen om … een afspraak bij dokter Meijer.", "Helaas kan ik niet komen, omdat …", "Daarom wil ik de afspraak afzeggen.", "Kan ik volgende week een nieuwe afspraak maken?", "het medicijn dat ik elke dag neem", "Met vriendelijke groet,"],
+  "check": ["All four points: which appointment, why you can't come, when you can, one question.", "At least one relative clause: **die** (de-word, plural) or **dat** (het-word), with the verb at the end.", "After *omdat* the verb goes to the end too.", "Formal: *u*, *Geachte …*, *Met vriendelijke groet*.", "50–90 words."],
+  "model": "Geachte heer/mevrouw,\n\nIk heb morgen om 10.15 uur een afspraak bij dokter Meijer. Helaas kan ik niet komen, omdat mijn zoon ziek is en ik voor hem moet zorgen. Daarom wil ik de afspraak afzeggen.\n\nKan ik volgende week een nieuwe afspraak maken? Op dinsdag en donderdag kan ik de hele dag.\n\nIk heb ook een vraag. Het medicijn dat ik voor mijn rug gebruik, is bijna op. Kan ik een herhaalrecept aanvragen?\n\nMet vriendelijke groet,\nSam de Vries"
+ },
+ "speak": {
+  "tip": "**ui** (*huisarts, buik, uit*) has no English twin. Round your lips as for *oo*, say a short *u* as in *hut*, and glide towards *ü* without opening your lips. It is **not** the *ow* of *house*: *huis* and *house* sound different.",
+  "lines": [{"t": "Ik ben al een week verkouden."}, {"t": "Mijn keel doet pijn en ik hoest veel."}, {"t": "De huisarts die ik heb, is heel aardig."}],
+  "task": "You phone the GP. In 30–60 seconds, tell the assistant what's wrong: since when you've been ill, what hurts, whether you have a fever and what you've already tried. Use one sentence with *die* or *dat* (*het medicijn dat ik heb geprobeerd, helpt niet*).",
+  "func": {
+   "title": "Bij de dokter: zeggen wat je hebt",
+   "tip": "The assistant always asks the same things: what's wrong, since when, any fever? Have three short sentences ready. **Ik heb last van …** works for anything that bothers you.",
+   "phrases": [
+    {"nl": "Ik voel me niet lekker.", "en": "I don't feel well."},
+    {"nl": "Ik heb last van mijn rug.", "en": "My back is bothering me."},
+    {"nl": "Mijn keel doet pijn.", "en": "My throat hurts."},
+    {"nl": "Ik heb sinds gisteren koorts.", "en": "I've had a fever since yesterday."},
+    {"nl": "Het wordt niet beter.", "en": "It isn't getting better."},
+    {"nl": "Kan ik vandaag nog langskomen?", "en": "Can I still come in today?"}
+   ]
+  },
+  "role": "Jij bent doktersassistent bij huisartsenpraktijk De Brug. Ik bel, want ik voel me niet lekker. Vraag wat mijn klachten zijn, sinds wanneer ik ziek ben, of ik koorts heb en wat ik al heb geprobeerd. Geef me daarna een afspraak of een advies. Praat eenvoudig Nederlands (niveau A2) en verbeter aan het eind mijn belangrijkste fouten, vooral die en dat (de huisarts die …, het medicijn dat …) en het werkwoord aan het eind van de bijzin."
+ },
+ "extra": "- On **thuisarts.nl** (written by Dutch GPs), look up *verkouden* and read the short advice. Find two sentences with *die* or *dat*.\n- Save the number of your own *huisartsenpost* in your phone."
+}
