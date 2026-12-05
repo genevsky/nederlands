@@ -62,7 +62,7 @@ function judge(input,answers,opts){opts=opts||{};const u=nrm(input);if(!u)return
   if(opts.article){for(const a of answers){const A=nrm(a);if(ART.test(A)){const bare=A.replace(ART,'');
     if(u===bare)return{ok:false,note:'Right word, but learn it with its article: **'+a+'**'};
     if(ART.test(u)&&u.replace(ART,'')===bare)return{ok:false,note:'Wrong article: it\'s **'+a+'**'}}}}
-  for(const a of answers){const A=nrm(a);const tol=A.length>=12?2:A.length>=5?1:0;if(tol&&lev(u,A)<=tol&&!(opts.article&&ART.test(A)&&!ART.test(u)))return{ok:true,typo:true,note:'Small typo, spelled: **'+a+'**'}}
+  for(const a of answers){const A=nrm(a);const tol=A.length>=12?2:A.length>=5?1:0;if(tol&&lev(u,A)<=tol&&!diffWords(u,A).bad&&!(opts.article&&ART.test(A)&&!ART.test(u)))/* a typo is a slip inside a word, never a different word (groot for grote) */return{ok:true,typo:true,note:'Small typo, spelled: **'+a+'**'}}
   return{ok:false,note:''}}
 
 /* ---------- audio ---------- */
@@ -117,7 +117,10 @@ function runItems(root,items,opts){
       const hb=$('[data-h]',A);if(hb)hb.onclick=()=>{hb.outerHTML=`<span class="hint">${esc(it.hint)}</span>`};
       const check=()=>{if(answered)return;if(!inp.value.trim()){inp.focus();return}
         if(it.t==='dict'){const r=diffWords(inp.value,it.a[0]);done({ok:r.ok,typo:r.ok&&r.minor,note:r.ok?(r.minor?'Tiny slips only.':''):''},r.html);return}
-        const r=judge(inp.value,it.a,{article:!!it.art});done(r,r.ok&&!r.note?'':'<b>'+esc(it.a[0])+'</b>')};
+        /* a wrong or nearly-right typed answer shows the same word-by-word comparison as dictation (Alex, 2026-12-05),
+           against the accepted answer closest to what you typed */
+        const r=judge(inp.value,it.a,{article:!!it.art});if(r.ok&&!r.note){done(r,'');return}
+        const best=it.a.map(a=>diffWords(inp.value,a)).sort((x,y)=>x.cost-y.cost)[0];done(r,best.html||'<b>'+esc(it.a[0])+'</b>')};
       inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();answered?next():check()}});
       setAct('Check',check);if(matchMedia('(pointer:fine)').matches)setTimeout(()=>inp.focus(),50)}
     else if(it.t==='order'){const target=it.a[0];const toks=target.replace(/[.?!]$/,'').split(' ');if(!it.keepCap)toks[0]=toks[0].toLowerCase();const end=(target.match(/[.?!]$/)||[''])[0];
@@ -136,22 +139,26 @@ function charOps(x,y){x=[...x];y=[...y];const m=x.length,n=y.length,L=[...Array(
   for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=x[i]===y[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
   const out=[];let i=0,j=0;while(i<m||j<n){if(i<m&&j<n&&x[i]===y[j]){out.push(['=',x[i]]);i++;j++}else if(j<n&&(i>=m||L[i][j+1]>=L[i+1][j])){out.push(['+',y[j]]);j++}else{out.push(['-',x[i]]);i++}}
   return out}
+/* a one-letter difference at the end of a word that changes its grammar is a mistake, not a typo:
+   an ending -e/-n/-t/-d/-s added or dropped (groen/groene, werk/werkt) or d↔t (gebeurd/gebeurt) */
+function gramEnd(x,y){const[s,l]=x.length<y.length?[x,y]:[y,x];
+  return l.length===s.length+1&&l.startsWith(s)&&/[entds]$/.test(l)||x.length===y.length&&x.slice(0,-1)===y.slice(0,-1)&&/[dt]/.test(x.slice(-1))&&/[dt]/.test(y.slice(-1))}
 function diffWords(input,target){const a=nrm(input).split(' ').filter(Boolean),b=nrm(target).split(' ').filter(Boolean);
   const m=a.length,n=b.length,D=[...Array(m+1)].map(()=>Array(n+1).fill(0));for(let i=0;i<=m;i++)D[i][0]=i;for(let j=0;j<=n;j++)D[0][j]=j;
-  const cost=(x,y)=>x===y?0:deacc(x)===deacc(y)||(y.length>4&&lev(x,y)===1)?.4:1.01;/* a different word costs a hair more than a missing/extra one, so matching words stay aligned */
+  const cost=(x,y)=>x===y?0:deacc(x)===deacc(y)||(y.length>4&&lev(x,y)===1&&!gramEnd(x,y))?.4:1.01;/* a different word costs a hair more than a missing/extra one, so matching words stay aligned */
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+cost(a[i-1],b[j-1]));
   let i=m,j=n;const ops=[];while(i||j){if(i&&j&&D[i][j]===D[i-1][j-1]+cost(a[i-1],b[j-1])){{const c=cost(a[i-1],b[j-1]);ops.unshift([c===0?'=':c<1?'~':'x',a[i-1],b[j-1]])};i--;j--}else if(j&&D[i][j]===D[i][j-1]+1){ops.unshift(['-',null,b[j-1]]);j--}else{ops.unshift(['+',a[i-1],null]);i--}}
   const bad=ops.filter(o=>o[0]==='-'||o[0]==='+'||o[0]==='x').length,minor=ops.filter(o=>o[0]==='~').length;
   /* every difference is spelled out (Alex, 2026-12-05: "make the error more explicit"): in the sentence, a slip shows
      your word with extra letters struck out and missing letters inserted; below, one line per difference. */
-  const why=o=>{if(o[0]==='x')return`<li>Wrong word: you wrote <s>${esc(o[1])}</s>, correct is <b>${esc(o[2])}</b></li>`;if(o[0]==='-')return`<li>Missing word: <b>${esc(o[2])}</b></li>`;if(o[0]==='+')return`<li>Extra word: <s>${esc(o[1])}</s> is not in the sentence</li>`;
+  const why=o=>{if(o[0]==='x')return`<li>${gramEnd(o[1],o[2])?'Wrong ending':'Wrong word'}: you wrote <s>${esc(o[1])}</s>, correct is <b>${esc(o[2])}</b></li>`;if(o[0]==='-')return`<li>Missing word: <b>${esc(o[2])}</b></li>`;if(o[0]==='+')return`<li>Extra word: <s>${esc(o[1])}</s> is not in the sentence</li>`;
     const c=charOps(o[1],o[2]),ins=c.filter(x=>x[0]==='+').map(x=>x[1]),del=c.filter(x=>x[0]==='-').map(x=>x[1]);
     const what=deacc(o[1])===deacc(o[2])?'accent':ins.length&&!del.length?`missing letter${ins.length>1?'s':''} <b>${esc(ins.join(', '))}</b>`:del.length&&!ins.length?`extra letter${del.length>1?'s':''} <b>${esc(del.join(', '))}</b>`:`<b>${esc(ins.join(''))}</b> instead of <b>${esc(del.join(''))}</b>`;
     return`<li>You wrote <s>${esc(o[1])}</s>, correct is <b>${esc(o[2])}</b>: ${what}</li>`};
   const merged=(x,y)=>charOps(x,y).map(c=>c[0]==='='?esc(c[1]):c[0]==='+'?`<ins>${esc(c[1])}</ins>`:`<del>${esc(c[1])}</del>`).join('');
   const html='<div class="diff">'+ops.map(o=>o[0]==='='?`<span>${esc(o[1])}</span>`:o[0]==='~'?`<span class="dm">${merged(o[1],o[2])}</span>`:o[0]==='x'?`<s>${esc(o[1])}</s> <span class="dmiss">${esc(o[2])}</span>`:o[0]==='-'?`<span class="dmiss">${esc(o[2])}</span>`:`<s>${esc(o[1])}</s>`).join(' ')+'</div>'+
     `<ul class="dwhy">${ops.filter(o=>o[0]!=='=').map(why).join('')}</ul><p class="small mut">Correct: <b>${esc(target)}</b></p>`;
-  return{ok:bad===0&&minor<=1,minor:minor>0,html:bad||minor?html:''}}
+  return{ok:bad===0&&minor<=1,minor:minor>0,bad,cost:D[m][n],html:bad||minor?html:''}}
 
 /* ---------- logging: error bank + SRS ---------- */
 function snapshot(it){const o={};['t','q','o','a','x','ctx','au','art','hint','kind','keep','keepCap'].forEach(k=>{if(it[k]!=null)o[k]=it[k]});if(it.lau&&it.lau.length)o.au=it.lau;return o}
