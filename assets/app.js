@@ -12,6 +12,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let AHEAD=false;const SEEN=new Set();/* review: practising ahead of schedule (see stillDue) */
 const DAYMS=864e5,today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAYMS);
 const dayDate=d=>new Date(d*DAYMS);
 const VER=window.NL_VER||'1';
@@ -194,7 +195,7 @@ function addWords(modId,words){const d=today(),L=[1,2,3].map(k=>loadOn(d+k));wor
 
 /* review deck: open errors due + words due */
 const isCheck=e=>e.res&&(e.cb===1||e.cb===2);
-function dueErrs(){const d=today();return Object.entries(S.errs).filter(([k,e])=>(!e.res||isCheck(e))&&e.due<=d).map(([k,e])=>varyDict(Object.assign({},e.it,(window.NL_Q||{})[k]||{},{id:k,_err:1,_n:e.n||1,kind:(isCheck(e)?'Check-back: an old mistake · ':'From your mistakes · ')+(SKILL[e.sk]||'')}),e))}
+function dueErrs(){const d=today();return Object.entries(S.errs).filter(([k,e])=>(!e.res||isCheck(e))&&(AHEAD?!SEEN.has(k):e.due<=d)).map(([k,e])=>varyDict(Object.assign({},e.it,(window.NL_Q||{})[k]||{},{id:k,_err:1,_n:e.n||1,kind:(isCheck(e)?'Check-back: an old mistake · ':'From your mistakes · ')+(SKILL[e.sk]||'')}),e))}
 /* most-missed first, then mixed up */
 const pickErrs=(L,n)=>shuffle(shuffle(L).sort((a,b)=>b._n-a._n).slice(0,n));
 (function(){const d=today();let ch=0;Object.values(S.errs).forEach(e=>{if(e.res&&e.cb==null){e.cb=1;e.due=Math.max(dayOf(e.ts||Date.now())+jit(14),d+1+Math.floor(Math.random()*7));ch=1}});if(ch)save()})();
@@ -211,11 +212,11 @@ function gramItem(id){const g=S.gram[id],P=(window.NL_GP||{})[id],Q=window.NL_Q|
   const wt=x=>1+2*((g.miss||{})[x]||0)+((S.errs[x]||{}).n||0);let r=Math.random()*pool.reduce((a,x)=>a+wt(x),0),pick=pool[0];
   for(const x of pool){r-=wt(x);if(r<=0){pick=x;break}}
   return Object.assign({},Q[pick],{id:'gr:'+pick,_gram:id,_gid:pick,kind:'Grammar review · '+P.t})}
-function dueGram(){addGram();const d=today();return Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&g.due<=d).sort((a,b)=>a[1].due-b[1].due||b[1].w-a[1].w).map(([k])=>gramItem(k)).filter(Boolean)}
+function dueGram(){addGram();const d=today();return Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&(AHEAD?!SEEN.has('g:'+k):g.due<=d)).sort((a,b)=>a[1].due-b[1].due||b[1].w-a[1].w).map(([k])=>gramItem(k)).filter(Boolean)}
 /* strands (NL_ST): the perfectum and the past tense come back in EVERY daily review, one item each, from all finished
    sessions that teach them, preferring items you missed and never one you saw recently. Asked once a day per strand;
    their state lives in S.gram['_st:<name>'] (synced with the grammar deck). */
-function strandItems(max,skip){const d=today(),ST=window.NL_ST||{},Q=window.NL_Q||{},out=[];skip=new Set(skip||[]);
+function strandItems(max,skip){if(AHEAD)return[];const d=today(),ST=window.NL_ST||{},Q=window.NL_Q||{},out=[];skip=new Set(skip||[]);
   const names=Object.keys(ST).filter(k=>((S.gram['_st:'+k]||{}).day||0)<d).sort((a,b)=>((S.gram['_st:'+a]||{}).day||0)-((S.gram['_st:'+b]||{}).day||0));
   for(const k of names){if(out.length>=max)break;const g=S.gram['_st:'+k]||{};
     const ids=ST[k].ids.filter(x=>Q[x]&&(S.mods[x.split('.')[0]]||{}).done&&!skip.has(x));if(!ids.length)continue;
@@ -240,8 +241,9 @@ function wordItem(w){const b=w.b||1;const ex=w.ex||'';const cz=w.cz&&ex.includes
   if(b>=3&&cz)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · in context',q:'**'+ex.replace(cz,'_____')+'**\n\n'+glo(w),a:[cz],x:xOf(w)};
   if(b>=5&&w.au)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · listen and write',q:'Write the word you hear (with article if it has one).',au:[w.au],a:[w.nl],art:true};
   return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · '+(b<=1?'new':'box '+b),q:'In Dutch: **'+w.en+'**',a:[w.nl],art:true,x:xOf(w)}}
-function dueWords(){const d=today();return Object.values(S.srs).filter(w=>w.due<=d).sort((a,b)=>a.due-b.due||a.b-b.b).map(wordItem)}
+function dueWords(){const d=today();return Object.values(S.srs).filter(w=>AHEAD?!SEEN.has('w:'+w.nl):w.due<=d).sort((a,b)=>a.due-b.due||a.b-b.b).map(wordItem)}
 function reviewHook(it,ok){const d=today();
+  if(it._ahead&&ok){const o=it._word?S.srs[it._word]:it._gram?S.gram[it._gram]:it._err?S.errs[it.id]:null;if(o){o.ts=Date.now();if(!it._err)o.n=(o.n||0)+1}save();return}
   if(it._word){const w=S.srs[it._word];if(w){w.ts=Date.now();w.n=(w.n||0)+1;if(ok){const late=Math.max(0,d-(w.was??w.due));w.b=Math.min(7,(w.b||1)+1);w.due=d+nextIv(w.b,w.w)+lateBonus(late,w.b)}else{w.w=(w.w||0)+1;w.b=1;w.due=d+1}delete w.was}}
   if(it._err){const e=S.errs[it.id];if(e){e.ts=Date.now();if(it.t==='dict')e.last=it._var||it.a[0];
     if(isCheck(e)){if(ok){if(e.cb===1){e.cb=2;e.due=d+jit(28)}else e.cb=3}else{e.res=false;e.cb=0;e.ok=0;e.n=(e.n||0)+1;e.due=d+1}}
@@ -276,7 +278,7 @@ function loadModule(id){return new Promise((res,rej)=>{if(window.NL_MOD&&NL_MOD[
 
 /* ---------- views ---------- */
 let curMod=null;
-function route(){stopSeq();ticking=false;curMod=null;setAct(null);busyItem=false;
+function route(){stopSeq();AHEAD=false;ticking=false;curMod=null;setAct(null);busyItem=false;
   const h=location.hash.replace(/^#\/?/,'').split('/');
   if(h[0]==='m'&&h[1])return viewModule(h[1],h[2]==='end'?-1:h[2]!=null&&h[2]!==''?+h[2]:null);
   if(h[0]==='grammar')return viewGrammar();
@@ -307,7 +309,7 @@ function viewHome(){setNav('home');const nm=nextModule(),due=dueErrs().length+du
   if(nm){const id=nm.id,m=S.mods[id];const dt=planDate(nm.slot);
     h+=`<a class="card next" href="#/m/${id}"><p class="eyebrow">${m&&m.step?'Continue':nm.les?'Next: grammar lesson':'Next module'} · ${fmt(dt)}</p><h2><span class="num">${lab(nm)}</span> ${esc(nm.title)}</h2><p class="mut">${esc(nm.en)} · ${esc(nm.gram)}</p><span class="btn go">${m&&m.step?'Resume':'Start'} · ~${nm.les?15:20} min</span></a>`}
   else h+=`<div class="card"><h2>All built modules done 🎉</h2><p class="mut">The next module appears on its planned day. Keep your words fresh with the daily review.</p></div>`;
-  h+=`<a class="card rev" href="#/review"><div><h3>Daily review</h3><p class="mut small">${due?due+' cards due: words + your past mistakes':'Nothing due. Come back tomorrow.'}</p></div><span class="badge${due?'':' zero'}">${due}</span></a>`;
+  h+=`<a class="card rev" href="#/review"><div><h3>Daily review</h3><p class="mut small">${due?due+' cards due: words + your past mistakes':'Nothing due today. Tap to practise ahead of schedule.'}</p></div><span class="badge${due?'':' zero'}">${due}</span></a>`;
   CO.phases.forEach(p=>{const mods=C.filter(c=>c.ph===p.id);const dn=mods.filter(c=>(S.mods[c.id]||{}).done).length;
     h+=`<details class="phase"${mods.some(c=>c===nm)||(!nm&&p.id===1)?' open':''}><summary><div><h2>${esc(p.name)}</h2><p class="small mut">${esc(p.goal)}</p></div><span class="pp">${dn}/${mods.length}</span></summary><ol class="mods">`+
      mods.map(c=>{const id=c.id,m=S.mods[id]||{},ready=READY.has(id),sc=modScore(m);
@@ -476,7 +478,11 @@ function bindGloss(root){$$('.gl',root).forEach(b=>b.onclick=e=>{e.stopPropagati
 /* the daily review comes in batches (Alex, 2026-12-02; 40 since 2026-12-04): 40 cards, then "Do 10 more" for as long as cards are due.
    Each batch: oldest mistakes ~40%, grammar ~25% (+ the daily perfectum/imperfectum), most overdue words for the rest;
    if one kind runs out, the others fill the batch. Unanswered cards stay due and come first next time. */
-const stillDue=()=>dueErrs().length+dueGram().length+dueWords().length+strandItems(9).length;
+/* extra practice (Alex, 2026-12-11: "no review today but I'd like to do some"): when nothing is due, the review offers
+   cards ahead of schedule, soonest-due first, each at most once per visit. A right answer leaves its schedule alone;
+   a wrong one sends it back to tomorrow, like any mistake. */
+const keyOf=it=>it._err?it.id:it._gram?'g:'+it._gram:it._word?'w:'+it._word:null;
+const stillDue=()=>{const a=AHEAD;AHEAD=false;const n=dueErrs().length+dueGram().length+dueWords().length+strandItems(9).length;AHEAD=a;return n};
 function reviewBatch(n){const eDue=x=>(S.errs[x.id]||{}).due||0;
   const E=dueErrs().sort((a,b)=>eDue(a)-eDue(b)||b._n-a._n),G=dueGram(),W=dueWords();
   const st=strandItems(2,G.map(g=>g._gid)),ne=Math.min(E.length,Math.round(n*.4)),ng=Math.min(G.length,Math.max(0,Math.round(n*.25)-st.length));
@@ -487,20 +493,26 @@ function reviewBatch(n){const eDue=x=>(S.errs[x.id]||{}).due||0;
   shuffle(errs);shuffle(gram);const items=[];
   while(errs.length||words.length||gram.length){if(words.length)items.push(words.shift());if(errs.length)items.push(errs.shift());if(gram.length)items.push(gram.shift());if(words.length)items.push(words.shift())}
   return items}
-function viewReview(){setNav('review');ticking=true;
-  const items=reviewBatch(40);
-  if(!items.length){ticking=false;const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.entries(S.gram).filter(([k])=>k[0]!=='_').map(([k,g])=>g.due)).sort((a,b)=>a-b)[0];
-    view.innerHTML=`<div class="card"><h1>Daily review</h1><p>Nothing due right now. ${nx?'Next cards: '+fmt(dayDate(nx))+'.':'Finish a module to fill your review deck.'}</p><p class="small mut">Spacing works because you forget a little in between. Coming back tomorrow is the point.</p><a class="btn" href="#/">Back</a></div>`;return}
-  const left=stillDue()-items.length;
-  view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut" id="rvn">${items.length} cards${left>0?` · ${left} more due after these (you can do them in batches of 10, or leave them for next time)`:''}.</p><p class="small mut">Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble; a bit later if you still knew them after a delay); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks). Every day there is also one perfectum and one past-tense question, from everything you've done so far. A new session's words are spread over the next three days.</p><div id="run"></div></div>`;
-  let tot=[0,0],batch=1;
-  const go=its=>runItems($('#run'),its,{retry:true,review:reviewHook,onDone:s=>{tot[0]+=s[0];tot[1]+=s[1];const k=stillDue();ticking=false;
-    $('#run').innerHTML=`<p class="good-t">✓ ${batch>1?'Batch '+batch+' done':'Review done'}: ${Math.round(s[0])}/${s[1]} right first time${batch>1?` (today: ${Math.round(tot[0])}/${tot[1]})`:''}.</p>`+
-      (k?`<p class="small mut">${k} card${k>1?'s':''} still due. Do 10 more now, or leave them: they come first next time.</p><p><a href="#/">Back to overview</a></p>`:`<p class="small mut">Nothing left for today.</p>`);
-    if(k)setAct(`Do ${Math.min(10,k)} more (${k} still due)`,()=>{const nx=reviewBatch(10);if(!nx.length){location.hash='#/';return}batch++;ticking=true;setAct(null);
-      $('#rvn').textContent=`Batch ${batch} · ${nx.length} cards.`;go(nx);$('#run').scrollIntoView({behavior:'smooth',block:'start'})},true);
-    else setAct('Back to overview',()=>{location.hash='#/'},true)}});
-  go(items)}
+function viewReview(){setNav('review');ticking=true;AHEAD=false;SEEN.clear();
+  const items=reviewBatch(40),left=stillDue()-items.length;
+  const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.entries(S.gram).filter(([k])=>k[0]!=='_').map(([k,g])=>g.due)).sort((a,b)=>a-b)[0];
+  const intro=items.length?`${items.length} cards${left>0?` · ${left} more due after these (you can do them in batches of 10, or leave them for next time)`:''}.`:`Nothing due right now${nx?' (next cards: '+fmt(dayDate(nx))+')':''}.`;
+  view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut" id="rvn">${intro}</p><p class="small mut">Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble; a bit later if you still knew them after a delay); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks). Every day there is also one perfectum and one past-tense question, from everything you've done so far. A new session's words are spread over the next three days.</p><div id="run"></div></div>`;
+  let tot=[0,0],batch=0;
+  const aheadLeft=()=>{const a=AHEAD;AHEAD=true;const n=dueErrs().length+dueGram().length+dueWords().length;AHEAD=a;return n};
+  const offerAhead=n=>{const k=aheadLeft();if(!k)return false;
+    setAct(`Practise ${Math.min(n,k)}${batch?' more':' cards'} ahead of schedule`,()=>{AHEAD=true;const its=reviewBatch(n).map(it=>Object.assign(it,{_ahead:1}));if(!its.length){location.hash='#/';return}
+      run(its,`Extra practice · ${its.length} cards that aren't due yet. A right answer doesn't change when a card comes back; a wrong one brings it back tomorrow.`)},true);return true};
+  const run=(its,label)=>{batch++;ticking=true;setAct(null);its.forEach(it=>{const k=keyOf(it);if(k)SEEN.add(k)});$('#rvn').textContent=label;go(its);$('#run').scrollIntoView({behavior:'smooth',block:'start'})};
+  const go=its=>runItems($('#run'),its,{retry:true,review:reviewHook,onDone:s=>{tot[0]+=s[0];tot[1]+=s[1];const k=AHEAD?0:stillDue();ticking=false;
+    $('#run').innerHTML=`<p class="good-t">✓ ${AHEAD?'Extra practice done':batch>1?'Batch '+batch+' done':'Review done'}: ${Math.round(s[0])}/${s[1]} right first time${batch>1?` (today: ${Math.round(tot[0])}/${tot[1]})`:''}.</p>`+
+      (k?`<p class="small mut">${k} card${k>1?'s':''} still due. Do 10 more now, or leave them: they come first next time.</p>`:`<p class="small mut">Nothing due left for today. You can keep practising cards ahead of schedule.</p>`)+`<p><a href="#/">Back to overview</a></p>`;
+    if(k)setAct(`Do ${Math.min(10,k)} more (${k} still due)`,()=>{const nx=reviewBatch(10);if(!nx.length){location.hash='#/';return}run(nx,`Batch ${batch+1} · ${nx.length} cards.`)},true);
+    else if(!offerAhead(10))setAct('Back to overview',()=>{location.hash='#/'},true)}});
+  if(items.length){batch=1;items.forEach(it=>{const k=keyOf(it);if(k)SEEN.add(k)});go(items);return}
+  ticking=false;
+  $('#run').innerHTML=nx||aheadLeft()?`<p>Nothing is due today, but you can still practise: the button below gives you the cards that are due soonest. <a href="#/">Back</a></p>`:`<p>Finish a module to fill your review deck. <a href="#/">Back</a></p>`;
+  offerAhead(20)}
 
 /* ----- word bank ----- */
 function viewWords(){setNav('words');const W=Object.values(S.srs).sort((a,b)=>a.nl.replace(ART,'').localeCompare(b.nl.replace(ART,'')));

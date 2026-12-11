@@ -108,10 +108,10 @@ def main():
                 assert k <= (40 if not batches else 10), (batches, k)
                 batches.append(k); n += run_items(page, 200)
                 lbl = page.locator("#act button").inner_text()
-                if "more" not in lbl: break
+                if "more" not in lbl or "ahead" in lbl: break  # due cards done; "ahead of schedule" is optional extra practice
                 assert len(batches) < 20, "review batches did not end"
                 act(page, "more"); page.wait_for_selector("#run .item", timeout=5000)
-            assert "overview" in lbl.lower(), lbl
+            assert "overview" in lbl.lower() or "ahead" in lbl, lbl
             print(name, "review batches", batches, "items answered", n)
             page.goto(url + "/#/progress"); page.wait_for_selector(".bars")
             ov = page.evaluate("document.documentElement.scrollWidth - innerWidth"); assert ov <= 0, f"{name}: progress overflow {ov}px"
