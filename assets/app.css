@@ -169,5 +169,5 @@ h3.vc{margin-top:18px}
 .clegend i.cd{width:16px;height:16px;aspect-ratio:auto;cursor:default}
 
 /* review: star a missed card; whole-stack count */
-.fbx .chip.star{display:block;margin-top:10px}.fbx .chip.star.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.fbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fbx .chip.star.on{background:var(--orange);color:#fff;border-color:var(--orange)}.fbx .chip.less.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .stk{margin:2px 0 6px;font-weight:600}

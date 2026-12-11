@@ -109,11 +109,17 @@ function runItems(root,items,opts){
     const done=(res,shown)=>{if(answered)return;answered=true;finish(q,res);
       F.innerHTML=`<div class="fbx ${res.ok?(res.typo||res.note?'mid':'good'):'bad'}"><b>${res.ok?(res.typo?'Almost!':'Goed zo!'):'Niet helemaal.'}</b>${res.note?' '+md(res.note).replace(/^<p>|<\/p>$/g,''):''}${shown?'<div class="sol">'+shown+'</div>':''}${it.x?'<div class="x">'+md(it.x)+'</div>':''}</div>`;
       setAct('Continue',next,true);$$('input,textarea,button.opt,button.tok',A).forEach(e=>{e.disabled=true});
-      if(!res.ok&&q.first&&opts.star&&opts.star.can(it)){const sb=document.createElement('button');sb.type='button';sb.className='chip star';sb.setAttribute('aria-pressed','false');
-        const again={it,first:false},lab=on=>on?'★ Starred: back in this batch, tomorrow, and more often after that':'☆ Star this card to practise it more';sb.textContent=lab(false);
-        sb.onclick=()=>{const on=sb.getAttribute('aria-pressed')!=='true';sb.setAttribute('aria-pressed',on);sb.classList.toggle('on',on);sb.textContent=lab(on);opts.star.set(it,on);
-          if(on)queue.splice(Math.min(3,queue.length),0,again);else{const j=queue.indexOf(again);if(j>=0)queue.splice(j,1)}};
-        $('.fbx',F).appendChild(sb)}};
+      if(q.first&&(opts.star||opts.less)){const fbx=$('.fbx',F),row=document.createElement('div');row.className='fbtns';const again={it,first:false};
+        const mk=(cls,lab,on0,fn)=>{const b=document.createElement('button');b.type='button';b.className='chip '+cls+(on0?' on':'');b.setAttribute('aria-pressed',!!on0);b.textContent=lab(!!on0);
+          b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';fn(on);paint(b,on,lab)};row.appendChild(b);return b};
+        const paint=(b,on,lab)=>{b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);b.textContent=lab(on)};
+        const sLab=on=>on?'★ Starred: back in this batch, tomorrow, and more often after that':'☆ Star this card to practise it more';
+        const lLab=on=>on?'⤓ Less often: '+opts.less.what(it):'⤓ Show this less often';
+        let sb=null,lb=null;
+        const setStar=on=>{opts.star.set(it,on);if(on)queue.splice(Math.min(3,queue.length),0,again);else{const j=queue.indexOf(again);if(j>=0)queue.splice(j,1)}};
+        if(!res.ok&&opts.star&&opts.star.can(it))sb=mk('star',sLab,false,on=>{if(on&&lb&&lb.getAttribute('aria-pressed')==='true'){opts.less.set(it,false);paint(lb,false,lLab)}setStar(on)});
+        if(opts.less&&opts.less.can(it))lb=mk('less',lLab,opts.less.is(it),on=>{if(on&&sb&&sb.getAttribute('aria-pressed')==='true'){setStar(false);paint(sb,false,sLab)}opts.less.set(it,on)});
+        if(row.children.length)fbx.appendChild(row)}};
     if(it.t==='mc'||it.t==='tf'){const o=it.t==='tf'?['Waar (true)','Niet waar (false)']:it.o;const ord=it.t==='tf'?[0,1]:(it.keep?o.map((_,k)=>k):shuffle(o.map((_,k)=>k)));const correct=it.t==='tf'?(it.a?0:1):it.a;
       A.innerHTML='<div class="opts">'+ord.map(k=>`<button class="opt" type="button" data-k="${k}">${md(o[k]).replace(/^<p>|<\/p>$/g,'')}</button>`).join('')+'</div>';
       $$('.opt',A).forEach(b=>b.onclick=()=>{if(answered)return;const k=+b.dataset.k,good=k===correct;b.classList.add(good?'good':'bad');$$('.opt',A).find(x=>+x.dataset.k===correct).classList.add('good');done({ok:good})});setAct(null)}
@@ -214,7 +220,7 @@ function addGram(){const d=today(),P=window.NL_GP||{};
 function gramItem(id){const g=S.gram[id],P=(window.NL_GP||{})[id],Q=window.NL_Q||{};if(!P)return null;
   const ids=P.ids.filter(x=>Q[x]);if(!ids.length)return null;
   const recent=new Set((g.seen||[]).slice(-Math.min(8,Math.floor(ids.length/2))));
-  const c=ids.filter(x=>!recent.has(x)),pool=c.length?c:ids;
+  const lo=new Set(g.less||[]),ok2=ids.filter(x=>!lo.has(x)),c=ok2.filter(x=>!recent.has(x)),pool=c.length?c:ok2.length?ok2:ids;
   const wt=x=>1+2*((g.miss||{})[x]||0)+((S.errs[x]||{}).n||0);let r=Math.random()*pool.reduce((a,x)=>a+wt(x),0),pick=pool[0];
   for(const x of pool){r-=wt(x);if(r<=0){pick=x;break}}
   return Object.assign({},Q[pick],{id:'gr:'+pick,_gram:id,_gid:pick,kind:'Grammar review · '+P.t})}
@@ -226,7 +232,7 @@ function strandItems(max,skip){if(AHEAD)return[];const d=today(),ST=window.NL_ST
   const names=Object.keys(ST).filter(k=>((S.gram['_st:'+k]||{}).day||0)<d).sort((a,b)=>((S.gram['_st:'+a]||{}).day||0)-((S.gram['_st:'+b]||{}).day||0));
   for(const k of names){if(out.length>=max)break;const g=S.gram['_st:'+k]||{};
     const ids=ST[k].ids.filter(x=>Q[x]&&(S.mods[x.split('.')[0]]||{}).done&&!skip.has(x));if(!ids.length)continue;
-    const recent=new Set((g.seen||[]).slice(-Math.min(20,Math.floor(ids.length/2)))),c=ids.filter(x=>!recent.has(x)),pool=c.length?c:ids;
+    const recent=new Set((g.seen||[]).slice(-Math.min(20,Math.floor(ids.length/2)))),lo=new Set(g.less||[]),ok2=ids.filter(x=>!lo.has(x)),c=ok2.filter(x=>!recent.has(x)),pool=c.length?c:ok2.length?ok2:ids;
     const wt=x=>1+3*((g.miss||{})[x]||0)+((S.errs[x]||{}).n||0);let r=Math.random()*pool.reduce((a,x)=>a+wt(x),0),pick=pool[0];
     for(const x of pool){r-=wt(x);if(r<=0){pick=x;break}}
     out.push(Object.assign({},Q[pick],{id:'gr:'+pick,_st:k,_gid:pick,kind:'Every day · '+ST[k].t}))}
@@ -251,7 +257,21 @@ function dueWords(){const d=today();return Object.values(S.srs).filter(w=>AHEAD?
 /* starred cards (Alex, 2026-12-11): after a mistake you can star a card. It comes back later in the same batch, first in
    the next review, and for its next two right answers (on different days) the gap is halved. */
 const cardOf=it=>it._word?S.srs[it._word]:it._gram?S.gram[it._gram]:it._err?S.errs[it.id]:null;
-const STAR={can:it=>!!cardOf(it),set:(it,on)=>{const o=cardOf(it);if(!o)return;if(on)o.star=2;else delete o.star;save()}};
+const STAR={can:it=>!!cardOf(it),set:(it,on)=>{const o=cardOf(it);if(!o)return;if(on){o.star=2;if(it._gram&&o.less)o.less=o.less.filter(x=>x!==it._gid);else if(o.less)LESS.set(it,false)}else delete o.star;o.ts=Date.now();save()}};
+/* "show this less often" (Alex, 2026-12-11), the opposite of the star:
+   - a word card: its gaps are doubled from now on (a mistake still brings it back tomorrow);
+   - a mistake: it leaves the mistakes pile now and only comes back for the two check-backs (~2 and ~6 weeks);
+   - a grammar question: only that question is avoided; the topic picks it only when it has nothing else to ask. */
+const gramRec=it=>it._st?S.gram['_st:'+it._st]||(S.gram['_st:'+it._st]={seen:[],miss:{}}):it._gram?S.gram[it._gram]:null;
+const LESS={can:it=>!!(it._word&&S.srs[it._word]||it._err&&S.errs[it.id]||(it._gram||it._st)&&it._gid),
+  is:it=>{if(it._word)return!!(S.srs[it._word]||{}).less;if(it._err)return!!(S.errs[it.id]||{}).less;const g=gramRec(it);return!!(g&&(g.less||[]).includes(it._gid))},
+  what:it=>it._word?'it now comes back after twice the usual gap':it._err?'out of your mistakes; it only returns as a check after ~2 and ~6 weeks':'this question is asked only when the topic has no others left',
+  set:(it,on)=>{const d=today();
+    if(it._word){const w=S.srs[it._word];if(!w)return;if(on){if(w.less)return;w.less=1;delete w.star;w.due=d+Math.max(1,2*(w.due-d))}else{if(!w.less)return;delete w.less;w.due=d+Math.max(1,Math.ceil((w.due-d)/2))}w.ts=Date.now()}
+    else if(it._err){const e=S.errs[it.id];if(!e)return;if(on){if(e.less)return;e.less={res:e.res,cb:e.cb,ok:e.ok,due:e.due};delete e.star;if(!(e.res&&e.cb===2)){e.res=true;e.cb=1;e.due=d+jit(14)}}
+      else{if(!e.less)return;Object.assign(e,e.less);if(e.cb==null)delete e.cb;delete e.less}e.ts=Date.now()}
+    else{const g=gramRec(it);if(!g)return;const L=new Set(g.less||[]);if(on)L.add(it._gid);else L.delete(it._gid);g.less=[...L];g.ts=Date.now()}
+    save()}};
 function reviewHook(it,ok){const d=today();
   const o0=cardOf(it);
   if(it._ahead&&ok){const o=cardOf(it);if(o){o.ts=Date.now();if(!it._err)o.n=(o.n||0)+1}save();return}
@@ -262,6 +282,7 @@ function reviewHook(it,ok){const d=today();
   if(it._st){const k='_st:'+it._st,g=S.gram[k]||(S.gram[k]={seen:[],miss:{}});g.ts=Date.now();g.day=d;g.n=(g.n||0)+1;g.seen=(g.seen||[]).concat(it._gid).slice(-30);if(!ok){g.miss=g.miss||{};g.miss[it._gid]=(g.miss[it._gid]||0)+1}}
   if(it._gram){const g=S.gram[it._gram];if(g){g.ts=Date.now();g.n=(g.n||0)+1;g.seen=(g.seen||[]).concat(it._gid).slice(-12);
     if(ok){const late=Math.max(0,d-(g.was??g.due));g.b=Math.min(7,(g.b||1)+1);g.due=d+nextIv(g.b,g.w)+lateBonus(late,g.b);delete g.was}else{g.w=(g.w||0)+1;g.b=1;g.due=d+1;delete g.was;g.miss=g.miss||{};g.miss[it._gid]=(g.miss[it._gid]||0)+1}}}
+  if(it._word&&o0&&o0.less&&ok&&!it._ahead&&o0.due>d)o0.due=d+2*(o0.due-d);
   if(o0&&o0.star&&ok&&!it._ahead&&o0.sday!==d&&o0.due>d){o0.due=d+Math.max(1,Math.ceil((o0.due-d)/2));o0.sday=d;if(--o0.star<=0){delete o0.star;delete o0.sday}}
   save()}
 
@@ -504,7 +525,7 @@ function reviewBatch(n){const eDue=x=>(S.errs[x.id]||{}).due||0,sf=x=>(cardOf(x)
   if(room>0)gram.push(...G.splice(0,room));
   shuffle(errs);shuffle(gram);const items=[];
   while(errs.length||words.length||gram.length){if(words.length)items.push(words.shift());if(errs.length)items.push(errs.shift());if(gram.length)items.push(gram.shift());if(words.length)items.push(words.shift())}
-  items.forEach(it=>{const o=cardOf(it);if(o&&o.star)it.kind='★ Starred · '+(it.kind||'')});
+  items.forEach(it=>{const o=cardOf(it);if(o&&o.star)it.kind='★ Starred · '+(it.kind||'');else if(LESS.can(it)&&LESS.is(it))it.kind='⤓ Less often · '+(it.kind||'')});
   return items}
 function viewReview(){setNav('review');ticking=true;AHEAD=false;SEEN.clear();
   try{const r=JSON.parse(localStorage.getItem('nl:seen')||'{}');if(r.d===today())(r.k||[]).forEach(k=>SEEN.add(k))}catch(e){}
@@ -516,12 +537,12 @@ function viewReview(){setNav('review');ticking=true;AHEAD=false;SEEN.clear();
   let tot=[0,0],batch=0;
   const aheadLeft=()=>{const a=AHEAD;AHEAD=true;const n=dueErrs().length+dueGram().length+dueWords().length;AHEAD=a;return n};
   const deckN=()=>{const k=[...SEEN];SEEN.clear();const n=aheadLeft();k.forEach(x=>SEEN.add(x));return n};
-  const stack=()=>{const n=deckN(),l=aheadLeft(),dd=stillDue();return `Your whole stack: ${n} cards · ${l} not practised yet today${dd?` (${dd} of them due)`:''}.`};
+  const stack=()=>{const n=deckN(),l=aheadLeft(),a0=AHEAD;AHEAD=false;/* the two daily tense questions aren't stack cards */const dd=stillDue()-strandItems(9).length;AHEAD=a0;return `Due today: ${dd} · Whole stack: ${n} cards, ${l} not practised yet today.`};
   const offerAhead=n=>{const k=aheadLeft();if(!k)return false;
     setAct(`Practise ${Math.min(n,k)}${batch?' more':' cards'} ahead of schedule`,()=>{AHEAD=true;const its=reviewBatch(n).map(it=>Object.assign(it,{_ahead:1}));if(!its.length){location.hash='#/';return}
       run(its,`Extra practice · ${its.length} cards that aren't due yet. A right answer doesn't change when a card comes back; a wrong one brings it back tomorrow.`)},true);return true};
   const run=(its,label)=>{batch++;ticking=true;setAct(null);its.forEach(it=>{const k=keyOf(it);if(k)SEEN.add(k)});keepSeen();$('#rvn').textContent=label;$('#stk').textContent=stack();go(its);$('#run').scrollIntoView({behavior:'smooth',block:'start'})};
-  const go=its=>runItems($('#run'),its,{retry:true,review:reviewHook,star:STAR,onDone:s=>{tot[0]+=s[0];tot[1]+=s[1];const k=AHEAD?0:stillDue();ticking=false;
+  const go=its=>runItems($('#run'),its,{retry:true,review:reviewHook,star:STAR,less:LESS,onDone:s=>{tot[0]+=s[0];tot[1]+=s[1];const k=AHEAD?0:stillDue();ticking=false;
     $('#run').innerHTML=`<p class="good-t">✓ ${AHEAD?'Extra practice done':batch>1?'Batch '+batch+' done':'Review done'}: ${Math.round(s[0])}/${s[1]} right first time${batch>1?` (today: ${Math.round(tot[0])}/${tot[1]})`:''}.</p>`+
       (k?`<p class="small mut">${k} card${k>1?'s':''} still due. Do 10 more now, or leave them: they come first next time.</p>`:`<p class="small mut">Nothing due left for today. You can keep practising cards ahead of schedule.</p>`)+`<p><a href="#/">Back to overview</a></p>`;
     $('#stk').textContent=stack();
