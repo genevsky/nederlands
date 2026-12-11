@@ -283,6 +283,7 @@ function route(){stopSeq();ticking=false;curMod=null;setAct(null);busyItem=false
   if(h[0]==='review')return viewReview();
   if(h[0]==='words')return viewWords();
   if(h[0]==='progress')return viewProgress();
+  if(h[0]==='activity')return viewActivity();
   return viewHome()}
 window.addEventListener('hashchange',route);
 /* a tab or home-screen app left open keeps running old code: look for a newer version when the app comes back into view or changes page.
@@ -301,7 +302,7 @@ function viewHome(){setNav('home');const nm=nextModule(),due=dueErrs().length+du
   const d0=today(),dow=(new Date().getDay()+6)%7;const strip=[0,1,2,3,4,5,6].map(k=>{const d=d0-dow+k,s=S.days[d]||0;return`<div class="dd${s>=60?' on':''}${d===d0?' now':''}"><span>${['M','T','W','T','F','S','S'][k]}</span><i></i></div>`}).join('');
   const doneN=Object.values(S.mods).filter(m=>m.done).length;
   let h=`<section class="hero"><p class="eyebrow">Nederlands · A2 → B2</p><h1>${greet()}</h1>
-   <div class="stats"><div><b>${doneN}</b><span>of ${C.length} sessions</span></div><div><b>${Object.values(S.srs).filter(w=>w.b>=2).length}</b><span>words learning</span></div><div><b>${wk}</b><span>min this week</span></div><div><b>${st}</b><span>day streak</span></div></div>
+   <div class="stats"><div><b>${doneN}</b><span>of ${C.length} sessions</span></div><div><b>${Object.values(S.srs).filter(w=>w.b>=2).length}</b><span>words learning</span></div><div><b>${wk}</b><span>min this week</span></div><div><b>${st}</b><span>day streak</span></div><a class="stat-link" href="#/activity" aria-label="Open your practice calendar"><b>📅 ${activeDays().length}</b><span>days practised</span></a></div>
    <div class="week">${strip}</div></section>`;
   if(nm){const id=nm.id,m=S.mods[id];const dt=planDate(nm.slot);
     h+=`<a class="card next" href="#/m/${id}"><p class="eyebrow">${m&&m.step?'Continue':nm.les?'Next: grammar lesson':'Next module'} · ${fmt(dt)}</p><h2><span class="num">${lab(nm)}</span> ${esc(nm.title)}</h2><p class="mut">${esc(nm.en)} · ${esc(nm.gram)}</p><span class="btn go">${m&&m.step?'Resume':'Start'} · ~${nm.les?15:20} min</span></a>`}
@@ -312,6 +313,31 @@ function viewHome(){setNav('home');const nm=nextModule(),due=dueErrs().length+du
      mods.map(c=>{const id=c.id,m=S.mods[id]||{},ready=READY.has(id),sc=modScore(m);
       return `<li class="${m.done?'done':ready?'ready':'later'}${c.les?' les':''}">${ready?`<a href="#/m/${id}">`:'<div>'}<span class="num">${lab(c)}</span><span class="t"><b>${esc(c.title)}</b><small>${esc(c.gram)}</small></span><span class="r">${m.done?'✓ '+(sc!=null?sc+'%':''):ready?(m.step?'in progress':fmt(planDate(c.slot))):fmt(planDate(c.slot))}</span>${ready?'</a>':'</div>'}</li>`}).join('')+'</ol></details>'});
   view.innerHTML=h;window.scrollTo(0,0)}
+/* ----- practice calendar (Alex, 2026-12-11): every day with activity, month by month ----- */
+const MONTHS=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const activeDays=()=>Object.keys(S.days).map(Number).filter(d=>(S.days[d]||0)>=60).sort((a,b)=>a-b);
+const hm=s=>{const m=mins(s);return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'};
+function viewActivity(){setNav('');const A=activeDays(),d0=today(),fin={};
+  C.forEach(c=>{const m=S.mods[c.id];if(m&&m.done){const d=dayOf(m.done);(fin[d]=fin[d]||[]).push(nameOf(c))}});
+  const lvl=d=>{const v=S.days[d]||0,m=mins(v);return v<60?0:m<15?1:m<45?2:3};
+  const ymOf=d=>{const t=dayDate(d);return[t.getUTCFullYear(),t.getUTCMonth()]};
+  const first=ymOf(A.length?A[0]:d0),months=[];let[y,m]=ymOf(d0);
+  while(y>first[0]||(y===first[0]&&m>=first[1])){months.push([y,m]);m--;if(m<0){m=11;y--}}
+  const tot=A.reduce((a,d)=>a+(S.days[d]||0),0);
+  const block=([y,m])=>{const start=Math.round(Date.UTC(y,m,1)/DAYMS),n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+    const days=[...Array(n).keys()].map(k=>start+k),act=days.filter(d=>lvl(d)),sec=act.reduce((a,d)=>a+(S.days[d]||0),0);
+    const cells=Array(lead).fill('<span class="cd pad"></span>').concat(days.map(d=>{const f=fin[d];
+      const lb=fmt(dayDate(d))+(lvl(d)?' · '+mins(S.days[d])+' min':' · no practice')+(f?' · finished '+f.join(', '):'');
+      return `<button type="button" class="cd l${lvl(d)}${d===d0?' now':''}${f?' fin':''}${d>d0?' fut':''}" data-lab="${esc(lb)}" aria-label="${esc(lb)}">${dayDate(d).getUTCDate()}</button>`})).join('');
+    return `<section class="cal"><h2>${MONTHS[m]} ${y}</h2><p class="small mut">${act.length} day${act.length===1?'':'s'} · ${hm(sec)}</p>
+      <div class="cgrid">${['ma','di','wo','do','vr','za','zo'].map(w=>`<span class="cw">${w}</span>`).join('')}${cells}</div><p class="cday small" aria-live="polite">Tap a day for details.</p></section>`};
+  view.innerHTML=`<div class="card"><p class="eyebrow">Your practice</p><h1>Calendar</h1>
+    <p>${A.length?`<b>${A.length} day${A.length===1?'':'s'} practised</b> since ${fmt(dayDate(A[0]))} · ${hm(tot)} in total.`:'No practice yet: finish a session or a review and it shows up here.'}</p>
+    <p class="small mut">A day counts from one minute of practice in a session or the review.</p>
+    <div class="clegend small"><span><i class="cd l1"></i>under 15 min</span><span><i class="cd l2"></i>15–44 min</span><span><i class="cd l3"></i>45 min or more</span><span><i class="cd fin"></i>finished a session</span></div>
+    ${months.map(block).join('')}<a class="btn" href="#/">Back</a></div>`;
+  $$('.cal').forEach(sec=>$$('.cd[data-lab]',sec).forEach(b=>b.onclick=()=>{$$('.cd.sel',view).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('.cday',sec).textContent=b.dataset.lab}));
+  window.scrollTo(0,0)}
 function greet(){const h=new Date().getHours();return h<12?'Goedemorgen!':h<18?'Goedemiddag!':'Goedenavond!'}
 
 /* ----- module player ----- */

@@ -119,6 +119,12 @@ def main():
             page.goto(url + "/#/grammar"); page.wait_for_selector("details.gref")
             ov = page.evaluate("document.documentElement.scrollWidth - innerWidth"); assert ov <= 0, f"{name}: grammar overflow {ov}px"
             page.goto(url + "/#/"); page.wait_for_selector(".card.rev")
+            # practice calendar: the tile opens it, today is marked, tapping a day shows its line, no overflow
+            page.click("a.stat-link"); page.wait_for_selector(".cal .cd.now")
+            page.click(".cal .cd.now"); det = page.locator(".cal .cday").first.inner_text()
+            print(name, "calendar months", page.locator(".cal").count(), "| today:", det)
+            assert "min" in det or "no practice" in det, det
+            ov = page.evaluate("document.documentElement.scrollWidth - innerWidth"); assert ov <= 0, f"{name}: calendar overflow {ov}px"
             ctx.close()
         br.close()
     if errors:
