@@ -96,7 +96,8 @@ function runItems(root,items,opts){
   function next(){busyItem=false;if(!queue.length){opts.onDone&&opts.onDone([ok,n]);return}
     const q=queue.shift();render(q)}
   function finish(q,res){busyItem=false;
-    const it=q.it;if(q.first){n++;if(res.ok&&!res.typo)ok++;else if(res.ok&&res.typo)ok+=.5;logResult(it,res.ok&&!res.typo,opts)}
+    const it=q.it;if(q.first){n++;if(res.ok&&!res.typo)ok++;else if(res.ok&&res.typo)ok+=.5;/* a slip (shown and corrected) only counts as a mistake on word cards, where the spelling is what is being learnt (Alex, 2026-12-11) */
+      logResult(it,res.ok&&(!res.typo||!(it.word||it._word)),opts)}
     if(!res.ok&&opts.retry&&q.first)queue.push({it,first:false});
     if(q.first)i++}
   function render(q){const it=q.it;busyItem=true;stopAudio();window.__curItem=it;
