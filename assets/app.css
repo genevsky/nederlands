@@ -167,3 +167,7 @@ h3.vc{margin-top:18px}
 .cday{min-height:1.4em;margin:6px 0 0;color:var(--muted)}
 .clegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}.clegend span{display:flex;align-items:center;gap:6px}
 .clegend i.cd{width:16px;height:16px;aspect-ratio:auto;cursor:default}
+
+/* review: star a missed card; whole-stack count */
+.fbx .chip.star{display:block;margin-top:10px}.fbx .chip.star.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.stk{margin:2px 0 6px;font-weight:600}
