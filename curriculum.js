@@ -1,9 +1,10 @@
 // Nederlands A2 → B2: the full course outline. One line per session, dated by position: two a week (Monday + Thursday)
-// up to Les 2, then every 3 days from Module 8 on 2026-12-05 (Alex, 2026-12-04): see COURSE.every.
+// up to Les 2, then every 3 days from Module 8 on 2026-12-05 (Alex, 2026-12-04), restarting from Module 10 on 2026-12-13
+// (Alex, 2026-12-11): see COURSE.every (each anchor applies from its session until the next anchor).
 // Modules (id mNN, standard format) and lessons (id lNN, les:K: focused grammar lessons for big topics) share the plan.
 // Each is built later as content/<id>.json → modules/<id>.js (see tools/build.py and the nederlands-module skill).
 // Fields: n (module number) or les (lesson number), title, en, lvl, gram (grammar focus), write (writing task type).
-window.COURSE={start:"2026-11-09",days:[1,4],every:{from:"m08",date:"2026-12-05",days:3},phases:[
+window.COURSE={start:"2026-11-09",days:[1,4],every:[{from:"m08",date:"2026-12-05",days:3},{from:"m10",date:"2026-12-13",days:3}],phases:[
  {id:1,name:"Fase 1 · Stevig op A2+",goal:"Close the gaps that keep you at A2: word order, past tenses, sentence linking.",to:"B1 threshold"},
  {id:2,name:"Fase 2 · B1",goal:"Handle daily life, work and official matters independently; write clear emails and short opinion texts.",to:"B1 (Staatsexamen NT2 I)"},
  {id:3,name:"Fase 3 · Op weg naar B2",goal:"Follow news and debate, argue a position, write formally with nuance.",to:"B2 (Staatsexamen NT2 II)"}]};

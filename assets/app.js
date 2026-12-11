@@ -261,7 +261,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!act.hidden&&actFn&&
 const DAY=['zo','ma','di','wo','do','vr','za'],MND=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 /* dates: two a week from COURSE.start; from COURSE.every.from on, one session every COURSE.every.days days */
 const ymd=t=>{const [y,m,d]=t.split('-').map(Number);return new Date(y,m-1,d)};
-function planDate(n){const E=CO.every,f=E&&C.find(c=>c.id===E.from);if(f&&n>=f.slot){const dt=ymd(E.date);dt.setDate(dt.getDate()+(n-f.slot)*E.days);return dt}
+function planDate(n){const A=[].concat(CO.every||[]).map(e=>({e,f:C.find(c=>c.id===e.from)})).filter(x=>x.f&&n>=x.f.slot).sort((a,b)=>b.f.slot-a.f.slot)[0];
+  if(A){const dt=ymd(A.e.date);dt.setDate(dt.getDate()+(n-A.f.slot)*A.e.days);return dt}
   const [y,m,d]=CO.start.split('-').map(Number);const s=new Date(y,m-1,d);const wk=Math.floor((n-1)/2),slot=(n-1)%2;const dt=new Date(s);dt.setDate(s.getDate()+wk*7+(CO.days[slot]-CO.days[0]));return dt}
 const fmt=dt=>DAY[dt.getDay()]+' '+dt.getDate()+' '+MND[dt.getMonth()];
 const pct=s=>s&&s[1]?Math.round(100*s[0]/s[1]):null;
