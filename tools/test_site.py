@@ -57,7 +57,11 @@ def main():
             page = ctx.new_page()
             page.on("pageerror", lambda e: (errors.append(f"{name}: {e}"), print("PAGEERROR", e)))
             page.on("console", lambda m: m.type == "error" and errors.append(f"{name} console: {m.text}"))
-            page.goto(url + "/#/m/" + mid); page.wait_for_selector("ol.steps")
+            # an overdue card from before (a grammar topic, which the session itself never asks): finishing the session moves it to the next days (session day counts as review)
+            page.goto(url + "/#/"); page.wait_for_timeout(200)
+            today = page.evaluate("Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)")
+            page.evaluate("""d=>{const s=JSON.parse(localStorage.getItem('nl:state')||'{}');s.gram=s.gram||{};s.gram['zz-test']={b:2,due:d-2,n:2,w:0,ts:1000,seen:[],miss:{}};localStorage.setItem('nl:state',JSON.stringify(s))}""", today)
+            page.goto(url + "/#/m/" + mid); page.reload(); page.wait_for_selector("ol.steps")
             if page.locator(".fbcard").count():
                 print(name, "feedback items", page.locator(".fbcard .corr").count())
                 if page.locator(".mtext .ec").count():  # tapping a mark explains it
@@ -92,6 +96,11 @@ def main():
             spread = sorted({w["due"] for w in st["srs"].values() if w.get("mod") == mid})
             print(name, "new-word due days", spread)
             assert len(spread) >= 2, "new words not spread"
+            # ...and marks it as changed, so a sync with another device (newest ts wins, see sync.js) keeps the new date
+            ow = st["gram"]["zz-test"]; other = {"due": today - 2, "ts": 1000}
+            kept = ow if ow["ts"] > other["ts"] else other
+            print(name, "overdue card moved to day +%d, ts changed: %s, after sync: day +%d" % (ow["due"] - today, ow["ts"] > 1000, kept["due"] - today), {k: ow.get(k) for k in ("b", "n", "was")})
+            assert ow["due"] > today and kept["due"] > today, "deferred card would lose its new date on sync"
             # time travel 3 days: everything banked is due -> review
             # (go to the review first: the open page saves its state on the way, which would undo the time travel)
             page.goto(url + "/#/review")

@@ -199,7 +199,7 @@ const loadOn=day=>Object.values(S.srs).filter(w=>w.due===day).length+Object.valu
 /* a session day counts as a review day (Alex, 2026-12-04): when you finish a session, the review cards still due today
    are spread over the next 3 days (least-loaded day first; mistakes, then grammar, then words), instead of all landing
    on tomorrow on top of tomorrow's own cards. 'was' keeps the original due day, so being late still earns its bonus. */
-function deferDue(){const d=today(),L=[1,2,3].map(k=>loadOn(d+k)),mv=x=>{const k=L.indexOf(Math.min(...L));L[k]++;if(x.was==null)x.was=x.due;x.due=d+1+k};
+function deferDue(){const d=today(),L=[1,2,3].map(k=>loadOn(d+k)),mv=x=>{const k=L.indexOf(Math.min(...L));L[k]++;if(x.was==null)x.was=x.due;x.due=d+1+k;/* mark as changed, or a sync with another device brings the old date back (bug found 2026-12-12) */x.ts=Date.now()};
   Object.values(S.errs).filter(e=>(!e.res||isCheck(e))&&e.due<=d).sort((a,b)=>a.due-b.due).forEach(mv);
   Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&g.due<=d).map(([k,g])=>g).sort((a,b)=>a.due-b.due).forEach(mv);
   Object.values(S.srs).filter(w=>w.due<=d).sort((a,b)=>a.due-b.due).forEach(mv);save()}
