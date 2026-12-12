@@ -171,3 +171,4 @@ h3.vc{margin-top:18px}
 /* review: star a missed card; whole-stack count */
 .fbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fbx .chip.star.on{background:var(--orange);color:#fff;border-color:var(--orange)}.fbx .chip.less.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .stk{margin:2px 0 6px;font-weight:600}
+.rvhelp{margin-top:18px}
