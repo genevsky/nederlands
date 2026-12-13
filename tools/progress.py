@@ -59,9 +59,9 @@ for k, e in errs[:40]:
     q = re.sub(r"\s+", " ", str(it.get("q", "")))[:110]
     print(f"- [{e.get('sk')}] ×{e.get('n')} {k}: {q} → {ans}")
 
-srs = S.get("srs", {}).values()
+srs = [w for w in S.get("srs", {}).values() if not w.get("gone")]  # gone = a removed card (kept so sync doesn't revive it)
 weak = sorted([w for w in srs if w.get("w", 0) >= 1], key=lambda w: (-w.get("w", 0), w.get("b", 1)))
-print(f"\n== Words: {len(list(S.get('srs', {})))} in deck · weak ones:")
+print(f"\n== Words: {len(srs)} in deck · weak ones:")
 for w in weak[:25]:
     print(f"- {w['nl']} ({w['en']}) box {w.get('b')} missed {w.get('w')}×")
 

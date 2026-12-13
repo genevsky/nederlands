@@ -40,12 +40,17 @@ function md(s){if(!s)return '';const out=[];String(s).split(/\n{2,}/).forEach(b=
 
 /* ---------- state ---------- */
 const KEY='nl:state';
-const load=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}return Object.assign({v:1,mods:{},srs:{},errs:{},writing:{},days:{},gram:{}},s||{})};
+/* a removed word card stays as a small {gone:1} marker in the saved state: the sync merge (newest wins) can't see a plain
+   deletion and would bring the card back from the server (bug 2026-12-13: that loop restarted exercises mid-way) */
+const load=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=Object.assign({v:1,mods:{},srs:{},errs:{},writing:{},days:{},gram:{}},s||{});
+  s.tomb={};Object.keys(s.srs).forEach(k=>{if(s.srs[k]&&s.srs[k].gone){s.tomb[k]=s.srs[k];delete s.srs[k]}});return s};
+const dropCard=k=>{delete S.srs[k];S.tomb[k]={nl:k,gone:1,ts:Date.now()}};
 let S=load();setTimeout(()=>{try{fixGloss()}catch(e){console.error(e)}},0);
 /* cards from Les 1 had the plural in the prompt, which gives the answer away: move the forms to 'say' (shown after answering) */
 Object.values(S.srs).forEach(w=>{const m=/^(.*?)\s*·\s*plural:\s*(.+)$/.exec(w.en||'');if(!m)return;const v=/past of (\S+)/.exec(m[1]);w.en=m[1];if(!w.say&&v)w.say=v[1]+', '+w.nl+', '+m[2]});
-function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.NLSync)NLSync.changed()}
-window.__nlReload=()=>{S=load();try{fixGloss()}catch(e){}if(!busyItem)route()};
+function save(){S.ts=Date.now();const o=Object.assign({},S,{srs:Object.assign({},S.tomb,S.srs)});delete o.tomb;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}if(window.NLSync)NLSync.changed()}
+let reloadLater=false;
+window.__nlReload=()=>{if(curMod||ticking||busyItem){reloadLater=true;return}S=load();try{fixGloss()}catch(e){}route()};
 let busyItem=false;
 
 /* practice timer: counts visible seconds on module/review screens */
@@ -336,7 +341,7 @@ function loadModule(id){return new Promise((res,rej)=>{if(window.NL_MOD&&NL_MOD[
 
 /* ---------- views ---------- */
 let curMod=null;
-function route(){stopSeq();AHEAD=false;ticking=false;curMod=null;setAct(null);busyItem=false;
+function route(){stopSeq();if(reloadLater){reloadLater=false;S=load();try{fixGloss()}catch(e){}}AHEAD=false;ticking=false;curMod=null;setAct(null);busyItem=false;
   const h=location.hash.replace(/^#\/?/,'').split('/');
   if(h[0]==='m'&&h[1])return viewModule(h[1],h[2]==='end'?-1:h[2]!=null&&h[2]!==''?+h[2]:null);
   if(h[0]==='grammar')return viewGrammar();
@@ -541,7 +546,7 @@ function glossCard(src,en0,ex,base){const L=(window.NL_GL||{})[src]||{},ok=ex&&e
 /* cards added before the dictionary existed (as the word appeared in the text): move them to the dictionary form, keep their schedule */
 function fixGloss(){const G=window.NL_GL||{};let ch=0;
   Object.values(S.srs).filter(w=>w.mine&&!w.src&&G[w.nl]).forEach(w=>{const c=glossCard(w.nl,w.en,w.ex,{ts:Date.now(),b:w.b,due:w.due,n:w.n,w:w.w,mod:w.mod,star:w.star,less:w.less});
-    delete S.srs[w.nl];if(!S.srs[c.nl])S.srs[c.nl]=c;ch=1});if(ch)save()}
+    dropCard(w.nl);if(!S.srs[c.nl])S.srs[c.nl]=c;ch=1});if(ch)save()}
 function bindGloss(root){$$('.gl',root).forEach(b=>b.onclick=e=>{e.stopPropagation();$$('.gtip').forEach(t=>t.remove());
   const src=b.textContent.trim(),L=(window.NL_GL||{})[src]||{},nl=L.nl||src,en=L.en||b.dataset.g,par=(b.closest('p,li,blockquote,td')||b.parentNode).textContent.replace(/\s+/g,' ');
   const ex=(par.match(/[^.!?]*[.!?]?/g)||[]).map(x=>x.trim()).find(x=>x.includes(src))||'';
@@ -549,7 +554,7 @@ function bindGloss(root){$$('.gl',root).forEach(b=>b.onclick=e=>{e.stopPropagati
   const add=document.createElement('button');add.type='button';add.className='gadd';
   const paint=()=>{const w=S.srs[nl];add.textContent=w?(w.mine?'✓ In your review · undo':'✓ Already in your review'):'+ Add to my review';add.disabled=!!(w&&!w.mine)};paint();
   add.onclick=ev=>{ev.stopPropagation();const w=S.srs[nl];
-    if(w&&w.mine&&!w.n){delete S.srs[nl];save()}
+    if(w&&w.mine&&!w.n){dropCard(nl);save()}
     else if(!w){S.srs[nl]=glossCard(src,en,ex,{ts:Date.now(),b:1,due:today()+1,n:0,w:0,mod:curMod||''});save()}
     paint()};
   t.appendChild(add);t.onclick=ev=>ev.stopPropagation();b.after(t);
