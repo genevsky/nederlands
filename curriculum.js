@@ -21,7 +21,7 @@ window.CURRICULUM=[
  {n:8,ph:1,title:"Het huis",en:"Home and rooms",lvl:"A2+",gram:"Adjective endings (-e or not)",write:"Ad description"},
  {n:9,ph:1,title:"Bij de huisarts",en:"Health",lvl:"A2+",gram:"Relative clauses with die and dat",write:"Message to cancel an appointment"},
  {n:10,ph:1,title:"Feestdagen en plannen",en:"Holidays",lvl:"A2+",gram:"Modal verbs + infinitive at the end",write:"Informal email"},
- {id:"l03",les:3,ph:1,title:"Onregelmatige werkwoorden 2",en:"Irregular past: the next 20",lvl:"B1-",gram:"Imperfectum: sliep, liep, las, gaf, vond, dacht, kocht…",write:"Short sentences"},
+ {id:"l03",les:3,ph:1,title:"Onregelmatige werkwoorden 2",en:"Irregular past: 27 more verbs",lvl:"B1-",gram:"Imperfectum: sliep, liep, las, gaf, vond, dacht, kocht…",write:"Short sentences"},
  {n:11,ph:1,title:"Goede voornemens",en:"New year's resolutions",lvl:"B1-",gram:"Reflexive verbs (zich voelen, zich aanmelden)",write:"Personal plan"},
  {n:12,ph:1,title:"Sport en bewegen",en:"Sport",lvl:"B1-",gram:"om … te + infinitive",write:"Registration email"},
  {id:"l04",les:4,ph:1,title:"Er: vier betekenissen",en:"The word er",lvl:"B1-",gram:"er = there / there is / of them / er + preposition",write:"Short sentences"},

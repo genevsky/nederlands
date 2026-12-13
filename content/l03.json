@@ -1,0 +1,135 @@
+{
+ "id": "l03", "kind": "les", "les": 3, "lvl": "B1-",
+ "title": "Onregelmatige werkwoorden 2",
+ "en": "Irregular past: 27 more verbs",
+ "strand": "imperfectum",
+ "goals": [
+  "Recognise more irregular past forms in a story",
+  "Know the past of 27 more irregular verbs, singular and plural",
+  "Tell about a trip or a day out in the past"
+ ],
+ "discover": {
+  "title": "Een lange reisdag",
+  "intro": "Listen and read. The highlighted words are past forms, like *ging* and *kwam* from Les 1. Can you tell which verb each one comes from?",
+  "text": "Vorig jaar met kerst ==vertrokken== we naar familie in Canada. De dag ==begon== slecht: ik ==vond== mijn paspoort niet! Ik ==zocht== overal. Eindelijk zag ik het: het ==lag== in de keuken, onder de krant.\n\nOp Schiphol ==kocht== mijn man koffie en ik ==las== een tijdschrift. In het vliegtuig ==aten== we pasta en ==dronken== we thee. Mijn zoon ==sliep== bijna de hele reis en mijn dochter ==schreef== een kaartje voor oma.\n\nIn Toronto ==liepen== we lang door het vliegveld. Toen ==viel== mijn tas open. Een vriendelijke man ==hielp== ons en hij ==gaf== mijn zoon een snoepje. Buiten ==hield== mijn neef een bord omhoog met onze namen. 'Welkom!' ==riep== hij. Ik ==dacht==: wat een lange dag, maar we zijn er!",
+  "qs": [
+   {"t": "mc", "q": "*vertrokken* is the past of…", "o": ["vertrekken", "vertellen", "verkopen"], "a": 0},
+   {"t": "tf", "q": "*kocht* and *dacht* end in -te or -de, like *werkte* and *woonde*.", "a": false, "x": "They end in **-cht**: *kopen → kocht*, *denken → dacht*. That's one of today's groups."},
+   {"t": "mc", "q": "*las* is the past of…", "o": ["lezen", "laten", "lassen"], "a": 0},
+   {"t": "mc", "q": "Which verb changes its vowel the same way as *blijven → bleef* (Les 1)?", "o": ["schrijven → schreef", "slapen → sliep", "kopen → kocht"], "a": 0, "x": "**ij → ee**: *blijven → bleef*, *schrijven → schreef*."}
+  ]
+ },
+ "chunks": [
+  {
+   "title": "De ie-groep: sliep, liep, viel…",
+   "explain": "In Les 1 you learned the 16 most common irregular verbs. Today: **27 more**, in groups that change the same way. That makes them much easier to remember.\n\nGroup 1: the past gets **ie**.\n\n| infinitive | ik / jij / u / hij / zij | wij / jullie / zij |\n|---|---|---|\n| slapen (to sleep) | ==sliep== | sliepen |\n| lopen (to walk) | ==liep== | liepen |\n| vallen (to fall) | ==viel== | vielen |\n| roepen (to call, shout) | ==riep== | riepen |\n| helpen (to help) | ==hielp== | hielpen |\n| houden (to hold) | ==hield== | hielden |\n\n- Just like Les 1: **one form for all singular persons**, no -t: *ik sliep, hij sliep*.\n- *houden van* = to love, to like a lot: *Ik **hield** van die film.*",
+   "items": [
+    {"t": "type", "q": "**Mijn zoon _____ de hele reis.** (slapen, past)", "a": ["sliep"]},
+    {"t": "type", "q": "**We _____ samen naar het station.** (lopen, past)", "a": ["liepen"]},
+    {"t": "mc", "q": "Mijn tas _____ open. (vallen, past)", "o": ["viel", "valde", "vallde"], "a": 0, "keep": true},
+    {"t": "type", "q": "**Een vriendelijke man _____ ons.** (helpen, past)", "a": ["hielp"]}
+   ]
+  },
+  {
+   "title": "Korte klank → a: las, gaf, at…",
+   "explain": "Group 2: the past gets **a**.\n\n| infinitive | singular | plural |\n|---|---|---|\n| lezen (to read) | ==las== | lazen |\n| geven (to give) | ==gaf== | gaven |\n| eten (to eat) | ==at== | aten |\n| liggen (to lie, be lying) | ==lag== | lagen |\n| spreken (to speak) | ==sprak== | spraken |\n| vergeten (to forget) | ==vergat== | vergaten |\n\n- In the plural the a is **long**, so it's written with **one a**: *aten, lagen, spraken*.\n- Two spelling changes, like *was → waren* and *bleef → bleven*: *las → la**z**en* (s → z), *gaf → ga**v**en* (f → v).",
+   "items": [
+    {"t": "type", "q": "**Ik _____ een tijdschrift.** (lezen, past)", "a": ["las"]},
+    {"t": "type", "q": "**Wij _____ pasta in het vliegtuig.** (eten, past)", "a": ["aten"]},
+    {"t": "type", "q": "**Hij _____ mijn zoon een snoepje.** (geven, past)", "a": ["gaf"]},
+    {"t": "mc", "q": "De kinderen _____ hun jassen. (vergeten, past)", "o": ["vergaten", "vergatten", "vergeetten"], "a": 0, "keep": true, "x": "*vergat* → plural ***vergaten*** (long a, one a)."}
+   ]
+  },
+  {
+   "title": "De o-groep: begon, dronk, koos…",
+   "explain": "Group 3: the past gets **o** or **oo**.\n\n| infinitive | singular | plural |\n|---|---|---|\n| beginnen (to begin) | ==begon== | begonnen |\n| zwemmen (to swim) | ==zwom== | zwommen |\n| drinken (to drink) | ==dronk== | dronken |\n| trekken (to pull) | ==trok== | trokken |\n| kiezen (to choose) | ==koos== | kozen |\n| verliezen (to lose) | ==verloor== | verloren |\n\n- Short o: the plural **doubles** the consonant: *begon → bego**nn**en, trok → tro**kk**en*.\n- Long oo: the plural has **one o**: *koos → ko**z**en* (s → z), *verloor → verloren*.\n- A verb with **ver-** or **be-** in front changes like the verb inside it: *trekken → trok*, so ***vertrekken*** (to leave, depart) → ==vertrok==, vertrokken.",
+   "items": [
+    {"t": "type", "q": "**De les _____ om negen uur.** (beginnen, past)", "a": ["begon"]},
+    {"t": "type", "q": "**We _____ om zes uur 's ochtends.** (vertrekken, past)", "a": ["vertrokken"]},
+    {"t": "type", "q": "**Wat _____ jullie bij het ontbijt?** (drinken, past)", "a": ["dronken"]},
+    {"t": "mc", "q": "Ajax _____ gisteren met 2–0. (verliezen, past)", "o": ["verloor", "verliesde", "verloosde"], "a": 0, "keep": true}
+   ]
+  },
+  {
+   "title": "De -cht-groep: dacht, kocht, zocht…",
+   "explain": "Group 4: the past ends in **-cht**. It looks regular, but it isn't: never *koopte* or *denkte*.\n\n| infinitive | singular | plural |\n|---|---|---|\n| denken (to think) | ==dacht== | dachten |\n| brengen (to bring) | ==bracht== | brachten |\n| kopen (to buy) | ==kocht== | kochten |\n| zoeken (to look for) | ==zocht== | zochten |\n| mogen (may, to be allowed to) | ==mocht== | mochten |\n\n- **a** or **o**? *denken* and *brengen* get **a** (dacht, bracht); *kopen, zoeken, mogen* get **o** (kocht, zocht, mocht).\n- ***bezoeken*** (to visit) changes like *zoeken*: ==bezocht==, bezochten.",
+   "items": [
+    {"t": "type", "q": "**Mijn man _____ koffie op het station.** (kopen, past)", "a": ["kocht"]},
+    {"t": "type", "q": "**Ik _____ mijn paspoort overal.** (zoeken, past)", "a": ["zocht"]},
+    {"t": "mc", "q": "Wij _____ dat het een goed idee was. (denken, past)", "o": ["dachten", "denkten", "dochten"], "a": 0, "keep": true},
+    {"t": "type", "q": "**Vroeger _____ de kinderen niet alleen naar buiten.** (mogen, past)", "a": ["mochten"]}
+   ]
+  },
+  {
+   "title": "Vinden, schrijven en het meervoud",
+   "explain": "Two more:\n\n| infinitive | singular | plural |\n|---|---|---|\n| vinden (to find; to think, have an opinion) | ==vond== | vonden |\n| schrijven (to write) | ==schreef== | schreven |\n\n- *schrijven → schreef* is the **ij → ee** group from Les 1 (*blijven → bleef*), with the same **f → v** in the plural: *schreven*.\n- *vinden* has two meanings: *Ik **vond** mijn sleutels.* (found) / *Ik **vond** het een leuke dag.* (thought)\n\n**The plurals at a glance:**\n\n| change | examples |\n|---|---|\n| just + en | sliepen, hielpen, dronken, dachten, kochten, vonden |\n| s → z | ==lazen==, ==kozen== |\n| f → v | ==gaven==, ==schreven== |\n| double consonant (short o) | ==begonnen==, zwommen, trokken |\n| one vowel letter (long sound) | aten, lagen, spraken, verloren |",
+   "items": [
+    {"t": "type", "q": "**Ik _____ mijn paspoort in de keuken.** (vinden, past)", "a": ["vond"]},
+    {"t": "type", "q": "**De kinderen _____ een kaartje voor oma.** (schrijven, past)", "a": ["schreven"]},
+    {"t": "type", "q": "**Jullie _____ de krant.** (lezen, past)", "a": ["lazen"], "x": "*las* → ***lazen*** (s → z)."},
+    {"t": "mc", "q": "Wij _____ een cadeau voor de juf. (kiezen, past)", "o": ["kozen", "koosden", "koozen"], "a": 0, "keep": true}
+   ]
+  }
+ ],
+ "practice": [
+  {"t": "mc", "q": "Which one is a past form?", "o": ["dronk", "drinkt", "drinken"], "a": 0},
+  {"t": "tf", "q": "*gaf* is the past of *gaan*.", "a": false, "x": "*gaf* comes from **geven** (to give). *gaan* → **ging** (Les 1)."},
+  {"t": "type", "q": "**Gisteren _____ ik een boek over Amsterdam.** (lezen, past)", "a": ["las"]},
+  {"t": "type", "q": "**De film _____ om acht uur.** (beginnen, past)", "a": ["begon"]},
+  {"t": "type", "q": "**Op oudejaarsavond _____ we te veel oliebollen.** (eten, past)", "a": ["aten"]},
+  {"t": "type", "q": "**Ze _____ haar sleutels in de trein.** (vergeten, past; *ze* = she)", "a": ["vergat"]},
+  {"t": "type", "q": "Regular, Les 1 or Les 3? **We _____ een halfuur op de bus.** (wachten, past)", "a": ["wachtten"], "x": "*wachten* is **regular** (Module 5): *wacht-* ends in t → **-te(n)**: *wacht + ten = wachtten*."},
+  {"t": "type", "q": "**Op vakantie _____ we elke dag in de zee.** (zwemmen, past)", "a": ["zwommen"]},
+  {"t": "type", "q": "Make it past: **Ik koop een cadeau voor mijn zus.**", "a": ["Ik kocht een cadeau voor mijn zus."]},
+  {"t": "type", "q": "Make it past: **Hij geeft mij een boek.**", "a": ["Hij gaf mij een boek.", "Hij gaf me een boek."]},
+  {"t": "type", "q": "Make it past: **We denken dat het gaat regenen.**", "a": ["We dachten dat het ging regenen.", "Wij dachten dat het ging regenen."], "x": "Both verbs go to the past: *denken → **dachten***, *gaan → **ging***. After *dat* the verb stays at the end of its part: *dat het **ging** regenen*."},
+  {"t": "type", "q": "Make it past: **Ik slaap op zondag lang uit.**", "a": ["Ik sliep op zondag lang uit."], "x": "*uitslapen* is a separable verb, like *opstaan*: *Ik sta op → Ik **stond** op*, so *Ik slaap uit → Ik **sliep** uit*. (Perfectum: *Ik heb **uitgeslapen***.)"},
+  {"t": "order", "q": "*Yesterday we left at six o'clock.*", "a": ["Gisteren vertrokken we om zes uur.", "We vertrokken gisteren om zes uur."], "x": "Time word first → verb next: *Gisteren **vertrokken** we …*"},
+  {"t": "type", "q": "Translate: *I looked for my keys, but I didn't find them.*", "a": ["Ik zocht mijn sleutels, maar ik vond ze niet.", "Ik zocht mijn sleutels maar ik vond ze niet.", "Ik zocht mijn sleutels, maar vond ze niet.", "Ik zocht naar mijn sleutels, maar ik vond ze niet.", "Ik zocht mijn sleutels, maar ik vond ze nergens."], "x": "*zoeken* → **zocht**, *vinden* → **vond**."},
+  {"t": "type", "q": "Translate: *The children were tired and slept in the car.*", "a": ["De kinderen waren moe en sliepen in de auto.", "De kinderen waren moe en ze sliepen in de auto.", "De kinderen waren moe en zij sliepen in de auto."], "x": "Plural: *waren* (Les 1), **sliepen**."}
+ ],
+ "review": [
+  {"t": "type", "q": "**Mijn buurvrouw _____ me met de boodschappen.** (helpen, past)", "a": ["hielp"]},
+  {"t": "type", "q": "**Wie _____ de bloemen mee?** (brengen, past)", "a": ["bracht"]},
+  {"t": "type", "q": "**Vorig weekend _____ we mijn ouders.** (bezoeken, past)", "a": ["bezochten"], "x": "*bezoeken* changes like *zoeken*: *zocht* → **bezocht**, plural **bezochten**."},
+  {"t": "type", "q": "**Het boek _____ op tafel.** (liggen, past)", "a": ["lag"]},
+  {"t": "type", "q": "Make it past: **Hij spreekt goed Nederlands.**", "a": ["Hij sprak goed Nederlands."]},
+  {"t": "mc", "q": "Ik _____ veel van die film. (houden, past)", "o": ["hield", "houdde", "hielde"], "a": 0, "keep": true},
+  {"t": "type", "q": "Make it past: **Ze kiezen een nieuwe bank.** (*ze* = they)", "a": ["Ze kozen een nieuwe bank.", "Zij kozen een nieuwe bank."], "x": "*koos* → plural **kozen** (s → z)."}
+ ],
+ "words": [
+  {"nl": "sliep", "say": "slapen, sliep, sliepen", "en": "past of slapen (to sleep)", "ex": "Mijn zoon sliep de hele reis.", "cz": "sliep"},
+  {"nl": "liep", "say": "lopen, liep, liepen", "en": "past of lopen (to walk)", "ex": "Ik liep naar het station.", "cz": "liep"},
+  {"nl": "viel", "say": "vallen, viel, vielen", "en": "past of vallen (to fall)", "ex": "Mijn tas viel open.", "cz": "viel"},
+  {"nl": "riep", "say": "roepen, riep, riepen", "en": "past of roepen (to call, shout)", "ex": "'Welkom!' riep mijn neef.", "cz": "riep"},
+  {"nl": "hielp", "say": "helpen, hielp, hielpen", "en": "past of helpen (to help)", "ex": "Een vriendelijke man hielp ons.", "cz": "hielp"},
+  {"nl": "hield", "say": "houden, hield, hielden", "en": "past of houden (to hold; houden van: to love)", "ex": "Ze hield een bord omhoog.", "cz": "hield"},
+  {"nl": "las", "say": "lezen, las, lazen", "en": "past of lezen (to read)", "ex": "Ik las een tijdschrift.", "cz": "las"},
+  {"nl": "gaf", "say": "geven, gaf, gaven", "en": "past of geven (to give)", "ex": "Hij gaf mij een snoepje.", "cz": "gaf"},
+  {"nl": "at", "say": "eten, at, aten", "en": "past of eten (to eat)", "ex": "Hij at een broodje kaas.", "cz": "at"},
+  {"nl": "lag", "say": "liggen, lag, lagen", "en": "past of liggen (to lie, be lying)", "ex": "Het paspoort lag in de keuken.", "cz": "lag"},
+  {"nl": "sprak", "say": "spreken, sprak, spraken", "en": "past of spreken (to speak)", "ex": "De juf sprak heel duidelijk.", "cz": "sprak"},
+  {"nl": "vergat", "say": "vergeten, vergat, vergaten", "en": "past of vergeten (to forget)", "ex": "Ik vergat mijn sleutels.", "cz": "vergat"},
+  {"nl": "begon", "say": "beginnen, begon, begonnen", "en": "past of beginnen (to begin)", "ex": "De les begon om negen uur.", "cz": "begon"},
+  {"nl": "dronk", "say": "drinken, dronk, dronken", "en": "past of drinken (to drink)", "ex": "Ik dronk thee in het vliegtuig.", "cz": "dronk"},
+  {"nl": "trok", "say": "trekken, trok, trokken", "en": "past of trekken (to pull)", "ex": "Hij trok hard aan de deur.", "cz": "trok"},
+  {"nl": "koos", "say": "kiezen, koos, kozen", "en": "past of kiezen (to choose)", "ex": "Ze koos de rode jas.", "cz": "koos"},
+  {"nl": "verloor", "say": "verliezen, verloor, verloren", "en": "past of verliezen (to lose)", "ex": "Ajax verloor gisteren.", "cz": "verloor"},
+  {"nl": "dacht", "say": "denken, dacht, dachten", "en": "past of denken (to think)", "ex": "Ik dacht dat het later was.", "cz": "dacht"},
+  {"nl": "bracht", "say": "brengen, bracht, brachten", "en": "past of brengen (to bring)", "ex": "Hij bracht bloemen mee.", "cz": "bracht"},
+  {"nl": "kocht", "say": "kopen, kocht, kochten", "en": "past of kopen (to buy)", "ex": "Mijn man kocht koffie.", "cz": "kocht"},
+  {"nl": "zocht", "say": "zoeken, zocht, zochten", "en": "past of zoeken (to look for)", "ex": "Ik zocht overal mijn paspoort.", "cz": "zocht"},
+  {"nl": "mocht", "say": "mogen, mocht, mochten", "en": "past of mogen (may, to be allowed to)", "ex": "Als kind mocht ik niet laat naar bed.", "cz": "mocht"},
+  {"nl": "vond", "say": "vinden, vond, vonden", "en": "past of vinden (to find; to think)", "ex": "Ik vond mijn paspoort niet.", "cz": "vond"},
+  {"nl": "schreef", "say": "schrijven, schreef, schreven", "en": "past of schrijven (to write)", "ex": "Ze schreef een kaartje voor oma.", "cz": "schreef"}
+ ],
+ "write": {
+  "type": "Use it", "title": "Een reis of een dagje uit",
+  "task": "Denk aan een reis of een dagje uit. Schrijf 4 tot 6 zinnen: wat gebeurde er? Gebruik minstens vijf vormen uit deze les (vertrok, kocht, at, sliep, vond, …).",
+  "en": "Use at least five irregular past forms from this lesson, and one from Les 1 (was, ging, zag, …).",
+  "min": 30, "max": 70,
+  "useful": ["Vorige zomer gingen we naar …", "We vertrokken om … uur.", "Onderweg kochten we …", "Daar aten we …", "Ik vond het …", "'s Avonds sliepen we …"],
+  "check": ["I used at least five forms from this lesson.", "Plural forms with we/ze/jullie: *vertrokken, aten, sliepen*.", "Spelling in the plural: *lazen, gaven, kozen, begonnen*.", "A time word at the start → the verb comes next: *Daarna **kochten** we …*"],
+  "model": "Vorige zomer gingen we naar de zee. We vertrokken om zeven uur 's ochtends. Onderweg kochten we broodjes en koffie. Op het strand las ik een boek en de kinderen zwommen in de zee. 's Middags aten we patat. Mijn zoon vergat zijn handdoek, dus hij was nat in de auto. 's Avonds sliepen de kinderen meteen."
+ }
+}
