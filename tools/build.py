@@ -437,6 +437,33 @@ def word_forms(ready):
     return out
 
 
+def gloss_lex(ready):
+    """content/gloss.json: the dictionary form of every underlined word, for "+ Add to my review" (Alex, 2026-12-13).
+    Every underlined word in a built session needs an entry: nouns with de/het, verbs with example gaps in several tenses."""
+    lex = json.load(open(os.path.join(CONTENT, "gloss.json"), encoding="utf-8"))
+    lex.pop("_about", None)
+    errs = []
+    for k, e in lex.items():
+        nl, en = e.get("nl", ""), e.get("en", "")
+        if not nl or not en:
+            errs.append(f"{k}: needs nl and en")
+        if nl.split()[-1].lower() in en.lower().split():
+            errs.append(f"{k}: the prompt gives the answer away")
+        for v in e.get("vf", []):
+            if len(v) != 3 or v[1] not in v[0] or v[2] not in ("present", "past", "participle"):
+                errs.append(f"{k}: bad verb example {v}")
+    used = set()
+    for mid in ready:
+        t = open(os.path.join(CONTENT, mid + ".json"), encoding="utf-8").read()
+        for w, _ in re.findall(r"\{([^{}|]+)\|([^{}]+)\}", t):
+            used.add(w.strip())
+    for w in sorted(used - set(lex)):
+        errs.append(f"underlined word '{w}' has no entry in content/gloss.json")
+    if errs:
+        raise Bad("gloss.json: " + "; ".join(errs))
+    return {k: v for k, v in lex.items() if k in used}
+
+
 def item_index(ready):
     """id -> current item fields, using the same ids the app gives exercises (so the error bank can refresh old wording)."""
     keep = ("t", "q", "o", "a", "x", "hint", "keep", "keepCap", "art")
@@ -492,6 +519,12 @@ def main():
         f.write("window.NL_Q=%s;\n" % json.dumps(item_index(ready), ensure_ascii=False, separators=(",", ":")))
         f.write("/* the form a word's gap asks for (past, participle, plural…), for cards already in the review */\n")
         f.write("window.NL_WF=%s;\n" % json.dumps(word_forms(ready), ensure_ascii=False, separators=(",", ":")))
+        f.write("/* underlined words in texts -> dictionary form, for adding them to the review */\n")
+        try:
+            f.write("window.NL_GL=%s;\n" % json.dumps(gloss_lex(ready), ensure_ascii=False, separators=(",", ":")))
+        except Bad as e:
+            print(f"ERROR {e}")
+            bad += 1
         f.write("/* grammar review deck: topic per session + the items it asks from */\n")
         gp = gram_pools(ready)
         f.write("window.NL_GP=%s;\n" % json.dumps(gp, ensure_ascii=False, separators=(",", ":")))

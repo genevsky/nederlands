@@ -41,11 +41,11 @@ function md(s){if(!s)return '';const out=[];String(s).split(/\n{2,}/).forEach(b=
 /* ---------- state ---------- */
 const KEY='nl:state';
 const load=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}return Object.assign({v:1,mods:{},srs:{},errs:{},writing:{},days:{},gram:{}},s||{})};
-let S=load();
+let S=load();setTimeout(()=>{try{fixGloss()}catch(e){console.error(e)}},0);
 /* cards from Les 1 had the plural in the prompt, which gives the answer away: move the forms to 'say' (shown after answering) */
 Object.values(S.srs).forEach(w=>{const m=/^(.*?)\s*·\s*plural:\s*(.+)$/.exec(w.en||'');if(!m)return;const v=/past of (\S+)/.exec(m[1]);w.en=m[1];if(!w.say&&v)w.say=v[1]+', '+w.nl+', '+m[2]});
 function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.NLSync)NLSync.changed()}
-window.__nlReload=()=>{S=load();if(!busyItem)route()};
+window.__nlReload=()=>{S=load();try{fixGloss()}catch(e){}if(!busyItem)route()};
 let busyItem=false;
 
 /* practice timer: counts visible seconds on module/review screens */
@@ -263,11 +263,13 @@ function varyDict(it,e){const P=(window.NL_POOL||{})[e.mod||it.id.split('.')[0]]
 const gapWord=(ex,cz)=>ex.replace(new RegExp('(^|[^A-Za-zÀ-ÿ])'+cz.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-zÀ-ÿ])'),'$1_____');
 function wordItem(w){const b=w.b||1;const ex=w.ex||'';const cz=w.cz&&ex.includes(w.cz)?w.cz:null;
   /* past-tense cards (Les 1, 3…) always say singular or plural, and alternate between them from one review to the next */
+  if(w.vf&&w.vf.length){const k=(w.n||0)%(w.vf.length+1);if(!k)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Verb · '+(b<=1?'new':'box '+b),q:'In Dutch (infinitive): **'+w.en+'**',a:[w.nl].concat(w.alt||[]),x:w.vf.map(v=>v[0]).join('\n\n')};
+    const[vx,vc,vfm]=w.vf[k-1];return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Verb · '+vfm,q:'**'+vx.replace(vc,'_____')+'**\n\n*('+w.en+', '+vfm+')*',a:[vc],x:vx}}
   if(pastForms(w))return pastItem(w,(w.n||0)%2===1,{id:'w:'+w.nl,_word:w.nl});
   if(w.kind==='prep'&&cz)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Preposition · '+(b<=1?'new':'box '+b),q:'**'+gapWord(ex,cz)+'**\n\n*('+w.en+')*',a:[cz],x:xOf(w)};
   if(b>=3&&cz)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · in context',q:'**'+ex.replace(cz,'_____')+'**\n\n'+glo(w),a:[cz],x:xOf(w)};
   if(b>=5&&w.au)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · listen and write',q:'Write the word you hear (with article if it has one).',au:[w.au],a:[w.nl],art:true};
-  return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · '+(b<=1?'new':'box '+b),q:'In Dutch: **'+w.en+'**',a:[w.nl],art:true,x:xOf(w)}}
+  return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · '+(b<=1?'new':'box '+b),q:'In Dutch: **'+w.en+'**',a:[w.nl].concat(w.alt||[]),art:true,x:xOf(w)}}
 function dueWords(){const d=today();return Object.values(S.srs).filter(w=>AHEAD?!SEEN.has('w:'+w.nl):w.due<=d).sort((a,b)=>a.due-b.due||a.b-b.b).map(wordItem)}
 /* starred cards (Alex, 2026-12-11): after a mistake you can star a card. It comes back later in the same batch, first in
    the next review, and for its next two right answers (on different days) the gap is halved. */
@@ -530,15 +532,25 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
 }
 /* tap an underlined word: its translation, plus "+ Add to my review" (Alex, 2026-12-13). The card asks the translation;
    the sentence it came from is kept as its example, so from box 3 it's asked as a gap in that sentence. */
+/* a review card for an underlined word, in its dictionary form: nouns with de/het (the text's form, e.g. a plural, is
+   asked as a gap in the text sentence), verbs with gaps in several tenses (vf), other words in their base form */
+function glossCard(src,en0,ex,base){const L=(window.NL_GL||{})[src]||{},ok=ex&&ex.length<=160&&ex.includes(src);
+  const c=Object.assign({},base,{nl:L.nl||src,en:L.en||en0,ex:ok?ex:'',cz:ok?src:'',mine:1,src});
+  if(L.form)c.form=L.form;else if(ok&&L.nl&&src!==L.nl&&src!==L.nl.replace(ART,''))c.form='-';
+  if(L.vf)c.vf=L.vf;if(L.alt)c.alt=L.alt;return c}
+/* cards added before the dictionary existed (as the word appeared in the text): move them to the dictionary form, keep their schedule */
+function fixGloss(){const G=window.NL_GL||{};let ch=0;
+  Object.values(S.srs).filter(w=>w.mine&&!w.src&&G[w.nl]).forEach(w=>{const c=glossCard(w.nl,w.en,w.ex,{ts:Date.now(),b:w.b,due:w.due,n:w.n,w:w.w,mod:w.mod,star:w.star,less:w.less});
+    delete S.srs[w.nl];if(!S.srs[c.nl])S.srs[c.nl]=c;ch=1});if(ch)save()}
 function bindGloss(root){$$('.gl',root).forEach(b=>b.onclick=e=>{e.stopPropagation();$$('.gtip').forEach(t=>t.remove());
-  const nl=b.textContent.trim(),en=b.dataset.g,par=(b.closest('p,li,blockquote,td')||b.parentNode).textContent.replace(/\s+/g,' ');
-  const ex=(par.match(/[^.!?]*[.!?]?/g)||[]).map(x=>x.trim()).find(x=>x.includes(nl))||'';
+  const src=b.textContent.trim(),L=(window.NL_GL||{})[src]||{},nl=L.nl||src,en=L.en||b.dataset.g,par=(b.closest('p,li,blockquote,td')||b.parentNode).textContent.replace(/\s+/g,' ');
+  const ex=(par.match(/[^.!?]*[.!?]?/g)||[]).map(x=>x.trim()).find(x=>x.includes(src))||'';
   const t=document.createElement('span');t.className='gtip';t.textContent=en+' ';
   const add=document.createElement('button');add.type='button';add.className='gadd';
   const paint=()=>{const w=S.srs[nl];add.textContent=w?(w.mine?'✓ In your review · undo':'✓ Already in your review'):'+ Add to my review';add.disabled=!!(w&&!w.mine)};paint();
   add.onclick=ev=>{ev.stopPropagation();const w=S.srs[nl];
     if(w&&w.mine&&!w.n){delete S.srs[nl];save()}
-    else if(!w){const ok=ex&&ex.length<=160;S.srs[nl]={ts:Date.now(),nl,en,ex:ok?ex:'',cz:ok?nl:'',b:1,due:today()+1,n:0,w:0,mod:curMod||'',mine:1};save()}
+    else if(!w){S.srs[nl]=glossCard(src,en,ex,{ts:Date.now(),b:1,due:today()+1,n:0,w:0,mod:curMod||''});save()}
     paint()};
   t.appendChild(add);t.onclick=ev=>ev.stopPropagation();b.after(t);
   setTimeout(()=>document.addEventListener('click',()=>t.remove(),{once:true}),0)})}

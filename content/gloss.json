@@ -1,0 +1,128 @@
+{
+  "_about": "Dictionary form of every underlined {word|gloss} in the reading texts, keyed by the word as it appears in the text. Used when Alex adds an underlined word to the review. nouns: nl with article (+ form when the text has another form, e.g. plural); verbs: nl = infinitive, vf = [sentence, gap, form] examples in several tenses (+ alt = other accepted answers); other words: nl = base form. build.py refuses a session whose underlined words have no entry here.",
+
+  "wekker": {"nl": "de wekker", "en": "alarm clock"},
+  "brugklas": {"nl": "de brugklas", "en": "first year of secondary school"},
+  "sportschool": {"nl": "de sportschool", "en": "gym"},
+  "ouderavond": {"nl": "de ouderavond", "en": "parents' evening"},
+  "in het buitenland": {"nl": "in het buitenland", "en": "abroad"},
+  "buurmeisje": {"nl": "het buurmeisje", "en": "girl next door"},
+  "stiekem": {"nl": "stiekem", "en": "secretly"},
+  "bestellen": {"nl": "bestellen", "en": "to order", "vf": [
+    ["Ik bestel vanavond een pizza.", "bestel", "present"],
+    ["Gisteren bestelden we Chinees eten.", "bestelden", "past"],
+    ["Heb jij de boeken al besteld?", "besteld", "participle"]]},
+
+  "schoonmoeder": {"nl": "de schoonmoeder", "en": "mother-in-law"},
+  "neven en nichten": {"nl": "neven en nichten", "en": "cousins (boys and girls)"},
+  "plas": {"nl": "de plas", "en": "puddle"},
+  "vies": {"nl": "vies", "en": "dirty"},
+  "jaloers": {"nl": "jaloers", "en": "jealous"},
+
+  "kraam": {"nl": "de kraam", "en": "market stall"},
+  "groothandel": {"nl": "de groothandel", "en": "wholesaler"},
+  "omlaag": {"nl": "omlaag", "en": "down (going lower)"},
+  "bakjes": {"nl": "het bakje", "en": "punnet, small tray", "form": "plural"},
+  "zonde": {"nl": "zonde", "en": "a waste, a pity"},
+  "contant": {"nl": "contant", "en": "in cash"},
+  "ontmoetingsplek": {"nl": "de ontmoetingsplek", "en": "meeting place"},
+
+  "tienminutengesprekken": {"nl": "het tienminutengesprek", "en": "ten-minute parent–teacher talk", "form": "plural"},
+  "tenslotte": {"nl": "tenslotte", "en": "after all"},
+  "aanmelden": {"nl": "zich aanmelden", "en": "to register, to sign up", "alt": ["aanmelden"], "vf": [
+    ["Ik meld me vandaag aan voor de cursus.", "meld", "present"],
+    ["Vorige week meldde ze zich aan bij de sportschool.", "meldde", "past"],
+    ["Heb je je al aangemeld voor het gesprek?", "aangemeld", "participle"]]},
+  "die u uitkomt": {"nl": "uitkomen", "en": "to suit (a time that suits you)", "vf": [
+    ["Komt het je uit als ik morgen bel?", "Komt", "present"],
+    ["Die datum kwam ons helemaal niet uit.", "kwam", "past"]]},
+  "Heeft uw kind het naar zijn zin": {"nl": "het naar je zin hebben", "en": "to enjoy yourself, to be happy somewhere", "alt": ["het naar zijn zin hebben", "het naar mijn zin hebben"], "vf": [
+    ["Heb je het naar je zin op je nieuwe school?", "Heb", "present"],
+    ["We hadden het erg naar ons zin op vakantie.", "hadden", "past"],
+    ["Ik heb het altijd naar mijn zin gehad in Utrecht.", "gehad", "participle"]]},
+  "hoefden": {"nl": "hoeven", "en": "to need to (with niet/geen: not have to)", "vf": [
+    ["Je hoeft morgen niet te komen.", "hoeft", "present"],
+    ["Vroeger hoefden we geen huiswerk te maken.", "hoefden", "past"],
+    ["Bedankt voor de bloemen, maar dat had niet gehoeven!", "gehoeven", "participle"]]},
+
+  "boerderij": {"nl": "de boerderij", "en": "farm"},
+  "bevroren": {"nl": "bevriezen", "en": "to freeze", "vf": [
+    ["In de winter bevriest het water in de sloot.", "bevriest", "present"],
+    ["Vorig jaar bevroor het meer helemaal.", "bevroor", "past"],
+    ["Mijn handen zijn bijna bevroren.", "bevroren", "participle"]]},
+  "streng": {"nl": "streng", "en": "strict"},
+  "schaatsten": {"nl": "schaatsen", "en": "to skate", "vf": [
+    ["Mijn dochter schaatst elke zaterdag.", "schaatst", "present"],
+    ["Vroeger schaatsten we op het meer.", "schaatsten", "past"],
+    ["Hebben jullie dit jaar al geschaatst?", "geschaatst", "participle"]]},
+  "verdiende": {"nl": "verdienen", "en": "to earn", "vf": [
+    ["Hij verdient niet zo veel.", "verdient", "present"],
+    ["Als student verdiende ik tien euro per uur.", "verdiende", "past"],
+    ["Ze heeft veel geld verdiend met haar winkel.", "verdiend", "participle"]]},
+  "avontuurlijke": {"nl": "avontuurlijk", "en": "adventurous", "form": "with -e"},
+
+  "spits": {"nl": "de spits", "en": "rush hour"},
+  "seinen": {"nl": "het sein", "en": "(railway) signal", "form": "plural"},
+  "inhalen": {"nl": "inhalen", "en": "to make up (a missed test), to catch up", "vf": [
+    ["Ik haal de toets volgende week in.", "haal", "present"],
+    ["Hij haalde de gemiste les op woensdag in.", "haalde", "past"],
+    ["Heeft ze de toets al ingehaald?", "ingehaald", "participle"]]},
+  "opgelost": {"nl": "oplossen", "en": "to solve, to fix", "vf": [
+    ["De monteur lost het probleem snel op.", "lost", "present"],
+    ["Gelukkig loste de school het probleem meteen op.", "loste", "past"],
+    ["Is de storing al opgelost?", "opgelost", "participle"]]},
+  "dienstregeling": {"nl": "de dienstregeling", "en": "timetable"},
+  "woordvoerder": {"nl": "de woordvoerder", "en": "spokesperson"},
+
+  "lootjes getrokken": {"nl": "lootjes trekken", "en": "to draw names (for Sinterklaas)", "vf": [
+    ["Mijn familie trekt elk jaar lootjes.", "trekt", "present"],
+    ["Vorige week trokken we lootjes in de klas.", "trokken", "past"],
+    ["Hebben jullie al lootjes getrokken?", "getrokken", "participle"]]},
+  "origineler": {"nl": "origineel", "en": "original", "form": "comparative"},
+  "lokaal": {"nl": "het lokaal", "en": "classroom"},
+  "aula": {"nl": "de aula", "en": "school hall"},
+  "knutselen": {"nl": "knutselen", "en": "to do crafts", "vf": [
+    ["Mijn zoon knutselt graag met karton.", "knutselt", "present"],
+    ["Gisteren knutselden de kinderen een surprise.", "knutselden", "past"],
+    ["Wat hebben jullie vandaag geknutseld?", "geknutseld", "participle"]]},
+  "karton": {"nl": "het karton", "en": "cardboard"},
+  "lijm": {"nl": "de lijm", "en": "glue"},
+  "spannend": {"nl": "spannend", "en": "exciting"},
+
+  "rijtjeshuis": {"nl": "het rijtjeshuis", "en": "terraced house"},
+  "vervangen": {"nl": "vervangen", "en": "to replace", "vf": [
+    ["De loodgieter vervangt de kraan.", "vervangt", "present"],
+    ["Vorig jaar vervingen ze alle ramen.", "vervingen", "past"],
+    ["De verwarming is net vervangen.", "vervangen", "participle"]]},
+  "energierekening": {"nl": "de energierekening", "en": "energy bill"},
+  "toegestaan": {"nl": "toestaan", "en": "to allow, to permit", "vf": [
+    ["De school staat geen telefoons in de klas toe.", "staat", "present"],
+    ["De eigenaar stond geen huisdieren toe.", "stond", "past"],
+    ["Roken is hier niet toegestaan.", "toegestaan", "participle"]]},
+  "allergisch": {"nl": "allergisch", "en": "allergic"},
+  "kindvriendelijk": {"nl": "kindvriendelijk", "en": "child-friendly"},
+  "parkeerplaats": {"nl": "de parkeerplaats", "en": "parking space"},
+
+  "beoordeelt": {"nl": "beoordelen", "en": "to judge, to assess", "vf": [
+    ["De docent beoordeelt de toetsen.", "beoordeelt", "present"],
+    ["De jury beoordeelde de gedichten.", "beoordeelde", "past"],
+    ["Is je werk al beoordeeld?", "beoordeeld", "participle"]]},
+  "herhaalrecept": {"nl": "het herhaalrecept", "en": "repeat prescription"},
+  "verzekeringspas": {"nl": "de verzekeringspas", "en": "health insurance card"},
+  "dringends": {"nl": "dringend", "en": "urgent", "form": "after iets: + s"},
+  "levensgevaar": {"nl": "het levensgevaar", "en": "danger to life"},
+  "griepprik": {"nl": "de griepprik", "en": "flu jab"},
+
+  "afsteken": {"nl": "afsteken", "en": "to set off (fireworks)", "vf": [
+    ["Wij steken om twaalf uur vuurwerk af.", "steken", "present"],
+    ["Vorig jaar staken de buren de hele nacht vuurwerk af.", "staken", "past"],
+    ["Heb je ooit zelf vuurwerk afgestoken?", "afgestoken", "participle"]]},
+  "vuurwerkshow": {"nl": "de vuurwerkshow", "en": "fireworks display"},
+  "veiligheidsbril": {"nl": "de veiligheidsbril", "en": "safety glasses"},
+  "vergunning": {"nl": "de vergunning", "en": "permit"},
+  "uiterlijk": {"nl": "uiterlijk", "en": "at the latest"},
+  "afsluiten": {"nl": "afsluiten", "en": "to close off (a road), to lock", "vf": [
+    ["De gemeente sluit de straat af voor auto's.", "sluit", "present"],
+    ["Gisteren sloot de politie de weg af.", "sloot", "past"],
+    ["De brug is vandaag afgesloten.", "afgesloten", "participle"]]}
+}
