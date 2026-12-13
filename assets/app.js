@@ -528,7 +528,20 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
       ${nx?`<p class="small mut">Next: ${nameOf(nx).toLowerCase()} · ${esc(nx.title)} (${fmt(planDate(nx.slot))}). In between: 5–10 min daily review.</p>`:''}</div>`;
     setAct('Back to overview',()=>{location.hash='#/'},true)}
 }
-function bindGloss(root){$$('.gl',root).forEach(b=>b.onclick=e=>{e.stopPropagation();$$('.gtip').forEach(t=>t.remove());const t=document.createElement('span');t.className='gtip';t.textContent=b.dataset.g;b.after(t);setTimeout(()=>document.addEventListener('click',()=>t.remove(),{once:true}),0)})}
+/* tap an underlined word: its translation, plus "+ Add to my review" (Alex, 2026-12-13). The card asks the translation;
+   the sentence it came from is kept as its example, so from box 3 it's asked as a gap in that sentence. */
+function bindGloss(root){$$('.gl',root).forEach(b=>b.onclick=e=>{e.stopPropagation();$$('.gtip').forEach(t=>t.remove());
+  const nl=b.textContent.trim(),en=b.dataset.g,par=(b.closest('p,li,blockquote,td')||b.parentNode).textContent.replace(/\s+/g,' ');
+  const ex=(par.match(/[^.!?]*[.!?]?/g)||[]).map(x=>x.trim()).find(x=>x.includes(nl))||'';
+  const t=document.createElement('span');t.className='gtip';t.textContent=en+' ';
+  const add=document.createElement('button');add.type='button';add.className='gadd';
+  const paint=()=>{const w=S.srs[nl];add.textContent=w?(w.mine?'✓ In your review · undo':'✓ Already in your review'):'+ Add to my review';add.disabled=!!(w&&!w.mine)};paint();
+  add.onclick=ev=>{ev.stopPropagation();const w=S.srs[nl];
+    if(w&&w.mine&&!w.n){delete S.srs[nl];save()}
+    else if(!w){const ok=ex&&ex.length<=160;S.srs[nl]={ts:Date.now(),nl,en,ex:ok?ex:'',cz:ok?nl:'',b:1,due:today()+1,n:0,w:0,mod:curMod||'',mine:1};save()}
+    paint()};
+  t.appendChild(add);t.onclick=ev=>ev.stopPropagation();b.after(t);
+  setTimeout(()=>document.addEventListener('click',()=>t.remove(),{once:true}),0)})}
 
 /* ----- daily review ----- */
 /* the daily review comes in batches (Alex, 2026-12-02; 40 since 2026-12-04): 40 cards, then "Do 10 more" for as long as cards are due.

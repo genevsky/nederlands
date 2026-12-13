@@ -172,3 +172,6 @@ h3.vc{margin-top:18px}
 .fbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fbx .chip.star.on{background:var(--orange);color:#fff;border-color:var(--orange)}.fbx .chip.less.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .stk{margin:2px 0 6px;font-weight:600}
 .rvhelp{margin-top:18px}
+
+/* gloss: add the word to the review */
+.gtip .gadd{font:600 .8rem Figtree,sans-serif;margin-left:4px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}.gtip .gadd:disabled{opacity:.7;cursor:default}
