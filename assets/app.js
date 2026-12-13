@@ -175,7 +175,7 @@ function diffWords(input,target){const a=nrm(input).split(' ').filter(Boolean),b
 
 /* ---------- logging: error bank + SRS ---------- */
 function snapshot(it){const o={};['t','q','o','a','x','ctx','au','art','hint','kind','keep','keepCap'].forEach(k=>{if(it[k]!=null)o[k]=it[k]});if(it.lau&&it.lau.length)o.au=it.lau;return o}
-function logResult(it,ok,opts){if(!it.id)return;const d=today();
+function logResult(it,ok,opts){if(!it.id)return;const d=today();if(curMod)sessionDay(curMod);/* any answer inside a session, the warm-up too */
   if(opts.review){/* daily review handles its own bookkeeping */opts.review(it,ok);return}
   if(!ok){const e=S.errs[it.id]||{n:0},k=Object.entries(S.errs).filter(([x,f])=>x!==it.id&&f.made===d&&!f.res).length;
     S.errs[it.id]={ts:Date.now(),it:snapshot(it),sk:opts.sk||it.sk,mod:opts.mod||it.mod,n:(e.n||0)+1,ok:0,due:d+1+Math.min(2,Math.floor(k/8)),made:d,res:false}}
@@ -199,6 +199,9 @@ const loadOn=day=>Object.values(S.srs).filter(w=>w.due===day).length+Object.valu
 /* a session day counts as a review day (Alex, 2026-12-04): when you finish a session, the review cards still due today
    are spread over the next 3 days (least-loaded day first; mistakes, then grammar, then words), instead of all landing
    on tomorrow on top of tomorrow's own cards. 'was' keeps the original due day, so being late still earns its bonus. */
+/* a session day counts as that day's review (Alex, 2026-12-13: from the moment you START a session, not when you finish it):
+   the first answer or step of an unfinished session spreads what is still due today over the next three days, once a day */
+function sessionDay(id){const st=S.mods[id],d=today();if(!st||st.done||st.def===d)return;st.def=d;st.ts=Date.now();deferDue()}
 function deferDue(){const d=today(),L=[1,2,3].map(k=>loadOn(d+k)),mv=x=>{const k=L.indexOf(Math.min(...L));L[k]++;if(x.was==null)x.was=x.due;x.due=d+1+k;/* mark as changed, or a sync with another device brings the old date back (bug found 2026-12-12) */x.ts=Date.now()};
   Object.values(S.errs).filter(e=>(!e.res||isCheck(e))&&e.due<=d).sort((a,b)=>a.due-b.due).forEach(mv);
   Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&g.due<=d).map(([k,g])=>g).sort((a,b)=>a.due-b.due).forEach(mv);
@@ -240,7 +243,7 @@ function dueGram(){addGram();const d=today();return Object.entries(S.gram).filte
 /* strands (NL_ST): the perfectum and the past tense come back in EVERY daily review, one item each, from all finished
    sessions that teach them, preferring items you missed and never one you saw recently. Asked once a day per strand;
    their state lives in S.gram['_st:<name>'] (synced with the grammar deck). */
-function strandItems(max,skip){if(AHEAD)return[];const d=today(),ST=window.NL_ST||{},Q=window.NL_Q||{},out=[];skip=new Set(skip||[]);
+function strandItems(max,skip){if(AHEAD)return[];const d=today();if(Object.values(S.mods).some(m=>m.def===d))return[];/* not on a session day */const ST=window.NL_ST||{},Q=window.NL_Q||{},out=[];skip=new Set(skip||[]);
   const names=Object.keys(ST).filter(k=>((S.gram['_st:'+k]||{}).day||0)<d).sort((a,b)=>((S.gram['_st:'+a]||{}).day||0)-((S.gram['_st:'+b]||{}).day||0));
   for(const k of names){if(out.length>=max)break;const g=S.gram['_st:'+k]||{};
     const ids=ST[k].ids.filter(x=>Q[x]&&(S.mods[x.split('.')[0]]||{}).done&&!skip.has(x));if(!ids.length)continue;
@@ -407,7 +410,7 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
   const STEPS=M.kind==='les'?STL:M.flow===2?ST2:ST1;const CM=C.find(c=>c.id===id)||{n:M.n,les:M.les};
   let step=stepArg!=null?(stepArg<0?STEPS.length-1:Math.min(stepArg,STEPS.length-1)):(st.done?0:Math.min(st.step||0,STEPS.length-1));
   const nxt=()=>go(step+1),nxl='Next: '+(STEPS[step+1]||['',''])[1];
-  const go=k=>{step=k;st.step=Math.max(st.step||0,k);if(k>=STEPS.length-1&&!st.done){st.done=Date.now();deferDue()}st.ts=Date.now();save();location.hash='#/m/'+id+'/'+k};
+  const go=k=>{step=k;st.step=Math.max(st.step||0,k);sessionDay(id);if(k>=STEPS.length-1&&!st.done)st.done=Date.now();st.ts=Date.now();save();location.hash='#/m/'+id+'/'+k};
   const head=()=>`<div class="mhead"><a href="#/" class="back" aria-label="Back to overview">←</a><div><p class="eyebrow">${nameOf(CM)} · ${esc(M.lvl)}</p><h1>${esc(M.title)}</h1></div></div>
     <ol class="steps">${STEPS.map((s,k)=>`<li class="${k<step?'ok':k===step?'cur':''}${k<=(st.step||0)||st.done?' reach':''}"><a href="#/m/${id}/${k}" ${k<=(st.step||0)||st.done?'':'tabindex="-1" aria-disabled="true"'}><i></i><span>${s[1]}</span></a></li>`).join('')}</ol>`;
   view.innerHTML=head()+'<section id="stage"></section>';const stage=$('#stage');window.scrollTo(0,0);
@@ -552,7 +555,7 @@ function viewReview(){setNav('review');ticking=true;AHEAD=false;SEEN.clear();
   const keepSeen=()=>{try{localStorage.setItem('nl:seen',JSON.stringify({d:today(),k:[...SEEN]}))}catch(e){}};
   const items=reviewBatch(40),left=stillDue()-items.length;
   const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.entries(S.gram).filter(([k])=>k[0]!=='_').map(([k,g])=>g.due)).sort((a,b)=>a-b)[0];
-  const intro=items.length?`${items.length} card${items.length===1?'':'s'}${left>0?` · ${left} more due after these (you can do them in batches of 10, or leave them for next time)`:''}.`:`Nothing due right now${nx?' (next cards: '+fmt(dayDate(nx))+')':''}.`;
+  const intro=items.length?`${items.length} card${items.length===1?'':'s'}${left>0?` · ${left} more due after these (you can do them in batches of 10, or leave them for next time)`:''}.`:`Nothing due right now${nx?' (next cards: '+fmt(dayDate(nx))+')':''}.${Object.values(S.mods).some(m=>m.def===today())?' You started a session today, so today\'s cards moved to the next three days.':''}`;
   view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut" id="rvn">${intro}</p><p class="small stk" id="stk"></p><div id="run"></div><p class="small mut rvhelp">Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble; a bit later if you still knew them after a delay); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks). Every day there is also one perfectum and one past-tense question, from everything you've done so far. A new session's words are spread over the next three days.</p></div>`;
   let tot=[0,0],batch=0;
   const aheadLeft=()=>{const a=AHEAD;AHEAD=true;const n=dueErrs().length+dueGram().length+dueWords().length;AHEAD=a;return n};
