@@ -203,7 +203,19 @@ function deferDue(){const d=today(),L=[1,2,3].map(k=>loadOn(d+k)),mv=x=>{const k
   Object.values(S.errs).filter(e=>(!e.res||isCheck(e))&&e.due<=d).sort((a,b)=>a.due-b.due).forEach(mv);
   Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&g.due<=d).map(([k,g])=>g).sort((a,b)=>a.due-b.due).forEach(mv);
   Object.values(S.srs).filter(w=>w.due<=d).sort((a,b)=>a.due-b.due).forEach(mv);save()}
-function addWords(modId,words){const d=today(),L=[1,2,3].map(k=>loadOn(d+k));words.forEach(w=>{if(S.srs[w.nl])return;const k=L.indexOf(Math.min(...L));L[k]++;S.srs[w.nl]={ts:Date.now(),nl:w.nl,en:w.en,ex:w.ex,cz:w.cz,au:w.au,kind:w.kind,say:w.say,form:w.form,b:1,due:d+1+k,n:0,w:0,mod:modId}});save()}
+/* star / less often in a session's word recall (Alex, 2026-12-13). The word's review card is created when the step is
+   finished, so the choice is kept in PEND until then. Star: the card comes first in tomorrow's review and its next two
+   gaps are halved. Less often: its gaps are doubled; a mistake from this recall leaves the mistakes pile (check-backs only). */
+const PEND={};
+const RSTAR={can:it=>!!it.word,is:it=>PEND[it.word.nl]==='star',set:(it,on)=>{const k=it.word.nl;if(on)PEND[k]='star';else if(PEND[k]==='star')delete PEND[k]}};
+const RLESS={can:it=>!!it.word,is:it=>PEND[it.word.nl]==='less',what:()=>'this word will come back after twice the usual gaps',
+  set:(it,on)=>{const k=it.word.nl;if(on)PEND[k]='less';else if(PEND[k]==='less')delete PEND[k];
+    if(S.errs[it.id])LESS.set({_err:1,id:it.id},on)}};
+function applyPend(){const d=today();Object.entries(PEND).forEach(([k,v])=>{const w=S.srs[k];if(!w)return;
+  if(v==='star'&&!w.star){w.star=2;delete w.less;w.due=Math.min(w.due,d+1)}
+  if(v==='less'&&!w.less){w.less=1;delete w.star;w.due=d+Math.max(1,2*(w.due-d))}
+  w.ts=Date.now();delete PEND[k]});save()}
+function addWords(modId,words){const d=today(),L=[1,2,3].map(k=>loadOn(d+k));words.forEach(w=>{if(S.srs[w.nl])return;const k=L.indexOf(Math.min(...L));L[k]++;S.srs[w.nl]={ts:Date.now(),nl:w.nl,en:w.en,ex:w.ex,cz:w.cz,au:w.au,kind:w.kind,say:w.say,form:w.form,b:1,due:d+1+k,n:0,w:0,mod:modId}});save();applyPend()}
 
 /* review deck: open errors due + words due */
 const isCheck=e=>e.res&&(e.cb===1||e.cb===2);
@@ -433,7 +445,7 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
         return k%2&&cz?{t:'type',id:id+'.w.'+k,word:w,q:'**'+w.ex.replace(cz,'_____')+'**\n\n'+glo(w),a:[cz],x:xOf(w),kind:'Fill the gap'}
                      :{t:'type',id:id+'.w.'+k,word:w,q:'In Dutch: **'+w.en+'**',a:[w.nl],art:true,x:xOf(w),kind:'Recall'}}).map(it=>pastForms(it.word)&&it.kind==='Recall'?pastItem(it.word,false,{id:it.id,word:it.word}):it).concat(
         P.map((w,k)=>({t:'type',id:id+'.pr.'+k,word:w,q:'**'+gapWord(w.ex,w.cz)+'**\n\n*('+w.en+')*',a:[w.cz],x:w.ex,kind:'Preposition'}))));
-      runItems($('#run'),items,{retry:true,sk:'words',mod:id,onDone:s=>{sc('words',s);addWords(id,W.concat(P));$('#run').innerHTML=`<p class="good-t">✓ ${Math.round(s[0])}/${s[1]} right first time. These words are now in your daily review.</p>`;setAct(nxl,nxt,true)}})})}
+      runItems($('#run'),items,{retry:true,sk:'words',mod:id,star:RSTAR,less:RLESS,onDone:s=>{sc('words',s);addWords(id,W.concat(P));$('#run').innerHTML=`<p class="good-t">✓ ${Math.round(s[0])}/${s[1]} right first time. These words are now in your daily review.</p>`;setAct(nxl,nxt,true)}})})}
   else if(kind==='read'){const R=M.read;
     stage.innerHTML=`<div class="card read"><p class="eyebrow">${esc(R.type||'Text')}</p><h2>${esc(R.title)}</h2>${R.intro?`<p class="small mut">${esc(R.intro)}</p>`:''}<div class="row">${R.au?`<button class="btn sm ghost" type="button" id="rau">${icoPlay} Read along</button>${speedBtn()}`:''}<span class="small mut">Tap underlined words for a translation.</span></div><article class="txt">${md(R.text)}</article></div><div class="card"><h2>Questions</h2><p class="small mut">Answer from the text. You can scroll back up.</p><div id="run"></div></div>`;
     bindGloss(stage);bindSpeed(stage);const ra=$('#rau');if(ra)ra.onclick=()=>AUD?stopAudio():play(R.au,rate(),ra);
