@@ -60,6 +60,8 @@ with sync_playwright() as p:
                 if k == 2:  # switch to quick forms and back mid-round
                     pg.click("#vq")
                     pg.wait_for_selector("#vrun .vq")
+                    for x in byen[pg.inner_text("#vrun .q b")]:
+                        seen.add(x["v"])  # its forms panel was shown here already
                     check("2/10 done" in pg.inner_text("#vgo"), f"{name}: sentences paused at 2/10: {pg.inner_text('#vgo')!r}")
                     check("0/15 done" in pg.inner_text("#vq"), f"{name}: quick round counts: {pg.inner_text('#vq')!r}")
                     pg.goto(URL + "#/")  # leave the drill and come back
@@ -144,21 +146,26 @@ with sync_playwright() as p:
             pg.goto(URL + "#/verbs")
             pg.wait_for_selector("#vq")
             pg.click("#vq")
+            persons = set()
             for k in range(2):
                 pg.wait_for_selector("#vrun .kind")
                 en = pg.inner_text("#vrun .q b")
                 e = byen[en][0]
-                aux = "is" if e["aux"] == "z" else "heeft"
-                vals = [e["inf"][0], e["ps"][0], e["ps"][1], aux + (" zich " if e["refl"] else " ") + e["pp"]]
+                who = pg.locator(".vql span").nth(3).inner_text().split("·")[1].replace("…", "").strip()
+                P = {"ik": ("heb", "ben", "me"), "jij": ("hebt", "bent", "je"), "u": ("hebt", "bent", "u"), "hij": ("heeft", "is", "zich"),
+                     "zij (she)": ("heeft", "is", "zich"), "we": ("hebben", "zijn", "ons"), "jullie": ("hebben", "zijn", "je"), "zij (they)": ("hebben", "zijn", "zich")}[who]
+                aux, wrongaux = (P[1], P[0]) if e["aux"] == "z" else (P[0], P[1])
+                vals = [e["inf"][0], e["ps"][0], e["ps"][1], aux + (" " + P[2] + " " if e["refl"] else " ") + e["pp"]]
                 if k == 1:
-                    vals[3] = ("heeft " if aux == "is" else "is ") + e["pp"]
+                    vals[3] = wrongaux + " " + e["pp"] if e["aux"] != "hz" else "x" + vals[3]
+                persons.add(who)
                 ins = pg.locator(".vq .inp")
                 for i, v in enumerate(vals):
                     ins.nth(i).fill(v)
                 pg.click("#act button")
                 fb = pg.inner_text("#vrun .fb")
                 check(("Goed" in fb) == (k == 0), f"{name}: quick {e['v']} {'right' if k == 0 else 'wrong aux'}: {fb.splitlines()[0]}")
-                if k == 1:
+                if k == 1 and e["aux"] != "hz":
                     check("hebben" in fb or "zijn" in fb, f"{name}: aux hint shown")
                 pg.click("#act button")
             pg.screenshot(path=SP + f"drill_{name}_{int(blocked)}.png", full_page=True)

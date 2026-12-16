@@ -664,6 +664,7 @@ function vbPrio(L){const P=new Set(L.filter(e=>e.fb).map(e=>e.v)),tok=s=>nrm(s).
 function vbPick(L,n,prio){const d=today(),pool=L.slice(),out=[];
   const wt=e=>{const r=S.vb[e.v];let w=1+(r&&r.n?0:2)+3*((r&&r.mr)||0)+(prio.has(e.v)?3:0)+(3-((r&&r.lv)||0));if(r&&r.d===d)w*=.15;return w};
   while(out.length<n&&pool.length){let x=Math.random()*pool.reduce((a,e)=>a+wt(e),0),k=0;for(;k<pool.length-1;k++){x-=wt(pool[k]);if(x<=0)break}out.push(pool.splice(k,1)[0])}return out}
+const VPP=[['ik','heb','ben','me'],['jij','hebt','bent','je'],['u','hebt','bent','u'],['hij','heeft','is','zich'],['zij (she)','heeft','is','zich'],['we','hebben','zijn','ons'],['jullie','hebben','zijn','je'],['zij (they)','hebben','zijn','zich']];
 const AUXW={heb:'h',hebt:'h',heeft:'h',hebben:'h',ben:'z',bent:'z',is:'z',zijn:'z'};
 const GRPT={ie:'ie-group (Les 3): the vowel becomes **ie**',a:'a-group (Les 3): the vowel becomes **a**',o:'o-group (Les 3): the vowel becomes **o**',cht:'-cht group (Les 3): the past ends in **-cht**',ee:'ee-group: the vowel becomes **ee**',x:'learn this one by heart (Les 1)',pp:'regular past, but an irregular participle'};
 function vbHints(e,input,best,step){const H=[],w=nrm(input).split(' ');
@@ -736,16 +737,18 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
         inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(!inp.disabled)check();else if(actFn)actFn()}});setAct('Check',check)};
       run()};
     const askQuick=(e,head)=>{const box=$('#vrun'),o=cur,pre=e.sep?e.sep+' ':'',bare=x=>x.replace(/\s+/g,' ').trim();
-      const auxs=e.aux==='z'?['is']:e.aux==='h'?['heeft']:['heeft','is'],ref=e.refl?['zich ','']:[''];
+      const pr=VPP[Math.floor(Math.random()*VPP.length)],sub=pr[0].replace(/ \(.*/,''),hb=pr[0]==='u'?['hebt','heeft']:[pr[1]];
+      const auxs=e.aux==='z'?[pr[2]]:e.aux==='h'?hb:hb.concat(pr[2]),ref=e.refl?[pr[3]+' ',''].concat(pr[0]==='u'?['zich ']:[]):[''];
+      const pf=[].concat(...auxs.map(a=>ref.map(z=>bare(a+' '+z+e.pp))));
       const F=[['Infinitive','',e.inf],['Imperfectum · ik / hij','',[e.ps[0]].concat(e.sep?[e.ps[0]+' '+e.sep]:[]).concat(e.refl?[e.ps[0]+' zich'+(e.sep?' '+e.sep:'')]:[])],
         ['Imperfectum · wij','',[e.ps[1]].concat(e.sep?[e.ps[1]+' '+e.sep]:[]).concat(e.refl?[e.ps[1]+' zich'+(e.sep?' '+e.sep:'')]:[])],
-        ['Perfectum · hij …','',[].concat(...auxs.map(a=>ref.map(z=>bare(a+' '+z+e.pp))))]];
+        [`Perfectum · ${pr[0]} …`,'',pf.concat(pf.map(x=>sub+' '+x))]];
       box.innerHTML=head+`<div class="item"><div class="q"><p><b>${esc(e.en)}</b></p>${e.sep?'<p class="small mut">Separable: in the past the verb part alone is fine (<i>stond</i> or <i>stond op</i>).</p>':''}</div><div class="vq">${F.map((f,k)=>`<label class="vql"><span class="small mut">${f[0]}</span><input class="inp" data-k="${k}" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label>`).join('')}</div><div class="fb"></div></div>`;
       const ins=$$('.inp',box);if(matchMedia('(pointer:fine)').matches)setTimeout(()=>ins[0].focus(),50);
       ins.forEach((inp,k)=>inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(k<3&&!inp.disabled)ins[k+1].focus();else if(actFn)actFn()}}));
       const check=()=>{if(ins.some(x=>!x.value.trim())){ins.find(x=>!x.value.trim()).focus();return}answered();let all=true;
         ins.forEach((inp,k)=>{const good=F[k][2].some(a=>nrm(a)===nrm(inp.value));inp.disabled=true;inp.classList.add(good?'okf':'badf');if(!good){all=false;inp.insertAdjacentHTML('afterend',`<span class="small vfix">→ <b>${esc(F[k][2][0])}</b></span>`)}});
-        record(e,all,true);o.res.push([e,all]);o.e=null;o.card=false;lbl();saveRD();const H=all?[]:vbHints(e,ins[3].value,'hij '+F[3][2][0],'p');
+        record(e,all,true);o.res.push([e,all]);o.e=null;o.card=false;lbl();saveRD();const H=all?[]:vbHints(e,ins[3].value,F[3][2][0],'p');
         $('.fb',box).innerHTML=fbBox(all?'good':'bad',all?'Goed zo!':'Not all four right.',`<p class="vforms">${esc(e.forms)}</p>`+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));setAct('Next verb',next,true)};
       setAct('Check',check)};
     const end=o=>{RD[o.quick]=null;cur=null;saveRD();const other=RD[!o.quick],res=o.res,box=$('#vrun');busyItem=ticking=!!other;const good=res.filter(x=>x[1]).length,bad=res.filter(x=>!x[1]);
