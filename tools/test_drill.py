@@ -13,6 +13,7 @@ def seed(yesterday_moved=False):
     errs = {"m10.g.1": {"it": {"t": "type", "q": "**Mijn zoon _____ graag een kerstboom kopen.** (willen, present)", "a": ["wil"]}, "n": 2, "due": D, "res": False, "ts": 5, "sk": "gram", "mod": "m10"}}
     return {"v": 1, "mods": mods, "srs": srs, "errs": errs, "writing": {}, "days": {}, "gram": {}, "vb": {}, "ts": 5}
 
+SKEY = 'nl:state'
 def state(pg):
     return json.loads(pg.evaluate("localStorage.getItem('nl:state')"))
 
@@ -61,6 +62,24 @@ with sync_playwright() as p:
                     pg.wait_for_selector("#vrun .vq")
                     check("2/10 done" in pg.inner_text("#vgo"), f"{name}: sentences paused at 2/10: {pg.inner_text('#vgo')!r}")
                     check("0/15 done" in pg.inner_text("#vq"), f"{name}: quick round counts: {pg.inner_text('#vq')!r}")
+                    pg.goto(URL + "#/")  # leave the drill and come back
+                    pg.wait_for_selector("a[href='#/verbs']")
+                    pg.goto(URL + "#/verbs")
+                    pg.wait_for_selector("#vgo")
+                    check("2/10 done" in pg.inner_text("#vgo"), f"{name}: sentences progress kept after leaving: {pg.inner_text('#vgo')!r}")
+                    pg.reload()
+                    pg.wait_for_selector("#vgo")
+                    check("2/10 done" in pg.inner_text("#vgo"), f"{name}: progress kept after reload")
+                    st0 = state(pg)
+                    st0["vb"]["_rd"]["d"] -= 1
+                    pg.evaluate("s => localStorage.setItem(KEYNAME, JSON.stringify(s))".replace("KEYNAME", repr(SKEY)), st0)
+                    pg.reload()
+                    pg.wait_for_selector("#vgo")
+                    check("done" not in pg.inner_text("#vgo"), f"{name}: yesterday's round is dropped: {pg.inner_text('#vgo')!r}")
+                    st0["vb"]["_rd"]["d"] += 1
+                    pg.evaluate("s => localStorage.setItem(KEYNAME, JSON.stringify(s))".replace("KEYNAME", repr(SKEY)), st0)
+                    pg.reload()
+                    pg.wait_for_selector("#vgo")
                     pg.click("#vgo")
                     pg.wait_for_selector(".vstep")
                     check("verb 3 of 10" in pg.inner_text("#vrun .kind").lower(), f"{name}: sentences resume at verb 3: {pg.inner_text('#vrun .kind')!r}")
