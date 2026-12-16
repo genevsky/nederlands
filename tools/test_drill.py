@@ -53,11 +53,19 @@ with sync_playwright() as p:
             pg.click("#vgo")
             right = wrong = 0
             seen = set()
+            opened = False
             for k in range(10):
                 pg.wait_for_selector("#vrun .kind")
-                check(not pg.locator(".vstudy").count(), f"{name}: no forms card before the questions") if k == 0 else None
                 en = pg.inner_text(".vstep .q b")
                 e = byen[en][0]
+                if e["irr"] and e["v"] not in seen:
+                    check(pg.locator("details.vstudy:not([open])").count() == 1, f"{name}: closed forms panel before the questions ({e['v']})")
+                    if not opened:
+                        pg.click("details.vstudy summary")
+                        check(pg.locator("details.vstudy[open] .vforms").is_visible(), f"{name}: forms panel opens")
+                        opened = True
+                else:
+                    check(not pg.locator(".vstudy").count(), f"{name}: no panel for a known verb ({e['v']})")
                 bad = (k == 3)
                 inp = pg.locator(".vstep .inp").last
                 inp.fill(e["inf"][0])
@@ -90,8 +98,6 @@ with sync_playwright() as p:
                     check("Goed" in fb, f"{name}: perfectum right ({e['v']})")
                 if k == 1:
                     check("Goed" in fb or "Almost" in fb, f"{name}: slip outside verb not counted: {fb[:60]!r}")
-                if e["irr"] and e["v"] not in seen:
-                    check(pg.locator(".item .vstudy").count() == 1, f"{name}: forms card after the questions ({e['v']})")
                 seen.add(e["v"])
                 pg.click("#act button")
             pg.wait_for_selector(".good-t")

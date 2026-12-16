@@ -679,7 +679,7 @@ function vbJudge(input,answers,prompt){const best=answers.map(a=>[a,diffWords(in
   const P=new Set(nrm(prompt).split(' ')),I=nrm(input).split(' '),V=nrm(best[0]).split(' ').filter(t=>!P.has(t));
   const vOk=V.every(t=>I.includes(t)),r=best[1];
   return{ok:vOk&&r.bad===0,slip:vOk&&r.bad===0,best:best[0],html:r.html||'<b>'+esc(best[0])+'</b>',verbs:!vOk}}
-const studyCard=e=>`<div class="vstudy"><p class="kind">New irregular verb: learn its forms</p><p class="vforms">${esc(e.forms)}</p><p class="small mut">${esc(e.en)}${e.grp&&GRPT[e.grp]?' · '+md(GRPT[e.grp]).replace(/^<p>|<\/p>$/g,''):''}</p></div>`;
+const studyCard=e=>`<details class="vstudy"><summary class="kind">New irregular verb: see its forms</summary><p class="vforms">${esc(e.forms)}</p><p class="small mut">${esc(e.en)}${e.grp&&GRPT[e.grp]?' · '+md(GRPT[e.grp]).replace(/^<p>|<\/p>$/g,''):''}</p></details>`;
 const vbFirst=e=>{const r=VBR(e.v);if(!e.irr||r.study)return false;r.study=1;r.ts=Date.now();save();return true};
 function vbInput(ph){return`<input class="inp" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(ph)}"><div class="acc">${['é','ë','ï','ö','ü'].map(c=>`<button type="button" class="chip" data-c="${c}">${c}</button>`).join('')}</div>`}
 function bindAcc(box){$$('[data-c]',box).forEach(b=>b.onclick=()=>{const inp=$('.inp',b.closest('.vstep')||box);const p=inp.selectionStart||inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(inp.selectionEnd||p);inp.focus()})}
@@ -714,7 +714,7 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
     const answered=()=>{drillDay()};
     const next=()=>{if(i>=list.length)return end();const e=list[i++],r=S.vb[e.v];
       const head=`<div class="ibar"><i style="width:${Math.round(100*(i-1)/list.length)}%"></i></div><p class="kind">Verb ${i} of ${list.length}${prio.has(e.v)?' · ★ From your mistakes':''}</p>`;
-      ask(e,head)};
+      ask(e,vbFirst(e)?head+studyCard(e):head)};
     const ask=(e,head)=>quick?askQuick(e,head):askSent(e,head);
     const askSent=(e,head)=>{const r=VBR(e.v),lv=r.lv||0,c=e.sh.filter(s=>s.lv<=lv),top=Math.max(...c.map(s=>s.lv)),pick=shuffle(c.filter(s=>s.lv===top).filter(s=>s.q!==r.lq)).concat(c)[0];r.lq=pick.q;
       let ok=true,miss=[];box.innerHTML=head+`<div class="item"><div class="vstep" data-s="1"><div class="q"><p>In Dutch: <b>${esc(e.en)}</b> <span class="mut small">(infinitive)</span></p></div>${vbInput('Type the verb…')}<div class="fb"></div></div></div>`;
@@ -728,7 +728,7 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
           const H=R.ok?[]:vbHints(e,inp.value,R.best||e.inf[0],steps[s].k);
           $('.fb',st).innerHTML=fbBox(R.ok?(R.slip&&R.html?'mid':'good'):'bad',R.ok?(R.slip&&R.html?'Almost! A small slip outside the verb, so it isn\'t counted.':'Goed zo!'):R.verbs?'Check the verb.':'Niet helemaal.',(R.note?md(R.note).replace(/^<p>|<\/p>$/g,''):'')+(R.html?'<div class="sol">'+R.html+'</div>':'')+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));
           s++;if(s<steps.length){setAct('Next',()=>{const d=document.createElement('div');d.className='vstep';d.innerHTML=`<div class="q">${steps[s].q}</div>${vbInput('Type the whole sentence…')}<div class="fb"></div>`;item.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});run()},true)}
-          else{record(e,ok,false);res.push([e,ok]);if(vbFirst(e))item.insertAdjacentHTML('beforeend',studyCard(e));else{const f=document.createElement('p');f.className='vforms';f.textContent=e.forms;item.appendChild(f)}setAct('Next verb',next,true)}};
+          else{record(e,ok,false);res.push([e,ok]);const f=document.createElement('p');f.className='vforms';f.textContent=e.forms;item.appendChild(f);setAct('Next verb',next,true)}};
         inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(!inp.disabled)check();else if(actFn)actFn()}});setAct('Check',check)};
       run()};
     const askQuick=(e,head)=>{const pre=e.sep?e.sep+' ':'',bare=x=>x.replace(/\s+/g,' ').trim();
@@ -741,8 +741,8 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
       ins.forEach((inp,k)=>inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(k<3&&!inp.disabled)ins[k+1].focus();else if(actFn)actFn()}}));
       const check=()=>{if(ins.some(x=>!x.value.trim())){ins.find(x=>!x.value.trim()).focus();return}answered();let all=true;
         ins.forEach((inp,k)=>{const good=F[k][2].some(a=>nrm(a)===nrm(inp.value));inp.disabled=true;inp.classList.add(good?'okf':'badf');if(!good){all=false;inp.insertAdjacentHTML('afterend',`<span class="small vfix">→ <b>${esc(F[k][2][0])}</b></span>`)}});
-        record(e,all,true);res.push([e,all]);const nw=vbFirst(e),H=all?[]:vbHints(e,ins[3].value,'hij '+F[3][2][0],'p');
-        $('.fb',box).innerHTML=fbBox(all?'good':'bad',all?'Goed zo!':'Not all four right.',(nw?'':`<p class="vforms">${esc(e.forms)}</p>`)+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));if(nw)$('.fb',box).insertAdjacentHTML('beforeend',studyCard(e));setAct('Next verb',next,true)};
+        record(e,all,true);res.push([e,all]);const H=all?[]:vbHints(e,ins[3].value,'hij '+F[3][2][0],'p');
+        $('.fb',box).innerHTML=fbBox(all?'good':'bad',all?'Goed zo!':'Not all four right.',`<p class="vforms">${esc(e.forms)}</p>`+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));setAct('Next verb',next,true)};
       setAct('Check',check)};
     const end=()=>{busyItem=false;ticking=false;const good=res.filter(x=>x[1]).length,bad=res.filter(x=>!x[1]);
       box.innerHTML=`<p class="good-t">✓ Round done: ${good}/${res.length} verbs fully right.</p>${bad.length?'<p class="small">To look at again:</p><ul class="small">'+bad.map(([e])=>`<li>${esc(e.forms)}</li>`).join('')+'</ul>':''}`;

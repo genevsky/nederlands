@@ -192,3 +192,5 @@ details.vmapc summary{list-style:none;cursor:pointer;display:flex;justify-conten
 details.vmapc summary::-webkit-details-marker{display:none}details.vmapc summary h2{margin:0}
 details.vmapc summary h2::before{content:'\25B8  ';color:var(--muted)}details.vmapc[open] summary h2::before{content:'\25BE  '}
 details.vmapc[open] summary{margin-bottom:8px}
+details.vstudy{margin:0 0 12px}details.vstudy summary{list-style:none;cursor:pointer;margin:0}details.vstudy summary::-webkit-details-marker{display:none}
+details.vstudy summary::before{content:'\25B8  '}details.vstudy[open] summary::before{content:'\25BE  '}details.vstudy[open] summary{margin-bottom:8px}
