@@ -52,11 +52,10 @@ with sync_playwright() as p:
             # ---- sentence round: answer first 3 verbs right, 4th wrong, rest right
             pg.click("#vgo")
             right = wrong = 0
+            seen = set()
             for k in range(10):
                 pg.wait_for_selector("#vrun .kind")
-                if pg.locator(".vstudy").count():
-                    pg.click("#act button")
-                    pg.wait_for_selector(".vstep")
+                check(not pg.locator(".vstudy").count(), f"{name}: no forms card before the questions") if k == 0 else None
                 en = pg.inner_text(".vstep .q b")
                 e = byen[en][0]
                 bad = (k == 3)
@@ -91,6 +90,9 @@ with sync_playwright() as p:
                     check("Goed" in fb, f"{name}: perfectum right ({e['v']})")
                 if k == 1:
                     check("Goed" in fb or "Almost" in fb, f"{name}: slip outside verb not counted: {fb[:60]!r}")
+                if e["irr"] and e["v"] not in seen:
+                    check(pg.locator(".item .vstudy").count() == 1, f"{name}: forms card after the questions ({e['v']})")
+                seen.add(e["v"])
                 pg.click("#act button")
             pg.wait_for_selector(".good-t")
             txt = pg.inner_text("#vrun")
@@ -111,9 +113,6 @@ with sync_playwright() as p:
             pg.click("#vq")
             for k in range(2):
                 pg.wait_for_selector("#vrun .kind")
-                if pg.locator(".vstudy").count():
-                    pg.click("#act button")
-                    pg.wait_for_selector(".vq")
                 en = pg.inner_text("#vrun .q b")
                 e = byen[en][0]
                 aux = "is" if e["aux"] == "z" else "heeft"
