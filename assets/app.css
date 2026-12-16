@@ -188,3 +188,7 @@ h3.vc{margin-top:18px}
 .vq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.vql{display:flex;flex-direction:column;gap:4px}
 .vq .inp.okf{border-color:var(--good);background:var(--good-bg)}.vq .inp.badf{border-color:var(--bad);background:var(--bad-bg)}.vfix{color:var(--bad)}
 @media (max-width:420px){.vq{grid-template-columns:1fr}}
+details.vmapc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.vmapc summary::-webkit-details-marker{display:none}details.vmapc summary h2{margin:0}
+details.vmapc summary h2::before{content:'\25B8  ';color:var(--muted)}details.vmapc[open] summary h2::before{content:'\25BE  '}
+details.vmapc[open] summary{margin-bottom:8px}

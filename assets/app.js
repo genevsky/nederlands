@@ -686,7 +686,7 @@ const fbBox=(cls,head,body)=>`<div class="fbx ${cls}"><b>${head}</b> ${body||''}
 
 async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padding:40px 0">Loading…</p>';let L;
   try{L=await loadVerbs()}catch(e){view.innerHTML='<div class="card"><p>Couldn\'t load the verbs. Check your connection. <a href="#/">Back</a></p></div>';return}
-  if(!S.vb)S.vb={};const open=L.filter(vbOpen),prio=vbPrio(open);let filt='all',mode=null;
+  if(!S.vb)S.vb={};const open=L.filter(vbOpen),prio=vbPrio(open);let filt='all',mode=null,mapOpen=false;
   const cnt=k=>open.filter(e=>vbStatus(e)===k).length;
   const pool=()=>filt==='irr'?open.filter(e=>e.irr):filt==='miss'?open.filter(e=>(S.vb[e.v]||{}).miss):open;
   const draw=()=>{const P=pool();
@@ -698,8 +698,9 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
       <div class="btns"><button class="btn go" id="vgo" type="button"${P.length?'':' disabled'}>Sentences · ${Math.min(10,P.length)} verbs</button><button class="btn ghost" id="vq" type="button"${P.length?'':' disabled'}>Quick forms · ${Math.min(15,P.length)} verbs</button></div>
       ${P.length?'':'<p class="small">No verbs in this list yet.</p>'}
       <div id="vrun"></div></div>
-      <div class="card"><h2>Verb map</h2><p class="small mut">Tap a verb to see its forms. <span class="vs new">new</span> <span class="vs learning">learning</span> <span class="vs solid">solid</span> <span class="vs lock">after a later session</span></p>
-      <div class="vmap">${L.map((e,k)=>`<button type="button" class="vchip vs ${vbOpen(e)?vbStatus(e):'lock'}" data-k="${k}">${esc(e.v.replace('zich ',''))}${prio.has(e.v)?' ★':''}</button>`).join('')}</div><div id="vdet" aria-live="polite"></div></div>`;
+      <details class="card vmapc"${mapOpen?' open':''}><summary><h2>Verb map</h2><span class="small mut">${cnt('solid')}/${open.length} solid</span></summary><p class="small mut">Tap a verb to see its forms. <span class="vs new">new</span> <span class="vs learning">learning</span> <span class="vs solid">solid</span> <span class="vs lock">after a later session</span></p>
+      <div class="vmap">${L.map((e,k)=>`<button type="button" class="vchip vs ${vbOpen(e)?vbStatus(e):'lock'}" data-k="${k}">${esc(e.v.replace('zich ',''))}${prio.has(e.v)?' ★':''}</button>`).join('')}</div><div id="vdet" aria-live="polite"></div></details>`;
+    $('.vmapc').ontoggle=e=>{mapOpen=e.target.open};
     $$('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;draw()});
     $('#vgo').onclick=()=>start(false);$('#vq').onclick=()=>start(true);
     $$('.vchip').forEach(b=>b.onclick=()=>{const e=L[+b.dataset.k],r=S.vb[e.v],s=e.sh.find(x=>x.lv===0)||e.sh[0];
