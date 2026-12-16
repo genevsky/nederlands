@@ -1,0 +1,141 @@
+"""Click-test of the verb drill (#/verbs): sentence round, quick forms, verb map, review-deferral rule. Usage: test_drill.py [url]"""
+import json, time, sys
+from playwright.sync_api import sync_playwright
+import sys as _s; URL = (_s.argv[1] if len(_s.argv) > 1 else "http://localhost:8765").rstrip("/") + "/"
+import os; SP = os.environ.get("TMPDIR", "/tmp") + "/"
+D = int((time.time() - time.timezone + (3600 if time.localtime().tm_isdst else 0)) // 86400)
+
+def seed(yesterday_moved=False):
+    mods = {m: {"done": 1765000000000, "ts": 1} for m in ["m01","m02","m03","m04","m05","m06","m07","m08","m09","m10","l01","l02","l03"]}
+    if yesterday_moved:
+        mods["m10"]["def"] = D - 1
+    srs = {f"w{k}": {"nl": f"w{k}", "en": "x", "ex": "x", "b": 2, "due": D, "n": 1, "w": 0, "ts": 5} for k in range(6)}
+    errs = {"m10.g.1": {"it": {"t": "type", "q": "**Mijn zoon _____ graag een kerstboom kopen.** (willen, present)", "a": ["wil"]}, "n": 2, "due": D, "res": False, "ts": 5, "sk": "gram", "mod": "m10"}}
+    return {"v": 1, "mods": mods, "srs": srs, "errs": errs, "writing": {}, "days": {}, "gram": {}, "vb": {}, "ts": 5}
+
+def state(pg):
+    return json.loads(pg.evaluate("localStorage.getItem('nl:state')"))
+
+ok = True
+def check(c, msg):
+    global ok
+    print(("OK  " if c else "BAD ") + msg)
+    ok = ok and c
+
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for name, vp in [("phone", {"width": 390, "height": 844}), ("desktop", {"width": 1200, "height": 900})]:
+        for blocked in (False, True):
+            pg = b.new_page(viewport=vp)
+            errsjs = []
+            pg.on("pageerror", lambda e: errsjs.append(str(e)))
+            pg.goto(URL)
+            pg.evaluate("s=>{localStorage.setItem('nl:state',JSON.stringify(s));localStorage.removeItem('nl:sync')}", seed(blocked))
+            pg.goto(URL + "#/")
+            pg.reload()
+            pg.wait_for_selector("a[href='#/verbs']")
+            pg.click("a[href='#/verbs']")
+            pg.wait_for_selector(".vmap")
+            info = pg.inner_text(".card")
+            check(("stays due today" in info) == blocked, f"{name} blocked={blocked}: review note right")
+            nverbs = pg.eval_on_selector_all(".vchip", "x=>x.length")
+            locked = pg.eval_on_selector_all(".vchip.lock", "x=>x.length")
+            check(nverbs == 114 and locked > 10, f"{name}: map {nverbs} verbs, {locked} locked (after Module 11)")
+            pg.click(".vchip")
+            check("–" in pg.inner_text("#vdet"), f"{name}: map detail shows forms")
+            VB = pg.evaluate("window.NL_VB")
+            byen = {}
+            for e in VB:
+                byen.setdefault(e["en"], []).append(e)
+            # ---- sentence round: answer first 3 verbs right, 4th wrong, rest right
+            pg.click("#vgo")
+            right = wrong = 0
+            for k in range(10):
+                pg.wait_for_selector("#vrun .kind")
+                if pg.locator(".vstudy").count():
+                    pg.click("#act button")
+                    pg.wait_for_selector(".vstep")
+                en = pg.inner_text(".vstep .q b")
+                e = byen[en][0]
+                bad = (k == 3)
+                inp = pg.locator(".vstep .inp").last
+                inp.fill(e["inf"][0])
+                pg.click("#act button")
+                pg.click("#act button")  # Next
+                q = pg.inner_text(".vstep:nth-of-type(2) blockquote")
+                sh = [s for s in e["sh"] if s["q"] == q]
+                check(bool(sh), f"{name}: prompt found for {e['v']}") if k == 0 else None
+                s = sh[0]
+                ans = s["i"][0]
+                if bad:
+                    ans = ans.replace(e["ps"][0], e["v"].split()[-1] + "de").replace(e["ps"][1], e["v"].split()[-1] + "den")
+                pg.locator(".vstep .inp").last.fill(ans)
+                pg.click("#act button")
+                fb = pg.inner_text(".vstep:nth-of-type(2) .fb")
+                if k < 3:
+                    check("Goed" in fb, f"{name}: imperfectum right ({e['v']})")
+                if bad:
+                    check("Goed" not in fb, f"{name}: wrong past marked wrong ({e['v']}): {fb[:80]!r}")
+                pg.click("#act button")
+                p0 = s["p"][-1]
+                if k == 1:  # slip outside the verb: drop one letter of the last non-verb long word
+                    w = [t for t in p0.split() if len(t) > 6 and t.strip(".?") not in (e["pp"],)]
+                    if w:
+                        p0 = p0.replace(w[0], w[0][:-2] + w[0][-1], 1)
+                pg.locator(".vstep .inp").last.fill(p0)
+                pg.click("#act button")
+                fb = pg.inner_text(".vstep:nth-of-type(3) .fb")
+                if k in (0, 2):
+                    check("Goed" in fb, f"{name}: perfectum right ({e['v']})")
+                if k == 1:
+                    check("Goed" in fb or "Almost" in fb, f"{name}: slip outside verb not counted: {fb[:60]!r}")
+                pg.click("#act button")
+            pg.wait_for_selector(".good-t")
+            txt = pg.inner_text("#vrun")
+            check("Round done" in txt, f"{name}: round end: {txt.splitlines()[0]}")
+            st = state(pg)
+            vb = {k: v for k, v in st["vb"].items() if k[0] != "_"}
+            check(len(vb) == 10, f"{name}: 10 verbs recorded")
+            moved = all(w["due"] > D for w in st["srs"].values()) and st["errs"]["m10.g.1"]["due"] > D
+            if blocked:
+                check(not moved and "_def" not in st["vb"], f"{name}: blocked → review stays due today")
+            else:
+                check(moved and st["vb"]["_def"]["d"] == D, f"{name}: drill → due cards moved to next days {sorted(w['due']-D for w in st['srs'].values())}")
+            # ---- quick mode, one verb right, one wrong
+            pg.goto(URL + "#/")
+            pg.wait_for_selector("a[href='#/verbs']")
+            pg.goto(URL + "#/verbs")
+            pg.wait_for_selector("#vq")
+            pg.click("#vq")
+            for k in range(2):
+                pg.wait_for_selector("#vrun .kind")
+                if pg.locator(".vstudy").count():
+                    pg.click("#act button")
+                    pg.wait_for_selector(".vq")
+                en = pg.inner_text("#vrun .q b")
+                e = byen[en][0]
+                aux = "is" if e["aux"] == "z" else "heeft"
+                vals = [e["inf"][0], e["ps"][0], e["ps"][1], aux + (" zich " if e["refl"] else " ") + e["pp"]]
+                if k == 1:
+                    vals[3] = ("heeft " if aux == "is" else "is ") + e["pp"]
+                ins = pg.locator(".vq .inp")
+                for i, v in enumerate(vals):
+                    ins.nth(i).fill(v)
+                pg.click("#act button")
+                fb = pg.inner_text("#vrun .fb")
+                check(("Goed" in fb) == (k == 0), f"{name}: quick {e['v']} {'right' if k == 0 else 'wrong aux'}: {fb.splitlines()[0]}")
+                if k == 1:
+                    check("hebben" in fb or "zijn" in fb, f"{name}: aux hint shown")
+                pg.click("#act button")
+            pg.screenshot(path=SP + f"drill_{name}_{int(blocked)}.png", full_page=True)
+            # review page skips strands / explains on a drill day
+            pg.goto(URL + "#/review")
+            pg.wait_for_selector("#rvn")
+            if not blocked:
+                check("verb drill" in pg.inner_text("#rvn"), f"{name}: review page explains the move")
+            sw = pg.evaluate("document.documentElement.scrollWidth<=window.innerWidth+1")
+            check(sw, f"{name}: no horizontal overflow")
+            check(not errsjs, f"{name}: no JS errors {errsjs[:2]}")
+            pg.close()
+    b.close()
+print("ALL OK" if ok else "FAILED")

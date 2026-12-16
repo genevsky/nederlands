@@ -529,6 +529,15 @@ def main():
         gp = gram_pools(ready)
         f.write("window.NL_GP=%s;\n" % json.dumps(gp, ensure_ascii=False, separators=(",", ":")))
         f.write("window.NL_ST=%s;\n" % json.dumps(strand_pools(ready, gp), ensure_ascii=False, separators=(",", ":")))
+    # verb drill (Alex, 2026-12-16): content/verbs.json -> modules/verbs.js
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import verbs
+    try:
+        n = len(verbs.write(set().union(*GATE_FORMS.values())))
+        print(f"verbs: ok ({n} verbs)")
+    except verbs.VerbError as e:
+        print(f"verbs: ERROR {e}")
+        bad += 1
     sys.exit(1 if bad else 0)
 
 

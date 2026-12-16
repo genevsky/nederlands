@@ -42,7 +42,7 @@ function md(s){if(!s)return '';const out=[];String(s).split(/\n{2,}/).forEach(b=
 const KEY='nl:state';
 /* a removed word card stays as a small {gone:1} marker in the saved state: the sync merge (newest wins) can't see a plain
    deletion and would bring the card back from the server (bug 2026-12-13: that loop restarted exercises mid-way) */
-const load=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=Object.assign({v:1,mods:{},srs:{},errs:{},writing:{},days:{},gram:{}},s||{});
+const load=()=>{let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=Object.assign({v:1,mods:{},srs:{},errs:{},writing:{},days:{},gram:{},vb:{}},s||{});
   s.tomb={};Object.keys(s.srs).forEach(k=>{if(s.srs[k]&&s.srs[k].gone){s.tomb[k]=s.srs[k];delete s.srs[k]}});return s};
 const dropCard=k=>{delete S.srs[k];S.tomb[k]={nl:k,gone:1,ts:Date.now()}};
 let S=load();setTimeout(()=>{try{fixGloss()}catch(e){console.error(e)}},0);
@@ -248,7 +248,7 @@ function dueGram(){addGram();const d=today();return Object.entries(S.gram).filte
 /* strands (NL_ST): the perfectum and the past tense come back in EVERY daily review, one item each, from all finished
    sessions that teach them, preferring items you missed and never one you saw recently. Asked once a day per strand;
    their state lives in S.gram['_st:<name>'] (synced with the grammar deck). */
-function strandItems(max,skip){if(AHEAD)return[];const d=today();if(Object.values(S.mods).some(m=>m.def===d))return[];/* not on a session day */const ST=window.NL_ST||{},Q=window.NL_Q||{},out=[];skip=new Set(skip||[]);
+function strandItems(max,skip){if(AHEAD)return[];const d=today();if(movedOn(d))return[];/* not on a session or verb-drill day */const ST=window.NL_ST||{},Q=window.NL_Q||{},out=[];skip=new Set(skip||[]);
   const names=Object.keys(ST).filter(k=>((S.gram['_st:'+k]||{}).day||0)<d).sort((a,b)=>((S.gram['_st:'+a]||{}).day||0)-((S.gram['_st:'+b]||{}).day||0));
   for(const k of names){if(out.length>=max)break;const g=S.gram['_st:'+k]||{};
     const ids=ST[k].ids.filter(x=>Q[x]&&(S.mods[x.split('.')[0]]||{}).done&&!skip.has(x));if(!ids.length)continue;
@@ -349,6 +349,7 @@ function route(){stopSeq();if(reloadLater){reloadLater=false;S=load();try{fixGlo
   if(h[0]==='words')return viewWords();
   if(h[0]==='progress')return viewProgress();
   if(h[0]==='activity')return viewActivity();
+  if(h[0]==='verbs')return viewVerbs();
   return viewHome()}
 window.addEventListener('hashchange',route);
 /* a tab or home-screen app left open keeps running old code: look for a newer version when the app comes back into view or changes page.
@@ -373,6 +374,8 @@ function viewHome(){setNav('home');const nm=nextModule(),due=dueErrs().length+du
     h+=`<a class="card next" href="#/m/${id}"><p class="eyebrow">${m&&m.step?'Continue':nm.les?'Next: grammar lesson':'Next module'} · ${fmt(dt)}</p><h2><span class="num">${lab(nm)}</span> ${esc(nm.title)}</h2><p class="mut">${esc(nm.en)} · ${esc(nm.gram)}</p><span class="btn go">${m&&m.step?'Resume':'Start'} · ~${nm.les?15:20} min</span></a>`}
   else h+=`<div class="card"><h2>All built modules done 🎉</h2><p class="mut">The next module appears on its planned day. Keep your words fresh with the daily review.</p></div>`;
   h+=`<a class="card rev" href="#/review"><div><h3>Daily review</h3><p class="mut small">${due?due+' cards due: words + your past mistakes':'Nothing due today. Tap to practise ahead of schedule.'}</p></div><span class="badge${due?'':' zero'}">${due}</span></a>`;
+  {const V=Object.entries(S.vb||{}).filter(([k])=>k[0]!=='_').map(([k,r])=>r),sol=V.filter(r=>r.lv>=3&&!r.mr&&r.st>=2).length;
+   h+=`<a class="card rev" href="#/verbs"><div><h3>Werkwoorden: verb drill</h3><p class="mut small">Any time: every verb so far, in the imperfectum and the perfectum${V.length?` · ${V.length} practised, ${sol} solid`:''}.</p></div><span class="badge zero">🔁</span></a>`}
   CO.phases.forEach(p=>{const mods=C.filter(c=>c.ph===p.id);const dn=mods.filter(c=>(S.mods[c.id]||{}).done).length;
     h+=`<details class="phase"${mods.some(c=>c===nm)||(!nm&&p.id===1)?' open':''}><summary><div><h2>${esc(p.name)}</h2><p class="small mut">${esc(p.goal)}</p></div><span class="pp">${dn}/${mods.length}</span></summary><ol class="mods">`+
      mods.map(c=>{const id=c.id,m=S.mods[id]||{},ready=READY.has(id),sc=modScore(m);
@@ -585,7 +588,7 @@ function viewReview(){setNav('review');ticking=true;AHEAD=false;SEEN.clear();
   const keepSeen=()=>{try{localStorage.setItem('nl:seen',JSON.stringify({d:today(),k:[...SEEN]}))}catch(e){}};
   const items=reviewBatch(40),left=stillDue()-items.length;
   const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.entries(S.gram).filter(([k])=>k[0]!=='_').map(([k,g])=>g.due)).sort((a,b)=>a-b)[0];
-  const intro=items.length?`${items.length} card${items.length===1?'':'s'}${left>0?` · ${left} more due after these (you can do them in batches of 10, or leave them for next time)`:''}.`:`Nothing due right now${nx?' (next cards: '+fmt(dayDate(nx))+')':''}.${Object.values(S.mods).some(m=>m.def===today())?' You started a session today, so today\'s cards moved to the next three days.':''}`;
+  const intro=items.length?`${items.length} card${items.length===1?'':'s'}${left>0?` · ${left} more due after these (you can do them in batches of 10, or leave them for next time)`:''}.`:`Nothing due right now${nx?' (next cards: '+fmt(dayDate(nx))+')':''}.${movedOn(today())?' You started a session or the verb drill today, so today\'s cards moved to the next three days.':''}`;
   view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut" id="rvn">${intro}</p><p class="small stk" id="stk"></p><div id="run"></div><p class="small mut rvhelp">Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble; a bit later if you still knew them after a delay); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks). Every day there is also one perfectum and one past-tense question, from everything you've done so far. A new session's words are spread over the next three days.</p></div>`;
   let tot=[0,0],batch=0;
   const aheadLeft=()=>{const a=AHEAD;AHEAD=true;const n=dueErrs().length+dueGram().length+dueWords().length;AHEAD=a;return n};
@@ -643,6 +646,108 @@ function viewProgress(){setNav('progress');const done=C.filter(c=>(S.mods[c.id]|
   drawSync();
   $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='nederlands-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
   $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const x=JSON.parse(t);S=window.NLSync?NLSync._merge(S,x):x;save();viewProgress()}).catch(()=>alert('Not a valid backup file'))}}
+
+/* ----- verb drill (Alex, 2026-12-16): every verb met so far; infinitive → imperfectum → perfectum of a sentence,
+   or quick forms. Kept apart from the daily review; starting it counts as the day's review (not two days running). ----- */
+const VBR=k=>S.vb[k]||(S.vb[k]={n:0,ok:0,miss:0,mr:0,lv:0,st:0});
+const movedOn=d=>Object.values(S.mods).some(m=>m.def===d)||((S.vb||{})._def||{}).d===d;
+function drillDay(){const d=today();if(movedOn(d)||movedOn(d-1))return;S.vb._def={ts:Date.now(),d};deferDue()}
+const drillNote=()=>{const d=today();return movedOn(d)?'Today\'s review has already moved to the next days.':movedOn(d-1)?'Your review was moved yesterday, so it stays due today: the drill doesn\'t move it two days running.':'Starting the drill counts as today\'s review: the cards due today move to the next three days.'};
+function loadVerbs(){return new Promise((res,rej)=>{if(window.NL_VB)return res(NL_VB);const s=document.createElement('script');s.src='modules/verbs.js?v='+VER;s.onload=()=>window.NL_VB?res(NL_VB):rej();s.onerror=rej;document.head.appendChild(s)})}
+const vbOpen=e=>(S.mods[e.src]||{}).done;
+const vbStatus=e=>{const r=S.vb[e.v];return !r||!r.n?'new':r.lv>=3&&!r.mr&&r.st>=2?'solid':'learning'};
+/* verbs from your own mistakes come first: writing feedback (fb), open or repeated mistakes, weak review cards */
+function vbPrio(L){const P=new Set(L.filter(e=>e.fb).map(e=>e.v)),tok=s=>nrm(s).split(' ');
+  const errA=Object.values(S.errs).filter(x=>!x.res||x.n>=2).map(x=>[].concat((x.it||{}).a||[]).join(' ')).join(' ');const ET=new Set(tok(errA));
+  const W=new Set(Object.values(S.srs).filter(w=>(w.w||0)>0).map(w=>nrm(w.nl)));
+  L.forEach(e=>{const F=[e.ps[0],e.ps[1],e.pp].map(nrm);if(F.some(f=>ET.has(f))||W.has(nrm(e.v))||F.some(f=>W.has(f)))P.add(e.v)});return P}
+function vbPick(L,n,prio){const d=today(),pool=L.slice(),out=[];
+  const wt=e=>{const r=S.vb[e.v];let w=1+(r&&r.n?0:2)+3*((r&&r.mr)||0)+(prio.has(e.v)?3:0)+(3-((r&&r.lv)||0));if(r&&r.d===d)w*=.15;return w};
+  while(out.length<n&&pool.length){let x=Math.random()*pool.reduce((a,e)=>a+wt(e),0),k=0;for(;k<pool.length-1;k++){x-=wt(pool[k]);if(x<=0)break}out.push(pool.splice(k,1)[0])}return out}
+const AUXW={heb:'h',hebt:'h',heeft:'h',hebben:'h',ben:'z',bent:'z',is:'z',zijn:'z'};
+const GRPT={ie:'ie-group (Les 3): the vowel becomes **ie**',a:'a-group (Les 3): the vowel becomes **a**',o:'o-group (Les 3): the vowel becomes **o**',cht:'-cht group (Les 3): the past ends in **-cht**',ee:'ee-group: the vowel becomes **ee**',x:'learn this one by heart (Les 1)',pp:'regular past, but an irregular participle'};
+function vbHints(e,input,best,step){const H=[],w=nrm(input).split(' ');
+  if(e.irr&&e.grp&&GRPT[e.grp]){const sib=(window.NL_VB||[]).filter(x=>x.grp===e.grp&&x.v!==e.v&&!x.sep&&x.irr).slice(0,4).map(x=>x.ps[0]);H.push('**'+e.v+'**: '+GRPT[e.grp]+(sib.length&&e.grp!=='x'&&e.grp!=='pp'?', like *'+sib.join(', ')+'*':'')+'.')}
+  if(!e.irr){const st=e.ps[0].slice(0,-2),te=/te$/.test(e.ps[0]);H.push(`Regular: stem **${st}**${te?' ends in a letter from \'t kofschip → **-te(n)**, participle **-t**':' → **-de(n)**, participle **-d**'}.`)}
+  if(step==='p'){const want=nrm(best).split(' ').map(t=>AUXW[t]).find(Boolean),got=w.map(t=>AUXW[t]).find(Boolean);
+    if(want&&got&&want!==got)H.push(want==='z'?'This one takes **zijn** here: movement to a place or a change of state (*ik ben vertrokken, gegaan, gevallen, opgestaan*).':'This one takes **hebben**, like most verbs. *zijn* is only for movement to a place or a change of state.')}
+  if(e.refl&&!w.some(t=>['me','je','zich','ons'].includes(t)))H.push('Reflexive: keep the pronoun (*me, je, zich, ons*) right after the verb.');
+  return H}
+/* a sentence answer: the verb parts must be exactly right; a small slip elsewhere is shown and corrected but doesn't count */
+function vbJudge(input,answers,prompt){const best=answers.map(a=>[a,diffWords(input,a)]).sort((x,y)=>x[1].cost-y[1].cost)[0];
+  if(answers.some(a=>nrm(a)===nrm(input)))return{ok:true,best:best[0],html:''};
+  const P=new Set(nrm(prompt).split(' ')),I=nrm(input).split(' '),V=nrm(best[0]).split(' ').filter(t=>!P.has(t));
+  const vOk=V.every(t=>I.includes(t)),r=best[1];
+  return{ok:vOk&&r.bad===0,slip:vOk&&r.bad===0,best:best[0],html:r.html||'<b>'+esc(best[0])+'</b>',verbs:!vOk}}
+const studyCard=e=>{const s=e.sh.find(x=>x.lv===0)||e.sh[0];return`<div class="vstudy"><p class="kind">New verb: learn its forms first</p><p class="vforms">${esc(e.forms)}</p><p class="small mut">${esc(e.en)}${e.grp&&GRPT[e.grp]?' · '+md(GRPT[e.grp]).replace(/^<p>|<\/p>$/g,''):''}</p><p class="small">${esc(s.q)}<br>→ ${esc(s.i[0])}<br>→ ${esc(s.p[0])}</p></div>`};
+function vbInput(ph){return`<input class="inp" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(ph)}"><div class="acc">${['é','ë','ï','ö','ü'].map(c=>`<button type="button" class="chip" data-c="${c}">${c}</button>`).join('')}</div>`}
+function bindAcc(box){$$('[data-c]',box).forEach(b=>b.onclick=()=>{const inp=$('.inp',b.closest('.vstep')||box);const p=inp.selectionStart||inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(inp.selectionEnd||p);inp.focus()})}
+const fbBox=(cls,head,body)=>`<div class="fbx ${cls}"><b>${head}</b> ${body||''}</div>`;
+
+async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padding:40px 0">Loading…</p>';let L;
+  try{L=await loadVerbs()}catch(e){view.innerHTML='<div class="card"><p>Couldn\'t load the verbs. Check your connection. <a href="#/">Back</a></p></div>';return}
+  if(!S.vb)S.vb={};const open=L.filter(vbOpen),prio=vbPrio(open);let filt='all',mode=null;
+  const cnt=k=>open.filter(e=>vbStatus(e)===k).length;
+  const pool=()=>filt==='irr'?open.filter(e=>e.irr):filt==='miss'?open.filter(e=>(S.vb[e.v]||{}).miss):open;
+  const draw=()=>{const P=pool();
+    view.innerHTML=`<div class="card"><p class="eyebrow">Any time</p><h1>Werkwoorden</h1>
+      <p>Every verb you've met so far: give the Dutch verb, then put a sentence in the <b>imperfectum</b> and the <b>perfectum</b>. Sentences get harder as a verb gets easier: inversion, questions, bijzinnen.</p>
+      <p class="small mut">${open.length} verbs · <span class="vs new">${cnt('new')} new</span> · <span class="vs learning">${cnt('learning')} learning</span> · <span class="vs solid">${cnt('solid')} solid</span>${prio.size?` · ${prio.size} from your mistakes come first`:''}</p>
+      <div class="row vfilt">${[['all','All verbs'],['irr','Irregular only'],['miss','Ones I missed']].map(([k,l])=>`<button type="button" class="chip${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
+      <p class="small mut">${drillNote()}</p>
+      <div class="btns"><button class="btn go" id="vgo" type="button"${P.length?'':' disabled'}>Sentences · ${Math.min(10,P.length)} verbs</button><button class="btn ghost" id="vq" type="button"${P.length?'':' disabled'}>Quick forms · ${Math.min(15,P.length)} verbs</button></div>
+      ${P.length?'':'<p class="small">No verbs in this list yet.</p>'}
+      <div id="vrun"></div></div>
+      <div class="card"><h2>Verb map</h2><p class="small mut">Tap a verb to see its forms. <span class="vs new">new</span> <span class="vs learning">learning</span> <span class="vs solid">solid</span> <span class="vs lock">after a later session</span></p>
+      <div class="vmap">${L.map((e,k)=>`<button type="button" class="vchip vs ${vbOpen(e)?vbStatus(e):'lock'}" data-k="${k}">${esc(e.v.replace('zich ',''))}${prio.has(e.v)?' ★':''}</button>`).join('')}</div><div id="vdet" aria-live="polite"></div></div>`;
+    $$('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;draw()});
+    $('#vgo').onclick=()=>start(false);$('#vq').onclick=()=>start(true);
+    $$('.vchip').forEach(b=>b.onclick=()=>{const e=L[+b.dataset.k],r=S.vb[e.v],s=e.sh.find(x=>x.lv===0)||e.sh[0];
+      $('#vdet').innerHTML=`<div class="vdet"><p class="vforms">${esc(e.forms)}</p><p class="small mut">${esc(e.en)}${e.grp&&GRPT[e.grp]?' · '+md(GRPT[e.grp]).replace(/^<p>|<\/p>$/g,''):''}</p><p class="small">${esc(s.q)}<br>→ ${esc(s.i[0])}<br>→ ${esc(s.p[0])}</p><p class="small mut">${vbOpen(e)?(r&&r.n?`Practised ${r.n}× · ${r.miss} missed · level ${r.lv}/3`:'Not practised yet'):'Unlocks after '+esc(nameOf(C.find(c=>c.id===e.src)||{n:'?'}))}</p></div>`});
+    setAct(null);window.scrollTo(0,0)};
+  const start=quick=>{const list=vbPick(pool(),quick?15:10,prio);mode=quick;ticking=true;busyItem=true;$('#vgo').disabled=$('#vq').disabled=true;
+    const res=[];let i=0;const box=$('#vrun');box.scrollIntoView({behavior:'smooth',block:'start'});
+    const record=(e,allOk,quickMode)=>{const r=VBR(e.v),d=today();r.n++;r.d=d;r.ts=Date.now();
+      if(allOk){r.ok++;r.st++;r.mr=Math.max(0,r.mr-1);if(!quickMode)r.lv=Math.min(3,r.lv+1)}else{r.miss++;r.st=0;r.mr++;if(!quickMode)r.lv=Math.max(0,r.lv-1)}save()};
+    const answered=()=>{drillDay()};
+    const next=()=>{if(i>=list.length)return end();const e=list[i++],r=S.vb[e.v];
+      const head=`<div class="ibar"><i style="width:${Math.round(100*(i-1)/list.length)}%"></i></div><p class="kind">Verb ${i} of ${list.length}${prio.has(e.v)?' · ★ From your mistakes':''}</p>`;
+      if(e.irr&&!(r&&r.study)){box.innerHTML=head+studyCard(e);setAct('Got it',()=>{VBR(e.v).study=1;VBR(e.v).ts=Date.now();save();ask(e,head)},true);return}
+      ask(e,head)};
+    const ask=(e,head)=>quick?askQuick(e,head):askSent(e,head);
+    const askSent=(e,head)=>{const r=VBR(e.v),lv=r.lv||0,c=e.sh.filter(s=>s.lv<=lv),top=Math.max(...c.map(s=>s.lv)),pick=shuffle(c.filter(s=>s.lv===top).filter(s=>s.q!==r.lq)).concat(c)[0];r.lq=pick.q;
+      let ok=true,miss=[];box.innerHTML=head+`<div class="item"><div class="vstep" data-s="1"><div class="q"><p>In Dutch: <b>${esc(e.en)}</b> <span class="mut small">(infinitive)</span></p></div>${vbInput('Type the verb…')}<div class="fb"></div></div></div>`;
+      const steps=[{k:'inf',chk:v=>{const j=judge(v,e.inf);return{ok:j.ok&&!j.typo&&!j.note,html:j.ok&&!j.typo?'':'<b>'+esc(e.inf[0])+'</b>',note:j.typo?'Spelling counts here: **'+e.inf[0]+'**':j.note}}},
+        {k:'i',q:`<p>Put this sentence in the <b>imperfectum</b>:</p><blockquote class="ctx">${esc(pick.q)}</blockquote>`,chk:v=>vbJudge(v,pick.i,pick.q)},
+        {k:'p',q:`<p>Now the same sentence in the <b>perfectum</b>:</p><blockquote class="ctx">${esc(pick.q)}</blockquote>`,chk:v=>vbJudge(v,pick.p,pick.q)}];
+      let s=0;const item=$('.item',box);
+      const run=()=>{const st=$$('.vstep',item)[s],inp=$('.inp',st);bindAcc(st);if(matchMedia('(pointer:fine)').matches)setTimeout(()=>inp.focus(),50);
+        const check=()=>{if(!inp.value.trim()){inp.focus();return}answered();const R=steps[s].chk(inp.value);inp.disabled=true;$$('[data-c]',st).forEach(b=>b.disabled=true);
+          if(!R.ok){ok=false;miss.push(steps[s].k)}
+          const H=R.ok?[]:vbHints(e,inp.value,R.best||e.inf[0],steps[s].k);
+          $('.fb',st).innerHTML=fbBox(R.ok?(R.slip&&R.html?'mid':'good'):'bad',R.ok?(R.slip&&R.html?'Almost! A small slip outside the verb, so it isn\'t counted.':'Goed zo!'):R.verbs?'Check the verb.':'Niet helemaal.',(R.note?md(R.note).replace(/^<p>|<\/p>$/g,''):'')+(R.html?'<div class="sol">'+R.html+'</div>':'')+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));
+          s++;if(s<steps.length){setAct('Next',()=>{const d=document.createElement('div');d.className='vstep';d.innerHTML=`<div class="q">${steps[s].q}</div>${vbInput('Type the whole sentence…')}<div class="fb"></div>`;item.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});run()},true)}
+          else{record(e,ok,false);res.push([e,ok]);const f=document.createElement('p');f.className='vforms';f.textContent=e.forms;item.appendChild(f);setAct('Next verb',next,true)}};
+        inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(!inp.disabled)check();else if(actFn)actFn()}});setAct('Check',check)};
+      run()};
+    const askQuick=(e,head)=>{const pre=e.sep?e.sep+' ':'',bare=x=>x.replace(/\s+/g,' ').trim();
+      const auxs=e.aux==='z'?['is']:e.aux==='h'?['heeft']:['heeft','is'],ref=e.refl?['zich ','']:[''];
+      const F=[['Infinitive','',e.inf],['Imperfectum · ik / hij','',[e.ps[0]].concat(e.sep?[e.ps[0]+' '+e.sep]:[]).concat(e.refl?[e.ps[0]+' zich'+(e.sep?' '+e.sep:'')]:[])],
+        ['Imperfectum · wij','',[e.ps[1]].concat(e.sep?[e.ps[1]+' '+e.sep]:[]).concat(e.refl?[e.ps[1]+' zich'+(e.sep?' '+e.sep:'')]:[])],
+        ['Perfectum · hij …','',[].concat(...auxs.map(a=>ref.map(z=>bare(a+' '+z+e.pp))))]];
+      box.innerHTML=head+`<div class="item"><div class="q"><p><b>${esc(e.en)}</b></p>${e.sep?'<p class="small mut">Separable: in the past the verb part alone is fine (<i>stond</i> or <i>stond op</i>).</p>':''}</div><div class="vq">${F.map((f,k)=>`<label class="vql"><span class="small mut">${f[0]}</span><input class="inp" data-k="${k}" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label>`).join('')}</div><div class="fb"></div></div>`;
+      const ins=$$('.inp',box);if(matchMedia('(pointer:fine)').matches)setTimeout(()=>ins[0].focus(),50);
+      ins.forEach((inp,k)=>inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(k<3&&!inp.disabled)ins[k+1].focus();else if(actFn)actFn()}}));
+      const check=()=>{if(ins.some(x=>!x.value.trim())){ins.find(x=>!x.value.trim()).focus();return}answered();let all=true;
+        ins.forEach((inp,k)=>{const good=F[k][2].some(a=>nrm(a)===nrm(inp.value));inp.disabled=true;inp.classList.add(good?'okf':'badf');if(!good){all=false;inp.insertAdjacentHTML('afterend',`<span class="small vfix">→ <b>${esc(F[k][2][0])}</b></span>`)}});
+        record(e,all,true);res.push([e,all]);const H=all?[]:vbHints(e,ins[3].value,'hij '+F[3][2][0],'p');
+        $('.fb',box).innerHTML=fbBox(all?'good':'bad',all?'Goed zo!':'Not all four right.',`<p class="vforms">${esc(e.forms)}</p>`+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));setAct('Next verb',next,true)};
+      setAct('Check',check)};
+    const end=()=>{busyItem=false;ticking=false;const good=res.filter(x=>x[1]).length,bad=res.filter(x=>!x[1]);
+      box.innerHTML=`<p class="good-t">✓ Round done: ${good}/${res.length} verbs fully right.</p>${bad.length?'<p class="small">To look at again:</p><ul class="small">'+bad.map(([e])=>`<li>${esc(e.forms)}</li>`).join('')+'</ul>':''}`;
+      setAct('Another round',()=>{draw();start(mode)},true)};
+    next()};
+  draw()}
 
 /* ----- sync box (same flow as the Studiehub) ----- */
 function drawSync(){const box=$('#sync');if(!box)return;const SY=window.NLSync;if(!SY||!SY.enabled){box.hidden=true;return}const s=SY.status();

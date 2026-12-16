@@ -1,0 +1,2057 @@
+{
+"_about": "Verb drill (Alex, 2026-12-16): every verb met in the course. pr = present ik,hij,plural (or ik,jij,hij,plural); ps = past sg,pl and pp = participle (empty = regular, build.py works them out); aux h/z/hz; sep = separable particle; cl = sentences 'subject|person(1,2,3,1p,2p,3p)|middle|movable phrase|front adverbial|aux override'. The build turns each sentence into plain, inverted, question and bijzin versions in all three tenses.",
+"verbs": [
+{
+"v": "zijn",
+"en": "to be",
+"pr": "ben,bent,is,zijn",
+"ps": "was,waren",
+"pp": "geweest",
+"aux": "z",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|erg moe||'s avonds",
+"de kinderen|3p|ziek||in de vakantie",
+"mijn zus|3|op kantoor||om negen uur"
+]
+},
+{
+"v": "hebben",
+"en": "to have",
+"pr": "heb,hebt,heeft,hebben",
+"ps": "had,hadden",
+"pp": "gehad",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|een drukke dag||op maandag",
+"we|1p|geen tijd||in het weekend",
+"mijn buurman|3|veel last van zijn rug||in de winter"
+]
+},
+{
+"v": "gaan",
+"en": "to go",
+"pr": "ga,gaat,gaan",
+"ps": "ging,gingen",
+"pp": "gegaan",
+"aux": "z",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|naar de markt||op zaterdag",
+"de kinderen|3p|met de fiets naar school||elke dag",
+"we|1p|naar mijn ouders||met kerst"
+]
+},
+{
+"v": "komen",
+"en": "to come",
+"pr": "kom,komt,komen",
+"ps": "kwam,kwamen",
+"pp": "gekomen",
+"aux": "z",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "a",
+"cl": [
+"mijn ouders|3p|bij ons||met kerst",
+"ik|1|te laat op mijn werk||vaak",
+"de bus|3|tien minuten te laat||vanochtend"
+]
+},
+{
+"v": "zien",
+"en": "to see",
+"pr": "zie,ziet,zien",
+"ps": "zag,zagen",
+"pp": "gezien",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|een mooie film||op vrijdag",
+"we|1p|veel vogels in de tuin||'s ochtends",
+"mijn dochter|3|haar vriendinnen||na school"
+]
+},
+{
+"v": "doen",
+"en": "to do",
+"pr": "doe,doet,doen",
+"ps": "deed,deden",
+"pp": "gedaan",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|de boodschappen||op zaterdag",
+"de kinderen|3p|hun huiswerk||na het eten",
+"mijn man|3|de afwas||'s avonds"
+]
+},
+{
+"v": "nemen",
+"en": "to take",
+"pr": "neem,neemt,nemen",
+"ps": "nam,namen",
+"pp": "genomen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "a",
+"cl": [
+"ik|1|de trein naar Utrecht||om acht uur",
+"we|1p|een taxi||na het feest",
+"mijn collega|3|twee weken vrij||in de zomer"
+]
+},
+{
+"v": "staan",
+"en": "to stand",
+"pr": "sta,staat,staan",
+"ps": "stond,stonden",
+"pp": "gestaan",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|een uur in de rij||bij de bakker",
+"de fietsen|3p|voor het huis||de hele dag",
+"mijn auto|3|in de garage||sinds maandag"
+]
+},
+{
+"v": "zitten",
+"en": "to sit",
+"pr": "zit,zit,zitten",
+"ps": "zat,zaten",
+"pp": "gezeten",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "a",
+"cl": [
+"ik|1|in de trein||de hele ochtend",
+"we|1p|op het terras||na het werk",
+"de kat|3|op de bank||vaak"
+]
+},
+{
+"v": "rijden",
+"en": "to drive, ride",
+"pr": "rijd,rijdt,rijden",
+"ps": "reed,reden",
+"pp": "gereden",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "ee",
+"cl": [
+"ik|1|met de auto naar mijn werk||elke dag|z",
+"mijn vader|3|heel voorzichtig||in de sneeuw",
+"we|1p|naar Amsterdam||op zondag|z"
+]
+},
+{
+"v": "weten",
+"en": "to know (a fact)",
+"pr": "weet,weet,weten",
+"ps": "wist,wisten",
+"pp": "geweten",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|de weg niet||in Amsterdam",
+"de leraar|3|het antwoord||meteen",
+"we|1p|niets van het feest||tot vrijdag"
+]
+},
+{
+"v": "zeggen",
+"en": "to say",
+"pr": "zeg,zegt,zeggen",
+"ps": "zei,zeiden",
+"pp": "gezegd",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": true,
+"grp": "x",
+"cl": [
+"de conducteur|3|niets||de hele reis",
+"ik|1|altijd gedag tegen de buren||'s ochtends",
+"de kinderen|3p|de waarheid||meteen"
+]
+},
+{
+"v": "krijgen",
+"en": "to get, receive",
+"pr": "krijg,krijgt,krijgen",
+"ps": "kreeg,kregen",
+"pp": "gekregen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "ee",
+"cl": [
+"ik|1|een cadeau van mijn collega's||met kerst",
+"mijn dochter|3|een goed cijfer voor Engels||op haar rapport",
+"we|1p|een brief van de gemeente||in december"
+]
+},
+{
+"v": "blijven",
+"en": "to stay",
+"pr": "blijf,blijft,blijven",
+"ps": "bleef,bleven",
+"pp": "gebleven",
+"aux": "z",
+"sep": "",
+"refl": false,
+"src": "l01",
+"fb": false,
+"grp": "ee",
+"cl": [
+"ik|1|thuis||op zondag",
+"de kinderen|3p|bij hun oma||in de vakantie",
+"mijn man|3|lang op zijn werk||op dinsdag"
+]
+},
+{
+"v": "slapen",
+"en": "to sleep",
+"pr": "slaap,slaapt,slapen",
+"ps": "sliep,sliepen",
+"pp": "geslapen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "ie",
+"cl": [
+"ik|1|slecht||in het hotel",
+"de baby|3|de hele nacht||gelukkig",
+"we|1p|in een tent||in de zomer"
+]
+},
+{
+"v": "lopen",
+"en": "to walk",
+"pr": "loop,loopt,lopen",
+"ps": "liep,liepen",
+"pp": "gelopen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "ie",
+"cl": [
+"ik|1|naar het station||elke ochtend|z",
+"we|1p|tien kilometer||op zondag",
+"de kinderen|3p|samen naar school||'s ochtends|z"
+]
+},
+{
+"v": "vallen",
+"en": "to fall",
+"pr": "val,valt,vallen",
+"ps": "viel,vielen",
+"pp": "gevallen",
+"aux": "z",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "ie",
+"cl": [
+"mijn zoon|3|van zijn fiets||op weg naar school",
+"ik|1|bijna||op het ijs",
+"de borden|3p|op de grond||tijdens het feest"
+]
+},
+{
+"v": "roepen",
+"en": "to call (out)",
+"pr": "roep,roept,roepen",
+"ps": "riep,riepen",
+"pp": "geroepen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "ie",
+"cl": [
+"de moeder|3|de kinderen||om zes uur",
+"ik|1|mijn hond||in het park",
+"iedereen|3|gelukkig nieuwjaar||om twaalf uur"
+]
+},
+{
+"v": "helpen",
+"en": "to help",
+"pr": "help,helpt,helpen",
+"ps": "hielp,hielpen",
+"pp": "geholpen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "ie",
+"cl": [
+"ik|1|mijn buurvrouw met de boodschappen||op zaterdag",
+"de kinderen|3p|in de tuin||in het weekend",
+"mijn collega|3|nieuwe collega's met de computer||vaak"
+]
+},
+{
+"v": "houden",
+"en": "to hold, keep",
+"pr": "houd,houdt,houden",
+"ps": "hield,hielden",
+"pp": "gehouden",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "ie",
+"cl": [
+"we|1p|een feest voor de buren||in de zomer",
+"de winkel|3|een uitverkoop||in januari",
+"mijn dochter|3|een dagboek||in de vakantie"
+]
+},
+{
+"v": "lezen",
+"en": "to read",
+"pr": "lees,leest,lezen",
+"ps": "las,lazen",
+"pp": "gelezen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "a",
+"cl": [
+"ik|1|de krant||bij het ontbijt",
+"de kinderen|3p|een boek||voor het slapen",
+"mijn man|3|het nieuws op zijn telefoon||in de trein"
+]
+},
+{
+"v": "geven",
+"en": "to give",
+"pr": "geef,geeft,geven",
+"ps": "gaf,gaven",
+"pp": "gegeven",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "a",
+"cl": [
+"ik|1|mijn moeder bloemen||op haar verjaardag",
+"de leraar|3|veel huiswerk||op vrijdag",
+"we|1p|een feestje||in het weekend"
+]
+},
+{
+"v": "eten",
+"en": "to eat",
+"pr": "eet,eet,eten",
+"ps": "at,aten",
+"pp": "gegeten",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "a",
+"cl": [
+"we|1p|pannenkoeken||op zondag",
+"ik|1|een broodje||in de pauze",
+"de kinderen|3p|veel snoep||met Sinterklaas"
+]
+},
+{
+"v": "liggen",
+"en": "to lie, be lying",
+"pr": "lig,ligt,liggen",
+"ps": "lag,lagen",
+"pp": "gelegen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "a",
+"cl": [
+"mijn sleutels|3p|op de tafel||de hele dag",
+"ik|1|ziek in bed||in het weekend",
+"de krant|3|op de mat||om zeven uur"
+]
+},
+{
+"v": "spreken",
+"en": "to speak",
+"pr": "spreek,spreekt,spreken",
+"ps": "sprak,spraken",
+"pp": "gesproken",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "a",
+"cl": [
+"ik|1|Nederlands met de buren||elke dag",
+"de dokter|3|met mijn moeder||na het onderzoek",
+"we|1p|over de vakantie||op het werk"
+]
+},
+{
+"v": "vergeten",
+"en": "to forget",
+"pr": "vergeet,vergeet,vergeten",
+"ps": "vergat,vergaten",
+"pp": "vergeten",
+"aux": "hz",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "a",
+"cl": [
+"ik|1|mijn paraplu||vaak",
+"mijn zoon|3|zijn gymspullen||op maandag",
+"we|1p|de verjaardag van oma||dit jaar"
+]
+},
+{
+"v": "beginnen",
+"en": "to begin, start",
+"pr": "begin,begint,beginnen",
+"ps": "begon,begonnen",
+"pp": "begonnen",
+"aux": "z",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "o",
+"cl": [
+"de les|3|te laat||op maandag",
+"ik|1|met een nieuwe cursus||in januari",
+"de kinderen|3p|aan hun huiswerk||na het eten"
+]
+},
+{
+"v": "zwemmen",
+"en": "to swim",
+"pr": "zwem,zwemt,zwemmen",
+"ps": "zwom,zwommen",
+"pp": "gezwommen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "o",
+"cl": [
+"ik|1|twintig baantjes||op woensdag",
+"de kinderen|3p|in de zee||in de vakantie",
+"mijn vader|3|een halfuur||voor zijn werk"
+]
+},
+{
+"v": "drinken",
+"en": "to drink",
+"pr": "drink,drinkt,drinken",
+"ps": "dronk,dronken",
+"pp": "gedronken",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "o",
+"cl": [
+"ik|1|een kop koffie||om tien uur",
+"we|1p|wijn bij het eten||op zaterdag",
+"de kinderen|3p|warme chocolademelk||na het schaatsen"
+]
+},
+{
+"v": "trekken",
+"en": "to pull, draw",
+"pr": "trek,trekt,trekken",
+"ps": "trok,trokken",
+"pp": "getrokken",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "o",
+"cl": [
+"we|1p|lootjes||in november",
+"ik|1|een nummertje||bij de slager",
+"de kinderen|3p|aan de slee||in de sneeuw"
+]
+},
+{
+"v": "kiezen",
+"en": "to choose",
+"pr": "kies,kiest,kiezen",
+"ps": "koos,kozen",
+"pp": "gekozen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "o",
+"cl": [
+"ik|1|de goedkoopste fiets||na lang twijfelen",
+"de kinderen|3p|een film||op vrijdagavond",
+"mijn zus|3|een nieuwe kleur voor de muur||in het voorjaar"
+]
+},
+{
+"v": "verliezen",
+"en": "to lose",
+"pr": "verlies,verliest,verliezen",
+"ps": "verloor,verloren",
+"pp": "verloren",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "o",
+"cl": [
+"ik|1|mijn sleutels||vaak",
+"onze club|3|de wedstrijd||op zaterdag",
+"mijn buurman|3|vijf kilo||in drie maanden"
+]
+},
+{
+"v": "vertrekken",
+"en": "to leave, depart",
+"pr": "vertrek,vertrekt,vertrekken",
+"ps": "vertrok,vertrokken",
+"pp": "vertrokken",
+"aux": "z",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "o",
+"cl": [
+"de trein|3|tien minuten te laat||vanochtend",
+"we|1p|naar Spanje||in de zomer",
+"ik|1|vroeg van huis||op maandag"
+]
+},
+{
+"v": "denken",
+"en": "to think",
+"pr": "denk,denkt,denken",
+"ps": "dacht,dachten",
+"pp": "gedacht",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "cht",
+"cl": [
+"ik|1|vaak aan mijn familie||met kerst",
+"mijn collega|3|lang over het probleem||na de vergadering",
+"de kinderen|3p|aan hun oma||op haar verjaardag"
+]
+},
+{
+"v": "brengen",
+"en": "to bring, take (someone)",
+"pr": "breng,brengt,brengen",
+"ps": "bracht,brachten",
+"pp": "gebracht",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": true,
+"grp": "cht",
+"cl": [
+"ik|1|mijn dochter naar school||om half negen",
+"de postbode|3|een pakketje||vanmiddag",
+"we|1p|de oude kleding naar de kringloop||op zaterdag"
+]
+},
+{
+"v": "kopen",
+"en": "to buy",
+"pr": "koop,koopt,kopen",
+"ps": "kocht,kochten",
+"pp": "gekocht",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "cht",
+"cl": [
+"ik|1|een cadeau|voor mijn zus|op zaterdag",
+"we|1p|verse vis||op de markt",
+"mijn man|3|nieuwe schoenen||in de uitverkoop"
+]
+},
+{
+"v": "zoeken",
+"en": "to look for",
+"pr": "zoek,zoekt,zoeken",
+"ps": "zocht,zochten",
+"pp": "gezocht",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "cht",
+"cl": [
+"ik|1|mijn bril||de hele ochtend",
+"we|1p|een groter huis||in Utrecht",
+"de politie|3|de gestolen fiets||overal"
+]
+},
+{
+"v": "bezoeken",
+"en": "to visit",
+"pr": "bezoek,bezoekt,bezoeken",
+"ps": "bezocht,bezochten",
+"pp": "bezocht",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": true,
+"grp": "cht",
+"cl": [
+"we|1p|een museum in Amsterdam||in de vakantie",
+"ik|1|mijn oma||op zondag",
+"veel toeristen|3p|de Keukenhof||in april"
+]
+},
+{
+"v": "vinden",
+"en": "to find; to think (of)",
+"pr": "vind,vindt,vinden",
+"ps": "vond,vonden",
+"pp": "gevonden",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|een portemonnee op straat||vanochtend",
+"de kinderen|3p|de les saai||op vrijdag",
+"mijn zoon|3|zijn sleutels onder de bank||na een uur zoeken"
+]
+},
+{
+"v": "schrijven",
+"en": "to write",
+"pr": "schrijf,schrijft,schrijven",
+"ps": "schreef,schreven",
+"pp": "geschreven",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "l03",
+"fb": false,
+"grp": "ee",
+"cl": [
+"ik|1|een e-mail aan de school||'s avonds",
+"de kinderen|3p|een gedicht voor Sinterklaas||in december",
+"mijn dochter|3|een kaart aan haar oma||voor kerst"
+]
+},
+{
+"v": "vragen",
+"en": "to ask",
+"pr": "vraag,vraagt,vragen",
+"ps": "vroeg,vroegen",
+"pp": "gevraagd",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m06",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|de weg aan een agent||in de stad",
+"de klant|3|om een bonnetje||bij de kassa",
+"de kinderen|3p|om een ijsje||in de zomer"
+]
+},
+{
+"v": "kijken",
+"en": "to look, watch",
+"pr": "kijk,kijkt,kijken",
+"ps": "keek,keken",
+"pp": "gekeken",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m01",
+"fb": false,
+"grp": "ee",
+"cl": [
+"ik|1|naar het nieuws||om acht uur",
+"de kinderen|3p|televisie||na school",
+"we|1p|naar het vuurwerk||om twaalf uur"
+]
+},
+{
+"v": "lachen",
+"en": "to laugh",
+"pr": "lach,lacht,lachen",
+"ps": "lachte,lachten",
+"pp": "gelachen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m02",
+"fb": false,
+"grp": "pp",
+"cl": [
+"de kinderen|3p|om de grappen van opa||aan tafel",
+"ik|1|hard om de film||in de bioscoop",
+"we|1p|veel||op het feest"
+]
+},
+{
+"v": "opstaan",
+"en": "to get up",
+"pr": "sta,staat,staan",
+"ps": "stond,stonden",
+"pp": "opgestaan",
+"aux": "z",
+"sep": "op",
+"refl": false,
+"src": "m01",
+"fb": false,
+"grp": "x",
+"cl": [
+"ik|1|vroeg||op werkdagen",
+"de kinderen|3p|laat||in de vakantie",
+"mijn man|3|als eerste||op zondag"
+]
+},
+{
+"v": "aankomen",
+"en": "to arrive",
+"pr": "kom,komt,komen",
+"ps": "kwam,kwamen",
+"pp": "aangekomen",
+"aux": "z",
+"sep": "aan",
+"refl": false,
+"src": "m06",
+"fb": false,
+"grp": "a",
+"cl": [
+"we|1p|laat in het hotel||na een lange reis",
+"ik|1|op tijd op mijn werk||gelukkig",
+"mijn ouders|3p|op Schiphol||om drie uur"
+]
+},
+{
+"v": "meenemen",
+"en": "to take along",
+"pr": "neem,neemt,nemen",
+"ps": "nam,namen",
+"pp": "meegenomen",
+"aux": "h",
+"sep": "mee",
+"refl": false,
+"src": "m03",
+"fb": false,
+"grp": "a",
+"cl": [
+"ik|1|een paraplu||in de herfst",
+"de kinderen|3p|hun lunch||op schooldagen",
+"we|1p|een fles wijn||naar het feest"
+]
+},
+{
+"v": "uitgeven",
+"en": "to spend (money)",
+"pr": "geef,geeft,geven",
+"ps": "gaf,gaven",
+"pp": "uitgegeven",
+"aux": "h",
+"sep": "uit",
+"refl": false,
+"src": "m03",
+"fb": false,
+"grp": "a",
+"cl": [
+"ik|1|veel geld aan kleding||in de uitverkoop",
+"we|1p|te veel||met kerst",
+"mijn zoon|3|zijn zakgeld aan snoep||meteen"
+]
+},
+{
+"v": "afspreken",
+"en": "to arrange, agree to meet",
+"pr": "spreek,spreekt,spreken",
+"ps": "sprak,spraken",
+"pp": "afgesproken",
+"aux": "h",
+"sep": "af",
+"refl": false,
+"src": "m04",
+"fb": false,
+"grp": "a",
+"cl": [
+"ik|1|met een vriendin in de stad||op vrijdag",
+"de ouders|3p|met de mentor||na het rapport",
+"we|1p|met de buren||voor de barbecue"
+]
+},
+{
+"v": "afzeggen",
+"en": "to cancel",
+"pr": "zeg,zegt,zeggen",
+"ps": "zei,zeiden",
+"pp": "afgezegd",
+"aux": "h",
+"sep": "af",
+"refl": false,
+"src": "m09",
+"fb": true,
+"grp": "x",
+"cl": [
+"ik|1|de afspraak bij de tandarts||helaas",
+"mijn collega|3|de vergadering||op het laatste moment",
+"we|1p|het feest||door de storm"
+]
+},
+{
+"v": "uitslapen",
+"en": "to sleep in",
+"pr": "slaap,slaapt,slapen",
+"ps": "sliep,sliepen",
+"pp": "uitgeslapen",
+"aux": "h",
+"sep": "uit",
+"refl": false,
+"src": "m02",
+"fb": false,
+"grp": "ie",
+"cl": [
+"ik|1|lekker||op zondag",
+"de kinderen|3p|tot elf uur||in de vakantie",
+"mijn man|3|lang||op zaterdag"
+]
+},
+{
+"v": "afsteken",
+"en": "to set off (fireworks)",
+"pr": "steek,steekt,steken",
+"ps": "stak,staken",
+"pp": "afgestoken",
+"aux": "h",
+"sep": "af",
+"refl": false,
+"src": "m10",
+"fb": false,
+"grp": "a",
+"cl": [
+"de buren|3p|veel vuurwerk||om twaalf uur",
+"mijn zoon|3|een vuurpijl||met oud en nieuw",
+"we|1p|geen vuurwerk||dit jaar"
+]
+},
+{
+"v": "afsluiten",
+"en": "to close off, lock",
+"pr": "sluit,sluit,sluiten",
+"ps": "sloot,sloten",
+"pp": "afgesloten",
+"aux": "h",
+"sep": "af",
+"refl": false,
+"src": "m10",
+"fb": false,
+"grp": "o",
+"cl": [
+"de gemeente|3|de straat||voor het feest",
+"ik|1|de deur||'s avonds",
+"we|1p|het jaar met een feest||op 31 december"
+]
+},
+{
+"v": "werken",
+"en": "to work",
+"pr": "werk,werkt,werken",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m01",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|thuis||op woensdag",
+"mijn man|3|in een ziekenhuis||in de nacht",
+"we|1p|hard||voor de deadline"
+]
+},
+{
+"v": "wonen",
+"en": "to live (somewhere)",
+"pr": "woon,woont,wonen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m01",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|in een klein appartement||in Utrecht",
+"mijn ouders|3p|naast de school||",
+"we|1p|bij mijn schoonouders||in de zomer"
+]
+},
+{
+"v": "koken",
+"en": "to cook",
+"pr": "kook,kookt,koken",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m02",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|voor de hele familie||met kerst",
+"mijn dochter|3|pasta||op woensdag",
+"we|1p|samen||in het weekend"
+]
+},
+{
+"v": "maken",
+"en": "to make",
+"pr": "maak,maakt,maken",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m01",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|een taart||voor zijn verjaardag",
+"de kinderen|3p|veel lawaai||in de tuin",
+"mijn buurman|3|foto's van de vogels||elke ochtend"
+]
+},
+{
+"v": "spelen",
+"en": "to play",
+"pr": "speel,speelt,spelen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m05",
+"fb": false,
+"grp": "",
+"cl": [
+"de kinderen|3p|buiten||na school",
+"ik|1|tennis met een collega||op dinsdag",
+"mijn zoon|3|gitaar||elke avond"
+]
+},
+{
+"v": "leren",
+"en": "to learn",
+"pr": "leer,leert,leren",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m04",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|Nederlands||elke dag",
+"de kinderen|3p|voor een toets||in het weekend",
+"mijn dochter|3|veel nieuwe woorden||op school"
+]
+},
+{
+"v": "praten",
+"en": "to talk",
+"pr": "praat,praat,praten",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m04",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|met de mentor||op de ouderavond",
+"we|1p|over het weer||in de lift",
+"de buren|3p|veel te hard||'s avonds"
+]
+},
+{
+"v": "bellen",
+"en": "to call, phone",
+"pr": "bel,belt,bellen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m09",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|de huisarts||om acht uur",
+"mijn moeder|3|haar zus||elke zondag",
+"we|1p|met onze familie in het buitenland||met kerst"
+]
+},
+{
+"v": "fietsen",
+"en": "to cycle",
+"pr": "fiets,fietst,fietsen",
+"ps": "",
+"pp": "",
+"aux": "hz",
+"sep": "",
+"refl": false,
+"src": "m02",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|naar mijn werk||elke dag|z",
+"we|1p|veertig kilometer||op zondag",
+"de kinderen|3p|door de regen naar school||vanochtend|z"
+]
+},
+{
+"v": "reizen",
+"en": "to travel",
+"pr": "reis,reist,reizen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m06",
+"fb": false,
+"grp": "",
+"cl": [
+"we|1p|door Italië||in de zomer",
+"mijn collega|3|met de trein naar Parijs||voor zijn werk|z",
+"ik|1|veel||in mijn vrije tijd"
+]
+},
+{
+"v": "wachten",
+"en": "to wait",
+"pr": "wacht,wacht,wachten",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m06",
+"fb": true,
+"grp": "",
+"cl": [
+"ik|1|twintig minuten op de bus||vanochtend",
+"we|1p|lang bij de dokter||op maandag",
+"de kinderen|3p|op hun moeder||na school"
+]
+},
+{
+"v": "betalen",
+"en": "to pay",
+"pr": "betaal,betaalt,betalen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m03",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|met mijn pinpas||in de winkel",
+"we|1p|veel huur||in Amsterdam",
+"mijn collega|3|de koffie||vandaag"
+]
+},
+{
+"v": "bestellen",
+"en": "to order",
+"pr": "bestel,bestelt,bestellen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m03",
+"fb": false,
+"grp": "",
+"cl": [
+"we|1p|een pizza||op vrijdagavond",
+"ik|1|een nieuwe jas online||in de uitverkoop",
+"mijn man|3|een taxi||na het feest"
+]
+},
+{
+"v": "huren",
+"en": "to rent",
+"pr": "huur,huurt,huren",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m08",
+"fb": false,
+"grp": "",
+"cl": [
+"we|1p|een huisje aan zee||in de zomer",
+"ik|1|een fiets||in Amsterdam",
+"mijn dochter|3|een kamer bij een oude dame||in Leiden"
+]
+},
+{
+"v": "missen",
+"en": "to miss",
+"pr": "mis,mist,missen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m05",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|mijn familie||met kerst",
+"we|1p|de trein||vanochtend",
+"mijn zoon|3|zijn vrienden||in de vakantie"
+]
+},
+{
+"v": "klagen",
+"en": "to complain",
+"pr": "klaag,klaagt,klagen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m06",
+"fb": false,
+"grp": "",
+"cl": [
+"de buren|3p|over het lawaai||op zondag",
+"ik|1|bij de NS over de vertraging||na de reis",
+"mijn collega|3|over zijn rug||elke dag"
+]
+},
+{
+"v": "vieren",
+"en": "to celebrate",
+"pr": "vier,viert,vieren",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m07",
+"fb": false,
+"grp": "",
+"cl": [
+"we|1p|kerst bij mijn ouders||dit jaar",
+"mijn zus|3|haar verjaardag in een restaurant||in mei",
+"de kinderen|3p|Sinterklaas op school||op 5 december"
+]
+},
+{
+"v": "versieren",
+"en": "to decorate",
+"pr": "versier,versiert,versieren",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m10",
+"fb": false,
+"grp": "",
+"cl": [
+"we|1p|de kerstboom||op zondag",
+"de kinderen|3p|het klaslokaal||in december",
+"ik|1|de taart met aardbeien||voor het feest"
+]
+},
+{
+"v": "logeren",
+"en": "to stay over (as a guest)",
+"pr": "logeer,logeert,logeren",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m10",
+"fb": false,
+"grp": "",
+"cl": [
+"mijn ouders|3p|een week bij ons||met kerst",
+"ik|1|bij een vriendin||in het weekend",
+"de kinderen|3p|bij opa en oma||in de herfstvakantie"
+]
+},
+{
+"v": "wensen",
+"en": "to wish",
+"pr": "wens,wenst,wensen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m10",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|iedereen een gelukkig nieuwjaar||om twaalf uur",
+"de buren|3p|iedereen fijne feestdagen||in december",
+"mijn collega|3|de nieuwe stagiair veel succes||op zijn eerste dag"
+]
+},
+{
+"v": "hoesten",
+"en": "to cough",
+"pr": "hoest,hoest,hoesten",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m09",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|de hele nacht||door mijn verkoudheid",
+"mijn zoon|3|veel||'s nachts",
+"de kinderen|3p|in de klas||in de winter"
+]
+},
+{
+"v": "verbeteren",
+"en": "to improve, correct",
+"pr": "verbeter,verbetert,verbeteren",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m04",
+"fb": false,
+"grp": "",
+"cl": [
+"de leraar|3|de toetsen||in het weekend",
+"ik|1|mijn fouten||na de les",
+"mijn dochter|3|haar cijfer voor wiskunde||dit jaar"
+]
+},
+{
+"v": "regelen",
+"en": "to arrange, sort out",
+"pr": "regel,regelt,regelen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m01",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|een oppas voor de kinderen||voor zaterdag",
+"mijn man|3|de tickets||voor de vakantie",
+"we|1p|alles met de gemeente||via internet"
+]
+},
+{
+"v": "verzetten",
+"en": "to reschedule",
+"pr": "verzet,verzet,verzetten",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m01",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|mijn afspraak bij de tandarts||helaas",
+"de dokter|3|de afspraak naar maandag||",
+"we|1p|de vergadering||door de storm"
+]
+},
+{
+"v": "wandelen",
+"en": "to walk, go for a walk",
+"pr": "wandel,wandelt,wandelen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m02",
+"fb": false,
+"grp": "",
+"cl": [
+"we|1p|in het bos||op zondag",
+"ik|1|met de hond||'s avonds",
+"mijn ouders|3p|langs het strand||na het eten"
+]
+},
+{
+"v": "vertellen",
+"en": "to tell",
+"pr": "vertel,vertelt,vertellen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m05",
+"fb": false,
+"grp": "",
+"cl": [
+"opa|3|een verhaal over vroeger||na het eten",
+"ik|1|de mentor alles||op de ouderavond",
+"de kinderen|3p|over hun dag||aan tafel"
+]
+},
+{
+"v": "proberen",
+"en": "to try",
+"pr": "probeer,probeert,proberen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m02",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|een nieuw recept||in het weekend",
+"we|1p|het nieuwe restaurant||na de vakantie",
+"mijn zoon|3|sushi||voor het eerst"
+]
+},
+{
+"v": "gebruiken",
+"en": "to use",
+"pr": "gebruik,gebruikt,gebruiken",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m03",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|de app van de bank||elke dag",
+"we|1p|minder plastic||dit jaar",
+"mijn dochter|3|een woordenboek||bij het huiswerk"
+]
+},
+{
+"v": "horen",
+"en": "to hear",
+"pr": "hoor,hoort,horen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m02",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|vreemde geluiden||'s nachts",
+"we|1p|het vuurwerk||om twaalf uur",
+"mijn moeder|3|het nieuws op de radio||in de auto"
+]
+},
+{
+"v": "luisteren",
+"en": "to listen",
+"pr": "luister,luistert,luisteren",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m01",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|naar een podcast||in de trein",
+"de kinderen|3p|goed naar de juf||in de klas",
+"mijn man|3|naar muziek||tijdens het koken"
+]
+},
+{
+"v": "sporten",
+"en": "to do sport, work out",
+"pr": "sport,sport,sporten",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m11",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|twee keer per week||na het werk",
+"mijn collega's|3p|samen||in de lunchpauze",
+"mijn zus|3|veel||in de zomer"
+]
+},
+{
+"v": "sturen",
+"en": "to send",
+"pr": "stuur,stuurt,sturen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m04",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|de juf een e-mail||'s avonds",
+"de school|3|een brief naar de ouders||in december",
+"we|1p|kerstkaarten naar onze familie||voor kerst"
+]
+},
+{
+"v": "verhuizen",
+"en": "to move house",
+"pr": "verhuis,verhuist,verhuizen",
+"ps": "",
+"pp": "",
+"aux": "z",
+"sep": "",
+"refl": false,
+"src": "m08",
+"fb": false,
+"grp": "",
+"cl": [
+"we|1p|naar een groter huis||in de zomer",
+"mijn ouders|3p|naar een appartement||na hun pensioen",
+"ik|1|naar Nederland||voor mijn werk"
+]
+},
+{
+"v": "schaatsen",
+"en": "to skate",
+"pr": "schaats,schaatst,schaatsen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m10",
+"fb": false,
+"grp": "",
+"cl": [
+"de kinderen|3p|op de vijver||in de winter",
+"ik|1|voor het eerst||dit jaar",
+"we|1p|op de ijsbaan||op zaterdag"
+]
+},
+{
+"v": "verdienen",
+"en": "to earn",
+"pr": "verdien,verdient,verdienen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m08",
+"fb": false,
+"grp": "",
+"cl": [
+"mijn zoon|3|geld met een krantenwijk||op zaterdag",
+"ik|1|meer||in mijn nieuwe baan",
+"we|1p|genoeg voor een vakantie||dit jaar"
+]
+},
+{
+"v": "roken",
+"en": "to smoke",
+"pr": "rook,rookt,roken",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m11",
+"fb": false,
+"grp": "",
+"cl": [
+"mijn opa|3|een sigaar||na het eten",
+"ik|1|nooit||in huis",
+"veel studenten|3p|op het feest||'s avonds"
+]
+},
+{
+"v": "stoppen",
+"en": "to stop",
+"pr": "stop,stopt,stoppen",
+"ps": "",
+"pp": "",
+"aux": "z",
+"sep": "",
+"refl": false,
+"src": "m11",
+"fb": false,
+"grp": "",
+"cl": [
+"mijn oom|3|met roken||in maart",
+"ik|1|met snoepen||na kerst",
+"de bus|3|niet bij onze halte||op zondag"
+]
+},
+{
+"v": "uitnodigen",
+"en": "to invite",
+"pr": "nodig,nodigt,nodigen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "uit",
+"refl": false,
+"src": "m07",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|de buren||voor mijn verjaardag",
+"mijn dochter|3|haar hele klas||voor haar feestje",
+"we|1p|onze collega's||voor de nieuwjaarsborrel"
+]
+},
+{
+"v": "inpakken",
+"en": "to wrap, pack",
+"pr": "pak,pakt,pakken",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "in",
+"refl": false,
+"src": "m07",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|de cadeaus||op 4 december",
+"we|1p|onze koffers||de avond voor de reis",
+"mijn zoon|3|zijn tas||'s ochtends"
+]
+},
+{
+"v": "afrekenen",
+"en": "to pay (at the till)",
+"pr": "reken,rekent,rekenen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "af",
+"refl": false,
+"src": "m03",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|bij de kassa||in de supermarkt",
+"we|1p|met de pinpas||in het restaurant",
+"de klant|3|snel||bij de zelfscan"
+]
+},
+{
+"v": "ophalen",
+"en": "to pick up, collect",
+"pr": "haal,haalt,halen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "op",
+"refl": false,
+"src": "m03",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|mijn dochter||om drie uur",
+"de gemeente|3|het afval||op dinsdag",
+"we|1p|een pakketje bij de buren||na het werk"
+]
+},
+{
+"v": "omruilen",
+"en": "to exchange (in a shop)",
+"pr": "ruil,ruilt,ruilen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "om",
+"refl": false,
+"src": "m03",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|de te kleine trui||na kerst",
+"mijn zus|3|haar cadeau||in de winkel",
+"we|1p|de kapotte lamp||met het bonnetje"
+]
+},
+{
+"v": "overstappen",
+"en": "to change (trains)",
+"pr": "stap,stapt,stappen",
+"ps": "",
+"pp": "",
+"aux": "z",
+"sep": "over",
+"refl": false,
+"src": "m06",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|in Utrecht||op weg naar mijn werk",
+"we|1p|op een andere trein||door de storing",
+"de reizigers|3p|op de bus||in Amersfoort"
+]
+},
+{
+"v": "inchecken",
+"en": "to check in",
+"pr": "check,checkt,checken",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "in",
+"refl": false,
+"src": "m06",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|met mijn bankpas||op het station",
+"we|1p|online||voor de vlucht",
+"de reizigers|3p|bij het poortje||op het perron"
+]
+},
+{
+"v": "oplossen",
+"en": "to solve",
+"pr": "los,lost,lossen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "op",
+"refl": false,
+"src": "m09",
+"fb": false,
+"grp": "",
+"cl": [
+"de monteur|3|het probleem||in een uur",
+"we|1p|de ruzie samen||na een lang gesprek",
+"ik|1|de puzzel||in de trein"
+]
+},
+{
+"v": "inhalen",
+"en": "to catch up on, overtake",
+"pr": "haal,haalt,halen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "in",
+"refl": false,
+"src": "m10",
+"fb": false,
+"grp": "",
+"cl": [
+"de leerlingen|3p|de toets||na de vakantie",
+"we|1p|de vrachtwagen||op de snelweg",
+"ik|1|het werk||in het weekend"
+]
+},
+{
+"v": "schoonmaken",
+"en": "to clean",
+"pr": "maak,maakt,maken",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "schoon",
+"refl": false,
+"src": "m08",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|de badkamer||op zaterdag",
+"we|1p|het hele huis||voor het feest",
+"mijn zoon|3|zijn kamer||eindelijk"
+]
+},
+{
+"v": "opgroeien",
+"en": "to grow up",
+"pr": "groei,groeit,groeien",
+"ps": "",
+"pp": "",
+"aux": "z",
+"sep": "op",
+"refl": false,
+"src": "m05",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|in een klein dorp||",
+"de kinderen|3p|tweetalig||in ons gezin",
+"mijn moeder|3|op een boerderij||"
+]
+},
+{
+"v": "afmaken",
+"en": "to finish",
+"pr": "maak,maakt,maken",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "af",
+"refl": false,
+"src": "m11",
+"fb": true,
+"grp": "",
+"cl": [
+"ik|1|mijn werk||voor de vakantie",
+"de kinderen|3p|hun huiswerk||voor het eten",
+"mijn collega|3|het rapport||op vrijdag"
+]
+},
+{
+"v": "afvallen",
+"en": "to lose weight",
+"pr": "val,valt,vallen",
+"ps": "viel,vielen",
+"pp": "afgevallen",
+"aux": "z",
+"sep": "af",
+"refl": false,
+"src": "m11",
+"fb": false,
+"grp": "ie",
+"cl": [
+"ik|1|drie kilo||in januari",
+"mijn vader|3|veel||door het sporten",
+"we|1p|samen||na de feestdagen"
+]
+},
+{
+"v": "volhouden",
+"en": "to keep up, stick with",
+"pr": "houd,houdt,houden",
+"ps": "hield,hielden",
+"pp": "volgehouden",
+"aux": "h",
+"sep": "vol",
+"refl": false,
+"src": "m11",
+"fb": false,
+"grp": "ie",
+"cl": [
+"ik|1|mijn voornemen twee weken||dit jaar",
+"mijn zus|3|het hardlopen||de hele winter",
+"we|1p|ons voornemen niet||na februari"
+]
+},
+{
+"v": "hardlopen",
+"en": "to run, go jogging",
+"pr": "loop,loopt,lopen",
+"ps": "liep,liepen",
+"pp": "hardgelopen",
+"aux": "h",
+"sep": "hard",
+"refl": false,
+"src": "m11",
+"fb": false,
+"grp": "ie",
+"cl": [
+"ik|1|in het park||op zondag",
+"mijn buurvrouw|3|vijf kilometer||elke ochtend",
+"we|1p|samen||na het werk"
+]
+},
+{
+"v": "zich herinneren",
+"en": "to remember",
+"pr": "herinner,herinnert,herinneren",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": true,
+"src": "m05",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|zijn naam niet||helaas",
+"mijn opa|3|de oude straat nog goed||",
+"we|1p|de vakantie in Frankrijk nog vaak||"
+]
+},
+{
+"v": "zich voelen",
+"en": "to feel",
+"pr": "voel,voelt,voelen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": true,
+"src": "m11",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|niet zo lekker||vandaag",
+"de kinderen|3p|thuis in Nederland||na een jaar",
+"mijn moeder|3|beter||na de operatie"
+]
+},
+{
+"v": "zich ontspannen",
+"en": "to relax",
+"pr": "ontspan,ontspant,ontspannen",
+"ps": "ontspande,ontspanden",
+"pp": "ontspannen",
+"aux": "h",
+"sep": "",
+"refl": true,
+"src": "m11",
+"fb": false,
+"grp": "pp",
+"cl": [
+"ik|1|met een boek||in het weekend",
+"we|1p|in de sauna||na het sporten",
+"mijn man|3|in de tuin||'s avonds"
+]
+},
+{
+"v": "zich aanmelden",
+"en": "to sign up, register",
+"pr": "meld,meldt,melden",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "aan",
+"refl": true,
+"src": "m11",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|voor een yogacursus||in januari",
+"mijn dochter|3|bij de hockeyclub||na de zomer",
+"we|1p|voor de ouderavond||via de app"
+]
+},
+{
+"v": "zich vervelen",
+"en": "to be bored",
+"pr": "verveel,verveelt,vervelen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": true,
+"src": "m11",
+"fb": false,
+"grp": "",
+"cl": [
+"de kinderen|3p|||in de vakantie",
+"ik|1|nooit||op mijn werk",
+"mijn zoon|3|tijdens de les||vaak"
+]
+},
+{
+"v": "zich haasten",
+"en": "to hurry",
+"pr": "haast,haast,haasten",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": true,
+"src": "m11",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|naar het station||'s ochtends",
+"de kinderen|3p|naar school||na het ontbijt",
+"mijn collega|3|naar de vergadering||na de lunch"
+]
+},
+{
+"v": "zich ergeren",
+"en": "to be annoyed",
+"pr": "erger,ergert,ergeren",
+"ps": "",
+"pp": "geërgerd",
+"aux": "h",
+"sep": "",
+"refl": true,
+"src": "m11",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|aan het lawaai van de buren||'s nachts",
+"mijn moeder|3|aan de rommel||vaak",
+"we|1p|aan de vertraging||elke dag"
+]
+},
+{
+"v": "zich vergissen",
+"en": "to be mistaken",
+"pr": "vergis,vergist,vergissen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": true,
+"src": "m11",
+"fb": false,
+"grp": "",
+"cl": [
+"ik|1|in de datum||helaas",
+"de dokter|3|niet||deze keer",
+"we|1p|in de weg||in het donker"
+]
+},
+{
+"v": "zich verslapen",
+"en": "to oversleep",
+"pr": "verslaap,verslaapt,verslapen",
+"ps": "versliep,versliepen",
+"pp": "verslapen",
+"aux": "h",
+"sep": "",
+"refl": true,
+"src": "m11",
+"fb": false,
+"grp": "ie",
+"cl": [
+"ik|1|||vanochtend",
+"mijn zoon|3|weer||op maandag",
+"we|1p|||op de eerste schooldag"
+]
+},
+{
+"v": "bewegen",
+"en": "to move, get exercise",
+"pr": "beweeg,beweegt,bewegen",
+"ps": "bewoog,bewogen",
+"pp": "bewogen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m11",
+"fb": false,
+"grp": "o",
+"cl": [
+"ik|1|te weinig||in de winter",
+"de kinderen|3p|veel||op school",
+"mijn moeder|3|elke dag een halfuur||na haar operatie"
+]
+}
+]
+}
