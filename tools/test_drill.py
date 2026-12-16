@@ -135,6 +135,12 @@ with sync_playwright() as p:
             st = state(pg)
             vb = {k: v for k, v in st["vb"].items() if k[0] != "_" and v.get("n")}
             check(len(vb) == 10, f"{name}: 10 verbs recorded")
+            pg.goto(URL + "#/")
+            pg.wait_for_selector("a[href='#/verbs']")
+            pg.goto(URL + "#/verbs")
+            pg.wait_for_selector(".vmapc")
+            nmiss = sum(1 for v in vb.values() if v.get("miss"))
+            check(nmiss >= 1 and pg.locator(".vchip .vx").count() == nmiss, f"{name}: map marks {nmiss} missed verb(s) with ✗")
             moved = all(w["due"] > D for w in st["srs"].values()) and st["errs"]["m10.g.1"]["due"] > D
             if blocked:
                 check(not moved and "_def" not in st["vb"], f"{name}: blocked → review stays due today")

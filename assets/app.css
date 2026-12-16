@@ -181,6 +181,7 @@ h3.vc{margin-top:18px}
 .vmap{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .vchip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;font:600 .85rem Figtree,sans-serif;cursor:pointer;min-height:32px}
 .vchip.new{color:var(--ink);border-style:dashed}.vchip.learning{background:color-mix(in srgb,var(--orange) 22%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--orange) 55%,var(--card))}
+.vx{color:var(--bad);font-weight:800}
 .vchip.solid{background:var(--good-bg);color:var(--ink);border-color:var(--good)}.vchip.lock{opacity:.45}
 .vdet,.vstudy{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .vforms{font-weight:700;margin:10px 0 4px}

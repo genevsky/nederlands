@@ -694,14 +694,14 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
   const draw=()=>{const P=pool();
     view.innerHTML=`<div class="card"><p class="eyebrow">Any time</p><h1>Werkwoorden</h1>
       <p>Every verb you've met so far: give the Dutch verb, then put a sentence in the <b>imperfectum</b> and the <b>perfectum</b>. Sentences get harder as a verb gets easier: inversion, questions, bijzinnen.</p>
-      <p class="small mut">${open.length} verbs · <span class="vs new">${cnt('new')} new</span> · <span class="vs learning">${cnt('learning')} learning</span> · <span class="vs solid">${cnt('solid')} solid</span>${prio.size?` · ${prio.size} from your mistakes come first`:''}</p>
+      <p class="small mut">${open.length} verbs · <span class="vs new">${cnt('new')} new</span> · <span class="vs learning">${cnt('learning')} learning</span> · <span class="vs solid">${cnt('solid')} solid</span>${prio.size?` · ★ ${prio.size} from your mistakes come first`:''}</p>
       <div class="row vfilt">${[['all','All verbs'],['irr','Irregular only'],['miss','Ones I missed']].map(([k,l])=>`<button type="button" class="chip${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
       <p class="small mut">${drillNote()}</p>
       <div class="btns"><button class="btn go" id="vgo" type="button"${P.length?'':' disabled'}>Sentences · ${Math.min(10,P.length)} verbs</button><button class="btn ghost" id="vq" type="button"${P.length?'':' disabled'}>Quick forms · ${Math.min(15,P.length)} verbs</button></div>
       ${P.length?'':'<p class="small">No verbs in this list yet.</p>'}
       <div id="vrun"></div></div>
-      <details class="card vmapc"${mapOpen?' open':''}><summary><h2>Verb map</h2><span class="small mut">${cnt('solid')}/${open.length} solid</span></summary><p class="small mut">Tap a verb to see its forms. <span class="vs new">new</span> <span class="vs learning">learning</span> <span class="vs solid">solid</span> <span class="vs lock">after a later session</span></p>
-      <div class="vmap">${L.map((e,k)=>`<button type="button" class="vchip vs ${vbOpen(e)?vbStatus(e):'lock'}" data-k="${k}">${esc(e.v.replace('zich ',''))}${prio.has(e.v)?' ★':''}</button>`).join('')}</div><div id="vdet" aria-live="polite"></div></details>`;
+      <details class="card vmapc"${mapOpen?' open':''}><summary><h2>Verb map</h2><span class="small mut">${cnt('solid')}/${open.length} solid</span></summary><p class="small mut">Tap a verb to see its forms. <span class="vs new">new</span> <span class="vs learning">learning</span> <span class="vs solid">solid</span> <span class="vs lock">after a later session</span> · <span class="vx">✗</span> got wrong before</p><p class="small mut">★ linked to a mistake elsewhere on the site (your writing feedback, the daily review or a weak word card), so it comes up first in the drill.</p>
+      <div class="vmap">${L.map((e,k)=>`<button type="button" class="vchip vs ${vbOpen(e)?vbStatus(e):'lock'}" data-k="${k}">${esc(e.v.replace('zich ',''))}${prio.has(e.v)?' ★':''}${vbOpen(e)&&(S.vb[e.v]||{}).miss?`<span class="vx" title="Got wrong ${S.vb[e.v].miss}×" aria-label="got wrong ${S.vb[e.v].miss} times"> ✗</span>`:''}</button>`).join('')}</div><div id="vdet" aria-live="polite"></div></details>`;
     $('.vmapc').ontoggle=e=>{mapOpen=e.target.open};
     $$('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;draw()});
     $('#vgo').onclick=()=>start(false);$('#vq').onclick=()=>start(true);
