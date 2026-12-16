@@ -81,9 +81,9 @@ with sync_playwright() as p:
                 pg.click("#act button")
                 p0 = s["p"][-1]
                 if k == 1:  # slip outside the verb: drop one letter of the last non-verb long word
-                    w = [t for t in p0.split() if len(t) > 6 and t.strip(".?") not in (e["pp"],)]
-                    if w:
-                        p0 = p0.replace(w[0], w[0][:-2] + w[0][-1], 1)
+                    w = [t.strip(".?") for t in p0.split() if len(t.strip(".?")) > 6 and t.strip(".?") not in (e["pp"],)]
+                    if w:  # drop one letter in the middle of a long word that isn't the verb
+                        p0 = p0.replace(w[0], w[0][:3] + w[0][4:], 1)
                 pg.locator(".vstep .inp").last.fill(p0)
                 pg.click("#act button")
                 fb = pg.inner_text(".vstep:nth-of-type(3) .fb")
