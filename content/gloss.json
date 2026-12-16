@@ -124,5 +124,15 @@
   "afsluiten": {"nl": "afsluiten", "en": "to close off (a road), to lock", "vf": [
     ["De gemeente sluit de straat af voor auto's.", "sluit", "present"],
     ["Gisteren sloot de politie de weg af.", "sloot", "past"],
-    ["De brug is vandaag afgesloten.", "afgesloten", "participle"]]}
+    ["De brug is vandaag afgesloten.", "afgesloten", "participle"]]},
+
+  "concreet": {"nl": "concreet", "en": "specific, concrete (not vague)"},
+  "ramp": {"nl": "de ramp", "en": "disaster"},
+  "herkent": {"nl": "herkennen", "en": "to recognise", "vf": [
+    ["Ik herken die man van de televisie.", "herken", "present"],
+    ["Na tien jaar herkenden we elkaar meteen.", "herkenden", "past"],
+    ["Heb je haar stem niet herkend?", "herkend", "participle"]]},
+  "fitter": {"nl": "fit", "en": "in good shape", "form": "comparative"},
+  "streng": {"nl": "streng", "en": "strict"},
+  "straf": {"nl": "de straf", "en": "punishment"}
 }

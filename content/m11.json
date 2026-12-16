@@ -1,0 +1,811 @@
+{
+ "id": "m11",
+ "n": 11,
+ "lvl": "B1-",
+ "title": "Goede voornemens",
+ "en": "New year's resolutions",
+ "flow": 2,
+ "goals": [
+  "Read a magazine article with tips for keeping your resolutions",
+  "Use reflexive verbs with the right pronoun: *Ik voel ==me== goed. We melden ==ons== aan.*",
+  "Ask for advice and give it: *Misschien kun je eerst klein beginnen.*",
+  "Write a short post about your plan for the new year"
+ ],
+ "feedback": {
+  "for": [
+   "m10",
+   "l03"
+  ],
+  "text": "Hoi Ingrid,\n[[Bedank|SP|Bedankt|*thank you for* = **bedankt voor**, with a t at the end.]] voor [[jou|PRON|je|*jou* is *you* as an object (*ik zie jou*). For *your* write **je** or **jouw**: *Bedankt voor ==je== bericht.*]] bericht. Met kerst gaan we naar [[de US|WORD|de VS|In Dutch the USA is **de VS** (de Verenigde Staten), or simply **Amerika**.]]. We [[willien|SP|willen|*wij* → **willen**: double l, no i.]] bij mijn tante en haar familie logeren. Met oud en nieuw kunnen we naar vuurwerk kijken. Voor [[reizen|WORD|de reis|*before travelling* is **voor de reis** (or *voordat we gaan*). *Voor reizen* sounds like *for travelling*.]][[,|PUNCT||No comma after the first part of the sentence: *Voor de reis ==moet ik==…* The verb comes straight after it.]] moet ik mijn werk [[afdoen|WORD|afmaken|To finish something is **afmaken**: *mijn werk ==afmaken==*.]]. Ik wil [[klaar|MISS|klaar zijn|*willen* needs a second verb at the end: *Ik wil klaar ==zijn==.* *klaar* alone is not a verb.]] voor [[her|SP|het|*het*, not *her*.]] [[nieuw|ADJ|nieuwe|*het jaar* with *het* before it → **-e**: *het ==nieuwe== jaar* (Module 8).]] jaar. Na oud en nieuw willen we je bij ons uitnodigen. Kunnen jullie op 3 januari langskomen?\nGroetjes,",
+  "items": [
+   {
+    "you": "Voor reizen, moet ik mijn werk afdoen.",
+    "better": "Voor de reis moet ik mijn werk afmaken.",
+    "why": "*voor de reis* = before the trip; no comma; finishing something = **afmaken**. The verb straight after *Voor de reis* was already right."
+   },
+   {
+    "you": "Ik wil klaar voor her nieuw jaar.",
+    "better": "Ik wil klaar zijn voor het nieuwe jaar.",
+    "why": "*willen* + an infinitive at the end (*zijn*). *het jaar* → *het ==nieuwe== jaar*."
+   },
+   {
+    "you": "Bedank voor jou bericht.",
+    "better": "Bedankt voor je bericht.",
+    "why": "**Bedankt voor**; *your* = **je/jouw**, *jou* is only an object."
+   },
+   {
+    "you": "Daarna, we vonden het leuk op Crete te bezoek. (Les 3)",
+    "better": "Daarna bezochten we Kreta. Dat vonden we leuk.",
+    "why": "After *Daarna* the verb comes **straight next**, no comma. *bezoeken* is a normal verb: past **bezochten** (Les 3). Crete = **Kreta**."
+   },
+   {
+    "you": "een mooie uitzicht van de Parthenon (Les 3)",
+    "better": "een mooi uitzicht op het Parthenon",
+    "why": "*het uitzicht* → *een ==mooi== uitzicht* (no -e after *een* with a het-word, Module 8). A view **of** something = *uitzicht ==op==*, like *uitkijken op*."
+   }
+  ],
+  "note": "**Your email to Ingrid.** 62 words and all four points: kerst, oud en nieuw, something you must and want to do, and an invitation with a date. Good: *Na oud en nieuw willen we je bij ons uitnodigen*: the modal in second place and the infinitive at the end, exactly Module 10. Level: A2+, close to B1-. **Your Les 3 text:** the past forms are all right, plurals too (*aten, sliepen, kocht, lazen, dronken*). Small fixes there: *Athene, een appartement, ==het== gezicht*. **Next:** the comma habit. In your last texts you wrote *Vorig jaar, … / Daarna, we … / Voor reizen, … / Helaas, ik … / Dus, ik …*. In Dutch there is no comma after these opening words, and the verb comes straight after them: *Vorig jaar ==gingen we==*, *Daarna ==vonden we==*. Today's warm-up practises it."
+ },
+ "personal": [
+  {
+   "t": "type",
+   "q": "Rewrite, starting with **Daarna**:\n\n*We bezochten een museum.*",
+   "a": [
+    "Daarna bezochten we een museum.",
+    "Daarna bezochten wij een museum."
+   ],
+   "x": "*Daarna* takes the first place, then the verb: *Daarna ==bezochten we==*. No comma."
+  },
+  {
+   "t": "type",
+   "q": "Rewrite, starting with **Vorig jaar**:\n\n*Ik las veel boeken.*",
+   "a": [
+    "Vorig jaar las ik veel boeken."
+   ],
+   "x": "*Vorig jaar* is the first place, so *las* comes next: *Vorig jaar ==las ik==*. No comma."
+  },
+  {
+   "t": "type",
+   "q": "**We _____ een halfuur op de trein.** (wachten, past)",
+   "a": [
+    "wachtten"
+   ],
+   "x": "*wacht* + **-te** (t is in 't kofschip), plural **-ten**: ==wachtten==, with two t's."
+  },
+  {
+   "t": "type",
+   "q": "**Ze _____ dat het een goed idee was.** (zeggen, past, plural)",
+   "a": [
+    "zeiden"
+   ],
+   "x": "*zeggen* is irregular: *zei*, plural ==zeiden== (Les 1)."
+  },
+  {
+   "t": "type",
+   "q": "**Vanuit het hotel hadden we een _____ uitzicht op de zee.** *(mooi: with or without -e?)*",
+   "a": [
+    "mooi"
+   ],
+   "x": "*het uitzicht* + *een* → no -e: *een ==mooi== uitzicht* (Module 8). With *het* you add it: *het mooie uitzicht*."
+  }
+ ],
+ "words": [
+  {
+   "nl": "het voornemen",
+   "en": "resolution, intention",
+   "ex": "Mijn voornemen is: elke dag een halfuur wandelen.",
+   "cz": "voornemen"
+  },
+  {
+   "nl": "het doel",
+   "en": "goal",
+   "ex": "Mijn doel is tien kilometer hardlopen.",
+   "cz": "doel"
+  },
+  {
+   "nl": "gezond",
+   "en": "healthy",
+   "ex": "Groente en fruit zijn gezond.",
+   "cz": "gezond"
+  },
+  {
+   "nl": "afvallen",
+   "en": "to lose weight",
+   "ex": "Mijn buurman wil vijf kilo afvallen.",
+   "cz": "afvallen"
+  },
+  {
+   "nl": "roken",
+   "en": "to smoke",
+   "ex": "Mijn oom rookt niet meer.",
+   "cz": "rookt",
+   "form": "present"
+  },
+  {
+   "nl": "bewegen",
+   "en": "to move, get exercise",
+   "ex": "Je moet elke dag een halfuur bewegen.",
+   "cz": "bewegen"
+  },
+  {
+   "nl": "hardlopen",
+   "en": "to run, go jogging",
+   "ex": "Op zondag ga ik hardlopen in het park.",
+   "cz": "hardlopen"
+  },
+  {
+   "nl": "de sportschool",
+   "en": "gym",
+   "ex": "Ik ga twee keer per week naar de sportschool.",
+   "cz": "sportschool"
+  },
+  {
+   "nl": "het abonnement",
+   "en": "subscription, membership",
+   "ex": "Een abonnement kost dertig euro per maand.",
+   "cz": "abonnement"
+  },
+  {
+   "nl": "de gewoonte",
+   "en": "habit",
+   "ex": "Wandelen na het eten is een goede gewoonte.",
+   "cz": "gewoonte"
+  },
+  {
+   "nl": "minder",
+   "en": "less, fewer",
+   "ex": "Ik wil minder suiker eten.",
+   "cz": "minder"
+  },
+  {
+   "nl": "volhouden",
+   "en": "to keep up, stick with",
+   "ex": "Ik heb het drie weken volgehouden.",
+   "cz": "volgehouden",
+   "form": "participle"
+  },
+  {
+   "nl": "lukken",
+   "en": "to work out, succeed",
+   "ex": "Het lukt niet altijd, maar ik probeer het.",
+   "cz": "lukt",
+   "form": "present"
+  },
+  {
+   "nl": "zich voelen",
+   "en": "to feel",
+   "ex": "Na het sporten voel ik me beter.",
+   "cz": "voel",
+   "form": "present"
+  },
+  {
+   "nl": "zich ontspannen",
+   "en": "to relax",
+   "ex": "In het weekend wil ik me ontspannen.",
+   "cz": "ontspannen",
+   "form": "-"
+  }
+ ],
+ "preps": [
+  {
+   "nl": "stoppen met",
+   "en": "to stop, give up (doing)",
+   "ex": "Op 1 januari stop ik met snoepen.",
+   "cz": "met"
+  },
+  {
+   "nl": "zich aanmelden voor",
+   "en": "to sign up for",
+   "ex": "Ik meld me aan voor een yogacursus.",
+   "cz": "voor"
+  },
+  {
+   "nl": "zich ergeren aan",
+   "en": "to be annoyed by",
+   "ex": "Ik erger me aan de rommel in huis.",
+   "cz": "aan"
+  },
+  {
+   "nl": "zich houden aan",
+   "en": "to stick to (a plan, a rule)",
+   "ex": "Dit jaar houd ik me aan mijn plan.",
+   "cz": "aan"
+  }
+ ],
+ "read": {
+  "type": "Artikel in een tijdschrift",
+  "title": "Goede voornemens: zo houd je ze vol",
+  "intro": "A magazine article from the last week of December. Read it once for the main idea, then answer the questions.",
+  "text": "Elk jaar in januari maken miljoenen Nederlanders goede voornemens. Ze willen gezonder eten, meer bewegen of stoppen met roken. Maar in februari is de helft al gestopt. Hoe komt dat? En hoe houd je een voornemen wél vol? We vroegen het aan coach Linda de Vries.\n\n\"Veel mensen kiezen een doel dat te groot is,\" zegt Linda. \"Ze melden zich op 2 januari aan bij de sportschool en willen dan vijf keer per week gaan. Na twee weken zijn ze moe, ze ergeren zich aan zichzelf en ze stoppen.\"\n\nHaar eerste tip: begin klein. \"Wandel elke dag tien minuten na het eten. Dat lijkt niets, maar het wordt snel een gewoonte.\"\n\nTip twee: maak het {concreet|specific}. \"'Ik wil gezonder leven' is geen goed voornemen. 'Ik eet elke dag twee stukken fruit' wel. Dan weet je precies wat je moet doen.\"\n\nTip drie: doe het samen. \"Spreek af met een vriendin. Als je weet dat iemand op je wacht, blijf je niet op de bank liggen.\"\n\nEn als het een keer niet lukt? \"Maak je geen zorgen,\" zegt Linda. \"Dat gebeurt bij iedereen. Eén slechte dag is geen {ramp|disaster}. Het belangrijkste is dat je de volgende dag gewoon weer begint.\"\n\nLezer Mark (42) {herkent|recognises} dat. \"Vorig jaar wilde ik afvallen. Ik regelde een abonnement en kocht nieuwe sportschoenen. Maar ik had geen plan, en na een maand ging ik niet meer.\" Dit jaar doet hij het anders. \"Ik ga niet meer met de auto naar het station. Ik loop elke ochtend samen met mijn buurman. Ik voel me nu al {fitter|in better shape}, en ik verveel me nooit, want we praten de hele weg.\"\n\nLinda heeft nog één laatste advies: \"Wees niet te {streng|strict} voor jezelf. Een voornemen is geen {straf|punishment}. Het moet ook leuk zijn.\"",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Wat is het doel van dit artikel?",
+    "o": [
+     "Lezers helpen hun goede voornemens vol te houden",
+     "Reclame maken voor een sportschool",
+     "Uitleggen dat goede voornemens nooit werken",
+     "Vertellen over het leven van Linda de Vries"
+    ],
+    "a": 0,
+    "ctx": "Hoe komt dat? En hoe houd je een voornemen wél vol?"
+   },
+   {
+    "t": "tf",
+    "q": "Volgens Linda is het goed om in januari vijf keer per week te sporten.",
+    "a": false,
+    "ctx": "Ze melden zich op 2 januari aan bij de sportschool en willen dan vijf keer per week gaan. Na twee weken zijn ze moe, ze ergeren zich aan zichzelf en ze stoppen."
+   },
+   {
+    "t": "mc",
+    "q": "Welk voornemen is volgens Linda een goed voornemen?",
+    "o": [
+     "Ik eet elke dag twee stukken fruit.",
+     "Ik wil gezonder leven.",
+     "Ik ga vijf keer per week naar de sportschool.",
+     "Ik wil dit jaar fitter worden."
+    ],
+    "a": 0,
+    "ctx": "'Ik wil gezonder leven' is geen goed voornemen. 'Ik eet elke dag twee stukken fruit' wel."
+   },
+   {
+    "t": "type",
+    "q": "Met wie loopt Mark elke ochtend naar het station?",
+    "a": [
+     "met zijn buurman",
+     "zijn buurman",
+     "met de buurman",
+     "de buurman",
+     "buurman",
+     "met buurman"
+    ],
+    "ctx": "Ik loop elke ochtend samen met mijn buurman."
+   },
+   {
+    "t": "mc",
+    "q": "Waarom lukte het voornemen van Mark vorig jaar niet?",
+    "o": [
+     "Hij had geen plan.",
+     "Hij had geen geld voor een abonnement.",
+     "Zijn sportschoenen waren te klein.",
+     "De sportschool was te ver weg."
+    ],
+    "a": 0,
+    "ctx": "Maar ik had geen plan, en na een maand ging ik niet meer."
+   },
+   {
+    "t": "mc",
+    "q": "Welke tip van Linda volgt Mark dit jaar vooral?",
+    "o": [
+     "Doe het samen.",
+     "Maak het concreet.",
+     "Neem een abonnement.",
+     "Wees streng voor jezelf."
+    ],
+    "a": 0,
+    "ctx": "Ik loop elke ochtend samen met mijn buurman. Ik voel me nu al fitter, en ik verveel me nooit, want we praten de hele weg."
+   }
+  ]
+ },
+ "listen": {
+  "type": "Conversation between friends",
+  "title": "Plannen voor volgend jaar",
+  "intro": "Two friends talk about their resolutions. Listen for: what Tom wants to do, how often, and what bothers Eva.",
+  "voices": {
+   "Tom": "Xander (Enhanced)",
+   "Eva": "Claire (Enhanced)"
+  },
+  "lines": [
+   {
+    "who": "Eva",
+    "t": "Tom, heb jij al goede voornemens voor volgend jaar?"
+   },
+   {
+    "who": "Tom",
+    "t": "Ja, ik wil me aanmelden bij een hardloopclub."
+   },
+   {
+    "who": "Eva",
+    "t": "Hardlopen? Jij? Jij houdt toch niet van sporten?"
+   },
+   {
+    "who": "Tom",
+    "t": "Nee, maar ik voel me niet zo fit."
+   },
+   {
+    "who": "Eva",
+    "t": "En hoe vaak wil je gaan?"
+   },
+   {
+    "who": "Tom",
+    "t": "Twee keer per week, op dinsdag en zaterdag."
+   },
+   {
+    "who": "Tom",
+    "t": "En jij? Wat is jouw voornemen?"
+   },
+   {
+    "who": "Eva",
+    "t": "Ik wil minder op mijn telefoon kijken."
+   },
+   {
+    "who": "Eva",
+    "t": "Ik erger me aan mezelf. Ik kijk wel vijftig keer per dag!"
+   },
+   {
+    "who": "Tom",
+    "t": "Dat heb ik ook. Hoe ga je dat doen?"
+   },
+   {
+    "who": "Eva",
+    "t": "Na negen uur leg ik hem in de keuken."
+   },
+   {
+    "who": "Tom",
+    "t": "Goed plan. Mag ik meedoen?"
+   },
+   {
+    "who": "Eva",
+    "t": "Natuurlijk! Dan kunnen we elkaar helpen."
+   }
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Wat wil Tom volgend jaar doen?",
+    "o": [
+     "Hardlopen bij een club",
+     "Minder op zijn telefoon kijken",
+     "Naar de sportschool gaan",
+     "Stoppen met roken"
+    ],
+    "a": 0,
+    "l": [
+     1
+    ]
+   },
+   {
+    "t": "tf",
+    "q": "Tom houdt van sporten.",
+    "a": false,
+    "l": [
+     2,
+     3
+    ]
+   },
+   {
+    "t": "type",
+    "q": "Hoe vaak per week wil Tom gaan?",
+    "a": [
+     "twee keer",
+     "twee keer per week",
+     "2 keer",
+     "2 keer per week",
+     "tweemaal",
+     "2x",
+     "2x per week"
+    ],
+    "l": [
+     4,
+     5
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Waarom ergert Eva zich aan zichzelf?",
+    "o": [
+     "Ze kijkt te vaak op haar telefoon.",
+     "Ze sport te weinig.",
+     "Ze slaapt te lang.",
+     "Ze eet te veel snoep."
+    ],
+    "a": 0,
+    "l": [
+     7,
+     8
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Wat gaat Tom ook doen?",
+    "o": [
+     "Zijn telefoon 's avonds ook wegleggen",
+     "Samen met Eva hardlopen",
+     "Eva helpen met koken",
+     "Een nieuwe telefoon kopen"
+    ],
+    "a": 0,
+    "l": [
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  ],
+  "dict": [
+   1,
+   3,
+   5,
+   10
+  ]
+ },
+ "gram": {
+  "title": "Wederkerende werkwoorden: zich voelen, zich aanmelden",
+  "explain": "Some verbs always come with an extra little word that points back to the subject: a **reflexive pronoun**. You already know two: *zich zorgen maken* (Module 4) and *zich herinneren* (Module 5). In the dictionary they are listed with **zich**.\n\n| | zich voelen (to feel) | |\n|---|---|---|\n| ik | voel | ==me== |\n| jij / je | voelt | ==je== |\n| u | voelt | ==u== or ==zich== |\n| hij / zij / het | voelt | ==zich== |\n| wij | voelen | ==ons== |\n| jullie | voelen | ==je== |\n| zij (plural) | voelen | ==zich== |\n\n**Common reflexive verbs**\n- *zich voelen* (to feel), *zich ontspannen* (to relax), *zich vervelen* (to be bored)\n- *zich haasten* (to hurry), *zich verslapen* (to oversleep), *zich vergissen* (to be mistaken)\n- *zich aanmelden voor* (to sign up for), *zich ergeren aan* (to be annoyed by), *zich houden aan* (to stick to)\n\nOften English has no *myself* here: *Ik ==verveel me==* = I'm bored. *Ik ==vergis me==* = I'm wrong.\n\n**Where does the pronoun go?** Right after the subject and the verb, wherever they are:\n\n| | |\n|---|---|\n| normal | *Ik ==voel me== goed.* |\n| inversion | *Vandaag ==voel ik me== goed.* |\n| question | *==Voel je je== beter?* (yes, *je je*) |\n| separable | *Ik ==meld me== morgen ==aan==.* |\n| modal | *Ik ==wil me== ==aanmelden==.* |\n| perfectum | *Ik ==heb me== ==aangemeld==.* |\n| bijzin | *…omdat ik ==me== niet goed ==voel==.* |\n\n**Traps**\n- Only *hij, zij, het, zij* (plural) and *u* use **zich**. Never *ik zich* or *wij zich*.\n- Use the short forms **me, je, ons**. *mij* is only for emphasis.\n- Reflexive verbs take **hebben** in the perfectum: *Ik ==heb== me verslapen* (not *ben*).\n- *ver-* and *be-* get no *ge-*: *verslapen* → *verslapen*, *vervelen* → *verveeld*, *vergissen* → *vergist*.",
+  "check": [
+   {
+    "t": "mc",
+    "q": "**Ik voel _____ vandaag niet zo goed.**",
+    "o": [
+     "me",
+     "zich",
+     "je"
+    ],
+    "a": 0,
+    "keep": true,
+    "x": "*ik* → **me**."
+   },
+   {
+    "t": "mc",
+    "q": "**Hij ergert _____ aan de buren.**",
+    "o": [
+     "zich",
+     "hem",
+     "me"
+    ],
+    "a": 0,
+    "keep": true,
+    "x": "*hij* → **zich**."
+   },
+   {
+    "t": "mc",
+    "q": "Which is correct?",
+    "o": [
+     "Morgen meld ik me aan.",
+     "Morgen ik meld me aan.",
+     "Morgen meld me ik aan."
+    ],
+    "a": 0,
+    "keep": true,
+    "x": "*Morgen* first, then the verb, then the subject, then the pronoun: *Morgen ==meld ik me== aan.*"
+   }
+  ],
+  "items": [
+   {
+    "t": "mc",
+    "q": "**Wij vervelen _____ in de vakantie.**",
+    "o": [
+     "ons",
+     "zich",
+     "je"
+    ],
+    "a": 0,
+    "keep": true,
+    "x": "*wij* → **ons**."
+   },
+   {
+    "t": "type",
+    "q": "**Voel je _____ al wat beter?**",
+    "a": [
+     "je"
+    ],
+    "x": "*je* → **je**: *Voel je ==je== beter?* Two *je*'s in a row is normal."
+   },
+   {
+    "t": "type",
+    "q": "**Mijn dochter heeft _____ vanochtend verslapen.**",
+    "a": [
+     "zich"
+    ],
+    "x": "*zij* → **zich**."
+   },
+   {
+    "t": "type",
+    "q": "**Jullie hoeven _____ niet te haasten.**",
+    "a": [
+     "je"
+    ],
+    "x": "*jullie* → **je**: *Jullie hoeven ==je== niet te haasten.*"
+   },
+   {
+    "t": "type",
+    "q": "**Meneer, heeft u _____ al aangemeld?**",
+    "a": [
+     "u",
+     "zich"
+    ],
+    "x": "With *u* both **u** and **zich** are correct."
+   },
+   {
+    "t": "tf",
+    "q": "*Ik ben me gisteren verslapen.*\n\nThis sentence is correct.",
+    "a": false,
+    "x": "Reflexive verbs take **hebben**: *Ik ==heb== me gisteren verslapen.*"
+   },
+   {
+    "t": "type",
+    "q": "Rewrite, starting with **Vandaag**:\n\n*Ik voel me veel beter.*",
+    "a": [
+     "Vandaag voel ik me veel beter.",
+     "Vandaag voel ik mij veel beter."
+    ],
+    "x": "*Vandaag* first → verb, subject, pronoun: *Vandaag ==voel ik me==*. No comma."
+   },
+   {
+    "t": "type",
+    "q": "Add the modal **willen**:\n\n*Ik meld me aan voor de sportschool.*",
+    "a": [
+     "Ik wil me aanmelden voor de sportschool.",
+     "Ik wil me voor de sportschool aanmelden.",
+     "Ik wil mij aanmelden voor de sportschool.",
+     "Ik wil mij voor de sportschool aanmelden."
+    ],
+    "x": "*me* stays after *wil*; the separable verb joins up at the end: *Ik ==wil me== … ==aanmelden==.*"
+   },
+   {
+    "t": "type",
+    "q": "Combine with **omdat**:\n\n*Ik ga vroeg naar bed. Ik voel me moe.*",
+    "a": [
+     "Ik ga vroeg naar bed, omdat ik me moe voel.",
+     "Ik ga vroeg naar bed omdat ik me moe voel.",
+     "Ik ga vroeg naar bed, omdat ik mij moe voel.",
+     "Ik ga vroeg naar bed omdat ik mij moe voel."
+    ],
+    "x": "In the bijzin *me* stays right after *ik*, and the verb goes to the end: *omdat ik ==me== moe ==voel==*."
+   },
+   {
+    "t": "type",
+    "q": "Make it perfectum:\n\n*Ik meld me aan voor een cursus.*",
+    "a": [
+     "Ik heb me aangemeld voor een cursus.",
+     "Ik heb me voor een cursus aangemeld.",
+     "Ik heb mij aangemeld voor een cursus.",
+     "Ik heb mij voor een cursus aangemeld."
+    ],
+    "x": "*hebben* + *me*, participle at the end: *Ik ==heb me== … ==aangemeld==.*"
+   },
+   {
+    "t": "order",
+    "q": "*I'm often bored on Sundays.*",
+    "a": [
+     "Op zondag verveel ik me vaak.",
+     "Ik verveel me op zondag vaak.",
+     "Ik verveel me vaak op zondag.",
+     "Vaak verveel ik me op zondag."
+    ],
+    "x": "*me* comes right after *verveel ik* (or *ik verveel*)."
+   },
+   {
+    "t": "type",
+    "q": "Translate: *Did you sign up?* (use *je*)",
+    "a": [
+     "Heb je je aangemeld?",
+     "Heb jij je aangemeld?"
+    ],
+    "x": "*Heb je* + *je* + participle: *Heb je ==je== aangemeld?*"
+   }
+  ],
+  "review": [
+   {
+    "t": "type",
+    "q": "**De kinderen vervelen _____.**",
+    "a": [
+     "zich"
+    ],
+    "x": "*zij* (plural) → **zich**."
+   },
+   {
+    "t": "type",
+    "q": "**Sorry, ik heb _____ vergist.**",
+    "a": [
+     "me",
+     "mij"
+    ],
+    "x": "*ik* → **me**: *Ik heb ==me== vergist.*"
+   },
+   {
+    "t": "type",
+    "q": "Rewrite, starting with **Gisteren**:\n\n*Ik haastte me naar het station.*",
+    "a": [
+     "Gisteren haastte ik me naar het station.",
+     "Gisteren haastte ik mij naar het station."
+    ],
+    "x": "*Gisteren* first → *haastte ik me*. No comma."
+   },
+   {
+    "t": "type",
+    "q": "Combine with **dat**:\n\n*Hij zegt het volgende: hij voelt zich beter.*",
+    "a": [
+     "Hij zegt dat hij zich beter voelt."
+    ],
+    "x": "In the bijzin *zich* stays after *hij*, the verb goes to the end: *dat hij ==zich== beter ==voelt==*."
+   },
+   {
+    "t": "type",
+    "q": "**Waarom erger je _____ zo aan je broer?**",
+    "a": [
+     "je"
+    ],
+    "x": "*je* → **je**."
+   },
+   {
+    "t": "type",
+    "q": "**We moeten _____ aan de regels houden.**",
+    "a": [
+     "ons"
+    ],
+    "x": "*we* → **ons**: *zich houden aan*."
+   },
+   {
+    "t": "type",
+    "q": "Translate: *I overslept.*",
+    "a": [
+     "Ik heb me verslapen.",
+     "Ik heb mij verslapen.",
+     "Ik versliep me.",
+     "Ik versliep mij."
+    ],
+    "x": "*zich verslapen*: perfectum *Ik ==heb me verslapen==*, or past *Ik ==versliep me==* (like *sliep*, Les 3)."
+   }
+  ]
+ },
+ "tenses": {
+  "perfectum": [
+   {
+    "t": "type",
+    "q": "**Ik heb me voor een yogacursus _____.** (aanmelden, participle)",
+    "a": [
+     "aangemeld"
+    ],
+    "x": "Separable: *aan-ge-meld*; *meld* → **-d**."
+   },
+   {
+    "t": "type",
+    "q": "**Mijn oom is vorig jaar met roken _____.** (stoppen, participle)",
+    "a": [
+     "gestopt"
+    ],
+    "x": "*stop*: p is in 't kofschip → **-t**: ==gestopt==. *stoppen* takes *zijn* here."
+   },
+   {
+    "t": "type",
+    "q": "**We hebben ons voornemen twee weken _____.** (volhouden, participle)",
+    "a": [
+     "volgehouden"
+    ],
+    "x": "Separable: *vol-ge-houden*."
+   },
+   {
+    "t": "type",
+    "q": "**Ik heb vanochtend een halfuur _____.** (wandelen, participle)",
+    "a": [
+     "gewandeld"
+    ],
+    "x": "*wandel* + **-d**: ==gewandeld==."
+   },
+   {
+    "t": "type",
+    "q": "**Hebben jullie je in de vakantie _____?** (vervelen, participle)",
+    "a": [
+     "verveeld"
+    ],
+    "x": "*ver-* gets no ge-; *verveel* + **-d**: ==verveeld==."
+   }
+  ],
+  "imperfectum": [
+   {
+    "t": "type",
+    "q": "**Gisteren _____ ik twintig minuten op de bus.** (wachten, past)",
+    "a": [
+     "wachtte"
+    ],
+    "x": "*wacht* + **-te**: ==wachtte== (plural *wachtten*)."
+   },
+   {
+    "t": "type",
+    "q": "**In januari _____ mijn man een abonnement op de sportschool.** (kopen, past)",
+    "a": [
+     "kocht"
+    ],
+    "x": "Irregular (Les 3): *kopen* → ==kocht==."
+   },
+   {
+    "t": "type",
+    "q": "**Mijn telefoon _____ de hele avond in de keuken.** (liggen, past)",
+    "a": [
+     "lag"
+    ],
+    "x": "Irregular (Les 3): *liggen* → ==lag==."
+   },
+   {
+    "t": "type",
+    "q": "**Ik _____ in drie maanden vijf kilo.** (verliezen, past)",
+    "a": [
+     "verloor"
+    ],
+    "x": "Irregular (Les 3): *verliezen* → ==verloor==."
+   },
+   {
+    "t": "type",
+    "q": "**Mijn vriendinnen _____ dat het een goed plan was.** (zeggen, past)",
+    "a": [
+     "zeiden"
+    ],
+    "x": "Irregular (Les 1): *zei*, plural ==zeiden==."
+   }
+  ]
+ },
+ "write": {
+  "type": "Forum post",
+  "title": "Mijn voornemen voor volgend jaar",
+  "task": "Op het forum van uw sportclub of werk schrijven mensen over hun goede voornemens. Schrijf een kort bericht. Schrijf:\n- wat uw voornemen is;\n- waarom u dat wilt (gebruik *omdat*);\n- hoe u het gaat doen: wanneer, hoe vaak en met wie;\n- wat moeilijk is, en vraag de anderen om een tip.",
+  "en": "Use at least three reflexive verbs (ik voel me, ik meld me aan, ik erger me aan …) and a modal + infinitive. After an opening word like Volgend jaar or Daarna, put the verb straight next, with no comma.",
+  "min": 50,
+  "max": 100,
+  "useful": [
+   "Mijn voornemen voor volgend jaar is …",
+   "Ik wil … omdat ik me … voel.",
+   "Ik meld me aan voor …",
+   "Twee keer per week …",
+   "Ik erger me aan …",
+   "Het moeilijkste is …",
+   "Heeft iemand een tip voor mij?"
+  ],
+  "check": [
+   "All four points: the resolution, why, how, and what's hard plus a question.",
+   "Reflexive pronoun right after the verb: *ik voel ==me==*, *we melden ==ons== aan*.",
+   "After an opening word like *Volgend jaar* the verb comes next, with no comma: *Volgend jaar ==wil ik==…*",
+   "Modal in position 2, the infinitive at the end.",
+   "50–100 words."
+  ],
+  "model": "Hallo allemaal,\n\nMijn voornemen voor volgend jaar is: meer bewegen. Ik zit de hele dag achter mijn computer, en 's avonds voel ik me vaak moe. Daarom wil ik twee keer per week gaan hardlopen. Ik heb me al aangemeld bij een hardloopgroep in het park. We lopen op dinsdagavond en zaterdagochtend.\n\nHet moeilijkste is de winter. Als het koud is en regent, wil ik niet naar buiten. Dan erger ik me aan mezelf. Heeft iemand een tip voor mij?\n\nGroetjes,\nSam"
+ },
+ "speak": {
+  "tip": "The reflexive pronouns are never stressed: **me** sounds like *muh*, **je** like *juh*. *Ik voel me goed* sounds like *ik VOEL muh GOED*. Put the stress on the verb and the last word, and let *me/je* fall in between.",
+  "lines": [
+   {
+    "t": "Ik voel me vandaag veel beter."
+   },
+   {
+    "t": "We hebben ons aangemeld voor een cursus."
+   },
+   {
+    "t": "Erger jij je ook aan je telefoon?"
+   }
+  ],
+  "task": "In 30–60 seconds, tell a friend about one resolution for the new year: what it is, why, and how you'll keep it up. Use at least three reflexive verbs (ik voel me …, ik meld me aan …, ik erger me aan …).",
+  "func": {
+   "title": "Advies vragen en geven",
+   "tip": "Dutch advice is often softened with **misschien** (maybe) or **eens** (just, some time): *Probeer het ==eens==!* A direct *Je moet …* is fine between friends, and it sounds more like *you really should* than an order.",
+   "phrases": [
+    {
+     "nl": "Heb je een tip voor mij?",
+     "en": "Do you have a tip for me?"
+    },
+    {
+     "nl": "Wat moet ik doen?",
+     "en": "What should I do?"
+    },
+    {
+     "nl": "Misschien kun je eerst klein beginnen.",
+     "en": "Maybe you can start small first."
+    },
+    {
+     "nl": "Waarom probeer je het niet samen met een vriend?",
+     "en": "Why don't you try it with a friend?"
+    },
+    {
+     "nl": "Je moet het echt eens proberen!",
+     "en": "You really should try it!"
+    },
+    {
+     "nl": "Goed idee, dat ga ik doen!",
+     "en": "Good idea, I'll do that!"
+    }
+   ]
+  },
+  "role": "Jij bent een goede vriend of vriendin van mij. Het is eind december. Ik vertel over mijn goede voornemen voor volgend jaar, en dat ik bang ben dat ik het niet volhoud. Vraag wat mijn voornemen is, waarom ik het wil en hoe ik het ga doen. Geef me twee of drie tips (misschien kun je …, waarom probeer je niet …?), en vraag mij daarna ook om advies voor jouw eigen voornemen. Praat eenvoudig Nederlands (niveau A2/B1) en verbeter aan het eind mijn belangrijkste fouten, vooral de wederkerende werkwoorden (ik voel me, we melden ons aan) en het werkwoord direct na een woord als Daarna of Volgend jaar."
+ },
+ "extra": "- In the first week of January, search **nos.nl** for *goede voornemens*: there's a news item about them every year. Count the reflexive verbs.\n- Tell a colleague or neighbour your resolution in Dutch, and ask: *En wat is jouw voornemen?*"
+}
