@@ -56,6 +56,14 @@ with sync_playwright() as p:
             opened = False
             for k in range(10):
                 pg.wait_for_selector("#vrun .kind")
+                if k == 2:  # switch to quick forms and back mid-round
+                    pg.click("#vq")
+                    pg.wait_for_selector("#vrun .vq")
+                    check("2/10 done" in pg.inner_text("#vgo"), f"{name}: sentences paused at 2/10: {pg.inner_text('#vgo')!r}")
+                    check("0/15 done" in pg.inner_text("#vq"), f"{name}: quick round counts: {pg.inner_text('#vq')!r}")
+                    pg.click("#vgo")
+                    pg.wait_for_selector(".vstep")
+                    check("verb 3 of 10" in pg.inner_text("#vrun .kind").lower(), f"{name}: sentences resume at verb 3: {pg.inner_text('#vrun .kind')!r}")
                 en = pg.inner_text(".vstep .q b")
                 e = byen[en][0]
                 if e["irr"] and e["v"] not in seen:
@@ -104,7 +112,7 @@ with sync_playwright() as p:
             txt = pg.inner_text("#vrun")
             check("Round done" in txt, f"{name}: round end: {txt.splitlines()[0]}")
             st = state(pg)
-            vb = {k: v for k, v in st["vb"].items() if k[0] != "_"}
+            vb = {k: v for k, v in st["vb"].items() if k[0] != "_" and v.get("n")}
             check(len(vb) == 10, f"{name}: 10 verbs recorded")
             moved = all(w["due"] > D for w in st["srs"].values()) and st["errs"]["m10.g.1"]["due"] > D
             if blocked:
