@@ -44,6 +44,17 @@ with sync_playwright() as p:
             locked = pg.eval_on_selector_all(".vchip.lock", "x=>x.length")
             check(nverbs == 114 and locked > 10, f"{name}: map {nverbs} verbs, {locked} locked (after Module 11)")
             check(not pg.is_visible(".vchip"), f"{name}: map starts closed")
+            # a round saved earlier today with the old size (10) is cut to 5
+            st0 = state(pg)
+            st0["vb"]["_rd"] = {"d": D, "ts": 9, "s": {"list": [x["v"] for x in pg.evaluate("window.NL_VB")[:10]], "i": 2, "res": [], "e": None, "card": False}, "q": None}
+            pg.evaluate("s => localStorage.setItem('nl:state', JSON.stringify(s))", st0)
+            pg.reload()
+            pg.wait_for_selector("#vgo")
+            check("0/5 done" in pg.inner_text("#vgo"), f"{name}: old 10-verb round cut to 5: {pg.inner_text('#vgo')!r}")
+            st0["vb"].pop("_rd")
+            pg.evaluate("s => localStorage.setItem('nl:state', JSON.stringify(s))", st0)
+            pg.reload()
+            pg.wait_for_selector("#vgo")
             e0 = state(pg)["errs"]["m10.r.2"]
             check(e0.get("comp") == 1 and e0["res"], f"{name}: reading question retired from the mistake bank")
             pg.click(".vmapc summary")

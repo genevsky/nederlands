@@ -714,7 +714,9 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
   const RD={},LBL={false:'Sentences',true:'Quick forms'};let cur=null;
   const ser=o=>o&&{list:o.list.map(e=>e.v),i:o.i,res:o.res.map(([e,ok,r])=>[e.v,ok,r?1:0]),e:o.e?o.e.v:null,card:o.card,rp:o.rp};
   const saveRD=()=>{S.vb._rd={d:today(),ts:Date.now(),s:ser(RD[false]),q:ser(RD[true])};save()};
-  {const sv=S.vb._rd,BY=new Map(L.map(e=>[e.v,e]));if(sv&&sv.d===today())[[false,sv.s],[true,sv.q]].forEach(([q,x])=>{if(!x)return;const list=x.list.map(v=>BY.get(v)).filter(Boolean);if(!list.length)return;
+  {const sv=S.vb._rd,BY=new Map(L.map(e=>[e.v,e]));if(sv&&sv.d===today())[[false,sv.s],[true,sv.q]].forEach(([q,x])=>{if(!x)return;let list=x.list.map(v=>BY.get(v)).filter(Boolean);if(!list.length)return;
+    /* a round saved with an older, larger size is cut to the current one (5 / 10 + repeats), keeping what's already done */
+    const N=(q?10:5)+Object.keys(x.rp||{}).length;if(list.length>N)list=list.slice(0,Math.max(N,Math.min(x.i,list.length)));
     RD[q]={quick:q,list,i:Math.min(x.i,list.length),res:x.res.filter(([v])=>BY.has(v)).map(([v,ok,r])=>[BY.get(v),ok,r]),e:(x.e&&BY.get(x.e))||null,card:!!x.card,rp:x.rp||{}}})}
   const lbl=()=>{const P=pool();[[false,'#vgo'],[true,'#vq']].forEach(([q,id])=>{const b=$(id);if(!b)return;const o=RD[q];b.textContent=o?`${LBL[q]} · ${o.res.length}/${o.list.length} done`:`${LBL[q]} · ${Math.min(q?10:5,P.length)} verbs`;b.disabled=!o&&!P.length;const on=cur?cur.quick===q:!q;b.classList.toggle('go',on);b.classList.toggle('ghost',!on)})};
   const start=quick=>{if(!RD[quick]){const list=vbPick(pool(),quick?10:5,prio);if(!list.length)return;RD[quick]={quick,list,i:0,res:[],e:null,card:false,rp:{}};saveRD()}
