@@ -58,23 +58,23 @@ with sync_playwright() as p:
             right = wrong = 0
             seen = set()
             opened = False
-            for k in range(10):
+            for k in range(6):  # 5 verbs + 1 marked to review again
                 pg.wait_for_selector("#vrun .kind")
                 if k == 2:  # switch to quick forms and back mid-round
                     pg.click("#vq")
                     pg.wait_for_selector("#vrun .vq")
                     for x in byen[pg.inner_text("#vrun .q b")]:
                         seen.add(x["v"])  # its forms panel was shown here already
-                    check("2/10 done" in pg.inner_text("#vgo"), f"{name}: sentences paused at 2/10: {pg.inner_text('#vgo')!r}")
-                    check("0/15 done" in pg.inner_text("#vq"), f"{name}: quick round counts: {pg.inner_text('#vq')!r}")
+                    check("2/6 done" in pg.inner_text("#vgo"), f"{name}: sentences paused at 2/6: {pg.inner_text('#vgo')!r}")
+                    check("0/10 done" in pg.inner_text("#vq"), f"{name}: quick round counts: {pg.inner_text('#vq')!r}")
                     pg.goto(URL + "#/")  # leave the drill and come back
                     pg.wait_for_selector("a[href='#/verbs']")
                     pg.goto(URL + "#/verbs")
                     pg.wait_for_selector("#vgo")
-                    check("2/10 done" in pg.inner_text("#vgo"), f"{name}: sentences progress kept after leaving: {pg.inner_text('#vgo')!r}")
+                    check("2/6 done" in pg.inner_text("#vgo"), f"{name}: sentences progress kept after leaving: {pg.inner_text('#vgo')!r}")
                     pg.reload()
                     pg.wait_for_selector("#vgo")
-                    check("2/10 done" in pg.inner_text("#vgo"), f"{name}: progress kept after reload")
+                    check("2/6 done" in pg.inner_text("#vgo"), f"{name}: progress kept after reload")
                     st0 = state(pg)
                     st0["vb"]["_rd"]["d"] -= 1
                     pg.evaluate("s => localStorage.setItem(KEYNAME, JSON.stringify(s))".replace("KEYNAME", repr(SKEY)), st0)
@@ -87,7 +87,7 @@ with sync_playwright() as p:
                     pg.wait_for_selector("#vgo")
                     pg.click("#vgo")
                     pg.wait_for_selector(".vstep")
-                    check("verb 3 of 10" in pg.inner_text("#vrun .kind").lower(), f"{name}: sentences resume at verb 3: {pg.inner_text('#vrun .kind')!r}")
+                    check("verb 3 of 6" in pg.inner_text("#vrun .kind").lower(), f"{name}: sentences resume at verb 3: {pg.inner_text('#vrun .kind')!r}")
                 en = pg.inner_text(".vstep .q b")
                 e = byen[en][0]
                 if e["irr"] and e["v"] not in seen:
@@ -99,6 +99,8 @@ with sync_playwright() as p:
                 else:
                     check(not pg.locator(".vstudy").count(), f"{name}: no panel for a known verb ({e['v']})")
                 bad = (k == 3)
+                if k == 5:
+                    check("again" in pg.inner_text("#vrun .kind").lower(), f"{name}: repeat labelled Again")
                 inp = pg.locator(".vstep .inp").last
                 inp.fill(e["inf"][0])
                 pg.click("#act button")
@@ -130,6 +132,13 @@ with sync_playwright() as p:
                     check("Goed" in fb, f"{name}: perfectum right ({e['v']})")
                 if k == 1:
                     check("Goed" in fb or "Almost" in fb, f"{name}: slip outside verb not counted: {fb[:60]!r}")
+                if k == 0:
+                    pg.click(".vagain")
+                    check("Comes back" in pg.inner_text(".vagain"), f"{name}: marked to review again")
+                    check("1/6 done" in pg.inner_text("#vgo"), f"{name}: round grows to 6: {pg.inner_text('#vgo')!r}")
+                    q0, v0 = q, e["v"]
+                if k == 5:
+                    check(e["v"] == v0 and q == q0, f"{name}: same exercise comes back at the end ({e['v']})")
                 seen.add(e["v"])
                 pg.click("#act button")
             pg.wait_for_selector(".good-t")
@@ -137,7 +146,9 @@ with sync_playwright() as p:
             check("Round done" in txt, f"{name}: round end: {txt.splitlines()[0]}")
             st = state(pg)
             vb = {k: v for k, v in st["vb"].items() if k[0] != "_" and v.get("n")}
-            check(len(vb) == 10, f"{name}: 10 verbs recorded")
+            check(len(vb) == 5, f"{name}: 5 verbs recorded")
+            check(vb[v0]["n"] == 1, f"{name}: repeat didn't change the verb's record (n={vb[v0]['n']})")
+            check("Reviewed again: 1" in txt, f"{name}: summary counts the repeat")
             pg.goto(URL + "#/")
             pg.wait_for_selector("a[href='#/verbs']")
             pg.goto(URL + "#/verbs")

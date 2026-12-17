@@ -700,7 +700,7 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
       <p class="small mut">${open.length} verbs · <span class="vs new">${cnt('new')} new</span> · <span class="vs learning">${cnt('learning')} learning</span> · <span class="vs solid">${cnt('solid')} solid</span>${prio.size?` · ★ ${prio.size} from your mistakes come first`:''}</p>
       <div class="row vfilt">${[['all','All verbs'],['irr','Irregular only'],['miss','Ones I missed']].map(([k,l])=>`<button type="button" class="chip${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
       <p class="small mut">${drillNote()}</p>
-      <div class="btns"><button class="btn go" id="vgo" type="button"${P.length?'':' disabled'}>Sentences · ${Math.min(10,P.length)} verbs</button><button class="btn ghost" id="vq" type="button"${P.length?'':' disabled'}>Quick forms · ${Math.min(15,P.length)} verbs</button></div>
+      <div class="btns"><button class="btn go" id="vgo" type="button"${P.length?'':' disabled'}>Sentences · ${Math.min(5,P.length)} verbs</button><button class="btn ghost" id="vq" type="button"${P.length?'':' disabled'}>Quick forms · ${Math.min(10,P.length)} verbs</button></div>
       ${P.length?'':'<p class="small">No verbs in this list yet.</p>'}
       <div id="vrun"></div></div>
       <details class="card vmapc"${mapOpen?' open':''}><summary><h2>Verb map</h2><span class="small mut">${cnt('solid')}/${open.length} solid</span></summary><p class="small mut">Tap a verb to see its forms. <span class="vs new">new</span> <span class="vs learning">learning</span> <span class="vs solid">solid</span> <span class="vs lock">after a later session</span> · <span class="vx">✗</span> got wrong before</p><p class="small mut">★ linked to a mistake elsewhere on the site (your writing feedback, the daily review or a weak word card), so it comes up first in the drill.</p>
@@ -712,19 +712,19 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
       $('#vdet').innerHTML=`<div class="vdet"><p class="vforms">${esc(e.forms)}</p><p class="small mut">${esc(e.en)}${e.grp&&GRPT[e.grp]?' · '+md(GRPT[e.grp]).replace(/^<p>|<\/p>$/g,''):''}</p><p class="small">${esc(s.q)}<br>→ ${esc(s.i[0])}<br>→ ${esc(s.p[0])}</p><p class="small mut">${vbOpen(e)?(r&&r.n?`Practised ${r.n}× · ${r.miss} missed · level ${r.lv}/3`:'Not practised yet'):'Unlocks after '+esc(nameOf(C.find(c=>c.id===e.src)||{n:'?'}))}</p></div>`});
     setAct(null);window.scrollTo(0,0);lbl();if(cur)cur.e?ask(cur.e):next()};
   const RD={},LBL={false:'Sentences',true:'Quick forms'};let cur=null;
-  const ser=o=>o&&{list:o.list.map(e=>e.v),i:o.i,res:o.res.map(([e,ok])=>[e.v,ok]),e:o.e?o.e.v:null,card:o.card};
+  const ser=o=>o&&{list:o.list.map(e=>e.v),i:o.i,res:o.res.map(([e,ok,r])=>[e.v,ok,r?1:0]),e:o.e?o.e.v:null,card:o.card,rp:o.rp};
   const saveRD=()=>{S.vb._rd={d:today(),ts:Date.now(),s:ser(RD[false]),q:ser(RD[true])};save()};
   {const sv=S.vb._rd,BY=new Map(L.map(e=>[e.v,e]));if(sv&&sv.d===today())[[false,sv.s],[true,sv.q]].forEach(([q,x])=>{if(!x)return;const list=x.list.map(v=>BY.get(v)).filter(Boolean);if(!list.length)return;
-    RD[q]={quick:q,list,i:Math.min(x.i,list.length),res:x.res.filter(([v])=>BY.has(v)).map(([v,ok])=>[BY.get(v),ok]),e:(x.e&&BY.get(x.e))||null,card:!!x.card}})}
-  const lbl=()=>{const P=pool();[[false,'#vgo'],[true,'#vq']].forEach(([q,id])=>{const b=$(id);if(!b)return;const o=RD[q];b.textContent=o?`${LBL[q]} · ${o.res.length}/${o.list.length} done`:`${LBL[q]} · ${Math.min(q?15:10,P.length)} verbs`;b.disabled=!o&&!P.length;const on=cur?cur.quick===q:!q;b.classList.toggle('go',on);b.classList.toggle('ghost',!on)})};
-  const start=quick=>{if(!RD[quick]){const list=vbPick(pool(),quick?15:10,prio);if(!list.length)return;RD[quick]={quick,list,i:0,res:[],e:null,card:false};saveRD()}
+    RD[q]={quick:q,list,i:Math.min(x.i,list.length),res:x.res.filter(([v])=>BY.has(v)).map(([v,ok,r])=>[BY.get(v),ok,r]),e:(x.e&&BY.get(x.e))||null,card:!!x.card,rp:x.rp||{}}})}
+  const lbl=()=>{const P=pool();[[false,'#vgo'],[true,'#vq']].forEach(([q,id])=>{const b=$(id);if(!b)return;const o=RD[q];b.textContent=o?`${LBL[q]} · ${o.res.length}/${o.list.length} done`:`${LBL[q]} · ${Math.min(q?10:5,P.length)} verbs`;b.disabled=!o&&!P.length;const on=cur?cur.quick===q:!q;b.classList.toggle('go',on);b.classList.toggle('ghost',!on)})};
+  const start=quick=>{if(!RD[quick]){const list=vbPick(pool(),quick?10:5,prio);if(!list.length)return;RD[quick]={quick,list,i:0,res:[],e:null,card:false,rp:{}};saveRD()}
     cur=RD[quick];ticking=true;busyItem=true;lbl();$('#vrun').scrollIntoView({behavior:'smooth',block:'start'});cur.e?ask(cur.e):next()};
     const record=(e,allOk,quickMode)=>{const r=VBR(e.v),d=today();r.n++;r.d=d;r.ts=Date.now();
       if(allOk){r.ok++;r.st++;r.mr=Math.max(0,r.mr-1);if(!quickMode)r.lv=Math.min(3,r.lv+1)}else{r.miss++;r.st=0;r.mr++;if(!quickMode)r.lv=Math.max(0,r.lv-1)}save()};
     const answered=()=>{drillDay()};
     const next=()=>{const o=cur;if(o.i>=o.list.length)return end(o);const e=o.list[o.i++];o.e=e;o.card=vbFirst(e);saveRD();ask(e)};
-    const ask=e=>{const o=cur,head=`<div class="ibar"><i style="width:${Math.round(100*o.res.length/o.list.length)}%"></i></div><p class="kind">Verb ${o.i} of ${o.list.length}${prio.has(e.v)?' · ★ From your mistakes':''}</p>`+(o.card?studyCard(e):'');o.quick?askQuick(e,head):askSent(e,head)};
-    const askSent=(e,head)=>{const box=$('#vrun'),o=cur,r=VBR(e.v),lv=r.lv||0,c=e.sh.filter(s=>s.lv<=lv),top=Math.max(...c.map(s=>s.lv)),pick=shuffle(c.filter(s=>s.lv===top).filter(s=>s.q!==r.lq)).concat(c)[0];r.lq=pick.q;
+    const ask=e=>{const o=cur,head=`<div class="ibar"><i style="width:${Math.round(100*o.res.length/o.list.length)}%"></i></div><p class="kind">Verb ${o.i} of ${o.list.length}${o.rp[o.i-1]?' · ↻ Again':prio.has(e.v)?' · ★ From your mistakes':''}</p>`+(o.card?studyCard(e):'');o.quick?askQuick(e,head):askSent(e,head)};
+    const askSent=(e,head)=>{const box=$('#vrun'),o=cur,r=VBR(e.v),lv=r.lv||0,c=e.sh.filter(s=>s.lv<=lv),top=Math.max(...c.map(s=>s.lv)),rep=o.rp[o.i-1],pick=(rep&&e.sh.find(s=>s.q===rep.q))||shuffle(c.filter(s=>s.lv===top).filter(s=>s.q!==r.lq)).concat(c)[0];if(!rep)r.lq=pick.q;o.cx={q:pick.q};
       let ok=true,miss=[];box.innerHTML=head+`<div class="item"><div class="vstep" data-s="1"><div class="q"><p>In Dutch: <b>${esc(e.en)}</b> <span class="mut small">(infinitive)</span></p></div>${vbInput('Type the verb…')}<div class="fb"></div></div></div>`;
       const steps=[{k:'inf',chk:v=>{const j=judge(v,e.inf);return{ok:j.ok&&!j.typo&&!j.note,html:j.ok&&!j.typo?'':'<b>'+esc(e.inf[0])+'</b>',note:j.typo?'Spelling counts here: **'+e.inf[0]+'**':j.note}}},
         {k:'i',q:`<p>Put this sentence in the <b>imperfectum</b>:</p><blockquote class="ctx">${esc(pick.q)}</blockquote>`,chk:v=>vbJudge(v,pick.i,pick.q)},
@@ -736,11 +736,11 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
           const H=R.ok?[]:vbHints(e,inp.value,R.best||e.inf[0],steps[s].k);
           $('.fb',st).innerHTML=fbBox(R.ok?(R.slip&&R.html?'mid':'good'):'bad',R.ok?(R.slip&&R.html?'Almost! A small slip outside the verb, so it isn\'t counted.':'Goed zo!'):R.verbs?'Check the verb.':'Niet helemaal.',(R.note?md(R.note).replace(/^<p>|<\/p>$/g,''):'')+(R.html?'<div class="sol">'+R.html+'</div>':'')+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));
           s++;if(s<steps.length){setAct('Next',()=>{const d=document.createElement('div');d.className='vstep';d.innerHTML=`<div class="q">${steps[s].q}</div>${vbInput('Type the whole sentence…')}<div class="fb"></div>`;item.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});run()},true)}
-          else{record(e,ok,false);o.res.push([e,ok]);o.e=null;o.card=false;lbl();saveRD();const f=document.createElement('p');f.className='vforms';f.textContent=e.forms;item.appendChild(f);setAct('Next verb',next,true)}};
+          else{if(!rep)record(e,ok,false);o.res.push([e,ok,rep?1:0]);o.e=null;o.card=false;lbl();saveRD();const f=document.createElement('p');f.className='vforms';f.textContent=e.forms;item.appendChild(f);againBtn(o,e,item);setAct('Next verb',next,true)}};
         inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(!inp.disabled)check();else if(actFn)actFn()}});setAct('Check',check)};
       run()};
     const askQuick=(e,head)=>{const box=$('#vrun'),o=cur,pre=e.sep?e.sep+' ':'',bare=x=>x.replace(/\s+/g,' ').trim();
-      const pr=VPP[Math.floor(Math.random()*VPP.length)],sub=pr[0].replace(/ \(.*/,''),hb=pr[0]==='u'?['hebt','heeft']:[pr[1]];
+      const rep=o.rp[o.i-1],pi=rep&&rep.pr!=null?rep.pr:Math.floor(Math.random()*VPP.length),pr=VPP[pi];o.cx={pr:pi};const sub=pr[0].replace(/ \(.*/,''),hb=pr[0]==='u'?['hebt','heeft']:[pr[1]];
       const auxs=e.aux==='z'?[pr[2]]:e.aux==='h'?hb:hb.concat(pr[2]),ref=e.refl?[pr[3]+' ',''].concat(pr[0]==='u'?['zich ']:[]):[''];
       const pf=[].concat(...auxs.map(a=>ref.map(z=>bare(a+' '+z+e.pp))));
       const F=[['Infinitive','',e.inf],['Imperfectum · ik / hij','',[e.ps[0]].concat(e.sep?[e.ps[0]+' '+e.sep]:[]).concat(e.refl?[e.ps[0]+' zich'+(e.sep?' '+e.sep:'')]:[])],
@@ -751,11 +751,15 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
       ins.forEach((inp,k)=>inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(k<3&&!inp.disabled)ins[k+1].focus();else if(actFn)actFn()}}));
       const check=()=>{if(ins.some(x=>!x.value.trim())){ins.find(x=>!x.value.trim()).focus();return}answered();let all=true;
         ins.forEach((inp,k)=>{const good=F[k][2].some(a=>nrm(a)===nrm(inp.value));inp.disabled=true;inp.classList.add(good?'okf':'badf');if(!good){all=false;inp.insertAdjacentHTML('afterend',`<span class="small vfix">→ <b>${esc(F[k][2][0])}</b></span>`)}});
-        record(e,all,true);o.res.push([e,all]);o.e=null;o.card=false;lbl();saveRD();const H=all?[]:vbHints(e,ins[3].value,F[3][2][0],'p');
-        $('.fb',box).innerHTML=fbBox(all?'good':'bad',all?'Goed zo!':'Not all four right.',`<p class="vforms">${esc(e.forms)}</p>`+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));setAct('Next verb',next,true)};
+        if(!rep)record(e,all,true);o.res.push([e,all,rep?1:0]);o.e=null;o.card=false;lbl();saveRD();const H=all?[]:vbHints(e,ins[3].value,F[3][2][0],'p');
+        $('.fb',box).innerHTML=fbBox(all?'good':'bad',all?'Goed zo!':'Not all four right.',`<p class="vforms">${esc(e.forms)}</p>`+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));againBtn(o,e,$('.item',box));setAct('Next verb',next,true)};
       setAct('Check',check)};
-    const end=o=>{RD[o.quick]=null;cur=null;saveRD();const other=RD[!o.quick],res=o.res,box=$('#vrun');busyItem=ticking=!!other;const good=res.filter(x=>x[1]).length,bad=res.filter(x=>!x[1]);
-      box.innerHTML=`<p class="good-t">✓ Round done: ${good}/${res.length} verbs fully right.</p>${bad.length?'<p class="small">To look at again:</p><ul class="small">'+bad.map(([e])=>`<li>${esc(e.forms)}</li>`).join('')+'</ul>':''}${other?`<p class="small mut">Your ${LBL[!o.quick]} round is paused at ${other.res.length}/${other.list.length}. Tap it above to carry on.</p>`:''}`;
+    const againBtn=(o,e,el)=>{const cx=o.cx,b=document.createElement('button');b.type='button';b.className='chip vagain';let at=-1;
+      const txt=()=>{b.textContent=at<0?'↻ Review again at the end of this round':'✓ Comes back at the end of this round · tap to undo';b.classList.toggle('on',at>=0);b.setAttribute('aria-pressed',at>=0)};txt();
+      b.onclick=()=>{if(at<0){o.list.push(e);at=o.list.length-1;o.rp[at]=cx}else if(o.i<=at){o.list.splice(at,1);const N={};Object.entries(o.rp).forEach(([k,v])=>{k=+k;if(k!==at)N[k>at?k-1:k]=v});o.rp=N;at=-1}txt();lbl();saveRD()};
+      el.appendChild(b)};
+    const end=o=>{RD[o.quick]=null;cur=null;saveRD();const other=RD[!o.quick],res=o.res,box=$('#vrun');busyItem=ticking=!!other;const base=res.filter(x=>!x[2]),reps=res.length-base.length,good=base.filter(x=>x[1]).length,bad=base.filter(x=>!x[1]);
+      box.innerHTML=`<p class="good-t">✓ Round done: ${good}/${base.length} verbs fully right.</p>${reps?`<p class="small mut">Reviewed again: ${reps}. Repeats don't change how often a verb comes back.</p>`:''}${bad.length?'<p class="small">To look at again:</p><ul class="small">'+bad.map(([e])=>`<li>${esc(e.forms)}</li>`).join('')+'</ul>':''}${other?`<p class="small mut">Your ${LBL[!o.quick]} round is paused at ${other.res.length}/${other.list.length}. Tap it above to carry on.</p>`:''}`;
       lbl();setAct('Another round',()=>{draw();start(o.quick)},true)};
   draw()}
 
