@@ -179,10 +179,12 @@ function diffWords(input,target){const a=nrm(input).split(' ').filter(Boolean),b
   return{ok:bad===0&&minor<=1,minor:minor>0,bad,cost:D[m][n],html:bad||minor?html:''}}
 
 /* ---------- logging: error bank + SRS ---------- */
+/* reading and listening comprehension questions only check one sentence of one text: they don't go into the error bank */
+const COMP=id=>/^[ml]\d+\.[rl]\.\d+$/.test(id||'');
 function snapshot(it){const o={};['t','q','o','a','x','ctx','au','art','hint','kind','keep','keepCap'].forEach(k=>{if(it[k]!=null)o[k]=it[k]});if(it.lau&&it.lau.length)o.au=it.lau;return o}
 function logResult(it,ok,opts){if(!it.id)return;const d=today();if(curMod)sessionDay(curMod);/* any answer inside a session, the warm-up too */
   if(opts.review){/* daily review handles its own bookkeeping */opts.review(it,ok);return}
-  if(!ok){const e=S.errs[it.id]||{n:0},k=Object.entries(S.errs).filter(([x,f])=>x!==it.id&&f.made===d&&!f.res).length;
+  if(!ok&&!COMP(it.id)){const e=S.errs[it.id]||{n:0},k=Object.entries(S.errs).filter(([x,f])=>x!==it.id&&f.made===d&&!f.res).length;
     S.errs[it.id]={ts:Date.now(),it:snapshot(it),sk:opts.sk||it.sk,mod:opts.mod||it.mod,n:(e.n||0)+1,ok:0,due:d+1+Math.min(2,Math.floor(k/8)),made:d,res:false}}
   if(it.word){const w=S.srs[it.word.nl];if(w){w.ts=Date.now();if(!ok){w.w=(w.w||0)+1;w.b=1;w.due=d+1}}}
   save()}
@@ -227,9 +229,10 @@ function addWords(modId,words){const d=today(),L=[1,2,3].map(k=>loadOn(d+k));wor
 
 /* review deck: open errors due + words due */
 const isCheck=e=>e.res&&(e.cb===1||e.cb===2);
-function dueErrs(){const d=today();return Object.entries(S.errs).filter(([k,e])=>(!e.res||isCheck(e))&&(AHEAD?!SEEN.has(k):e.due<=d)).map(([k,e])=>varyDict(Object.assign({},e.it,(window.NL_Q||{})[k]||{},{id:k,_err:1,_n:e.n||1,kind:(isCheck(e)?'Check-back: an old mistake · ':'From your mistakes · ')+(SKILL[e.sk]||'')}),e))}
+function dueErrs(){const d=today();return Object.entries(S.errs).filter(([k,e])=>!COMP(k)&&(!e.res||isCheck(e))&&(AHEAD?!SEEN.has(k):e.due<=d)).map(([k,e])=>varyDict(Object.assign({},e.it,(window.NL_Q||{})[k]||{},{id:k,_err:1,_n:e.n||1,kind:(isCheck(e)?'Check-back: an old mistake · ':'From your mistakes · ')+(SKILL[e.sk]||'')}),e))}
 /* most-missed first, then mixed up */
 const pickErrs=(L,n)=>shuffle(shuffle(L).sort((a,b)=>b._n-a._n).slice(0,n));
+(function(){let ch=0;Object.entries(S.errs).forEach(([k,e])=>{if(COMP(k)&&!(e.res&&e.cb===3)){e.res=true;e.cb=3;e.comp=1;e.ts=Date.now();ch=1}});if(ch)save()})();
 (function(){const d=today();let ch=0;Object.values(S.errs).forEach(e=>{if(e.res&&e.cb==null){e.cb=1;e.due=Math.max(dayOf(e.ts||Date.now())+jit(14),d+1+Math.floor(Math.random()*7));ch=1}});if(ch)save()})();
 /* grammar review deck: the grammar of every finished session comes back on the same spaced schedule as words,
    each time with a different question from that topic (preferring ones you got wrong before).

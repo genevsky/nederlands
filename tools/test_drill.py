@@ -10,7 +10,8 @@ def seed(yesterday_moved=False):
     if yesterday_moved:
         mods["m10"]["def"] = D - 1
     srs = {f"w{k}": {"nl": f"w{k}", "en": "x", "ex": "x", "b": 2, "due": D, "n": 1, "w": 0, "ts": 5} for k in range(6)}
-    errs = {"m10.g.1": {"it": {"t": "type", "q": "**Mijn zoon _____ graag een kerstboom kopen.** (willen, present)", "a": ["wil"]}, "n": 2, "due": D, "res": False, "ts": 5, "sk": "gram", "mod": "m10"}}
+    errs = {"m10.g.1": {"it": {"t": "type", "q": "**Mijn zoon _____ graag een kerstboom kopen.** (willen, present)", "a": ["wil"]}, "n": 2, "due": D, "res": False, "ts": 5, "sk": "gram", "mod": "m10"},
+            "m10.r.2": {"it": {"t": "type", "q": "Op welke datum?", "a": ["2 januari"]}, "n": 1, "due": D, "res": False, "ts": 5, "sk": "read", "mod": "m10"}}
     return {"v": 1, "mods": mods, "srs": srs, "errs": errs, "writing": {}, "days": {}, "gram": {}, "vb": {}, "ts": 5}
 
 SKEY = 'nl:state'
@@ -43,6 +44,8 @@ with sync_playwright() as p:
             locked = pg.eval_on_selector_all(".vchip.lock", "x=>x.length")
             check(nverbs == 114 and locked > 10, f"{name}: map {nverbs} verbs, {locked} locked (after Module 11)")
             check(not pg.is_visible(".vchip"), f"{name}: map starts closed")
+            e0 = state(pg)["errs"]["m10.r.2"]
+            check(e0.get("comp") == 1 and e0["res"], f"{name}: reading question retired from the mistake bank")
             pg.click(".vmapc summary")
             pg.click(".vchip")
             check("–" in pg.inner_text("#vdet"), f"{name}: map detail shows forms")
