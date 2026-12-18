@@ -74,7 +74,8 @@ function judge(input,answers,opts){opts=opts||{};const u=nrm(input);if(!u)return
 /* ---------- audio ---------- */
 let AUD=null;
 function stopAudio(){if(AUD){const a=AUD;AUD=null;try{a.pause()}catch(e){}if(a._end)a._end()}$$('.playing').forEach(e=>e.classList.remove('playing'))}
-function play(src,rate,btn){return new Promise(res=>{stopAudio();if(!src){res();return}const a=new Audio(src+(src.includes('?')?'&':'?')+'v='+VER);AUD=a;a.playbackRate=rate||1;if(btn)btn.classList.add('playing');
+/* word by word (slow 3): a listening line plays its lwNN clip (built slower, with a pause after every word) at normal speed */
+function play(src,rate,btn){return new Promise(res=>{stopAudio();if(!src){res();return}if(slow===3){const w=src.replace(/\/l(\d\d)\.m4a$/,'/lw$1.m4a');if(w!==src){src=w;rate=1}}const a=new Audio(src+(src.includes('?')?'&':'?')+'v='+VER);AUD=a;a.playbackRate=rate||1;if(btn)btn.classList.add('playing');
   let fin=false;const end=()=>{if(fin)return;fin=true;if(btn)btn.classList.remove('playing');if(AUD===a)AUD=null;res()};a._end=end;a.onended=end;a.onerror=end;a.play().catch(end)})}
 /* play a list of clips in order; tapping the button again stops */
 let seqId=0;
@@ -85,11 +86,11 @@ function stopSeq(){seqId++;paused=false;stopAudio()}
 async function playSeq(list,btn,gap){if(btn&&btn.classList.contains('playing')){stopSeq();return}paused=false;const my=++seqId;
   for(const s of list||[]){await holdWhilePaused(my);if(my!==seqId)break;await play(s,rate(),btn);if(btn&&my===seqId)btn.classList.add('playing');if(gap)await new Promise(r=>setTimeout(r,gap));await holdWhilePaused(my)}
   if(my===seqId&&btn)btn.classList.remove('playing')}
-/* listening speed: normal, slow (0.75) or slower (0.6); the two buttons toggle, one at a time, and stay set across steps */
-let slow=0;const SPEEDS=[[1,'🐢 Slow'],[2,'🐌 Slower']];
+/* listening speed: normal, slow (0.75), slower (0.6) or word by word (listening lines: their lwNN clip; anything else 0.6); the buttons toggle, one at a time, and stay set across steps */
+let slow=0;const SPEEDS=[[1,'🐢 Slow'],[2,'🐌 Slower'],[3,'🔤 Word by word']];
 const speedBtn=()=>SPEEDS.map(([k,l])=>`<button class="chip speed${slow===k?' on':''}" type="button" data-speed="${k}">${l}</button>`).join(' ');
 function bindSpeed(root){$$('[data-speed]',root).forEach(b=>b.onclick=()=>{const k=+b.dataset.speed;slow=slow===k?0:k;$$('[data-speed]').forEach(x=>x.classList.toggle('on',+x.dataset.speed===slow))})}
-const rate=()=>slow===2?.6:slow===1?.75:1;
+const rate=()=>slow>=2?.6:slow===1?.75:1;
 const icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',icoPause='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
 
 /* ---------- item runner ----------

@@ -280,6 +280,14 @@ def validate(m, mid):
     gate_check(m, mid)
 
 
+WORD_RATE = 125
+
+
+def wordwise(text):
+    """'Ik ga morgen.' -> 'Ik [[slnc 380]] ga [[slnc 380]] morgen.' (say's silence command between words)"""
+    return " [[slnc 380]] ".join(w.strip('"“”‘’') for w in text.split() if w.strip('"“”‘’'))
+
+
 def say(text, voice, rate, out, cache, force=False):
     key = hashlib.sha1(f"{voice}|{rate}|{text}".encode()).hexdigest()
     rel = os.path.relpath(out, ROOT)
@@ -329,6 +337,9 @@ def build(mid, cache, audio=True):
             order.append(who)
         l["au"] = A(f"l{k:02d}")
         jobs.append((plain(l["t"]), voices[who], L.get("rate", rate), l["au"]))
+        # word by word (Alex, 2026-12-18): the same line, slower, with a pause after every word; the app plays
+        # audio/<id>/lwNN.m4a in place of lNN.m4a when the "Word by word" speed is on
+        jobs.append((wordwise(plain(l["t"])), voices[who], WORD_RATE, A(f"lw{k:02d}")))
     for k, l in enumerate(m["speak"]["lines"]):
         if "l" in l:
             src_line = L["lines"][l["l"]]
