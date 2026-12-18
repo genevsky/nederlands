@@ -703,7 +703,7 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
       <p class="small mut">${open.length} verbs · <span class="vs new">${cnt('new')} new</span> · <span class="vs learning">${cnt('learning')} learning</span> · <span class="vs solid">${cnt('solid')} solid</span>${prio.size?` · ★ ${prio.size} from your mistakes come first`:''}${(n=>n?` · 📅 ${n} you asked to bring back today`:'')(open.filter(e=>{const r=S.vb[e.v];return r&&r.tm&&r.tm<=today()}).length)}</p>
       <div class="row vfilt">${[['all','All verbs'],['irr','Irregular only'],['miss','Ones I missed']].map(([k,l])=>`<button type="button" class="chip${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
       <p class="small mut">${drillNote()}</p>
-      <div class="btns"><button class="btn go" id="vgo" type="button"${P.length?'':' disabled'}>Sentences · ${Math.min(5,P.length)} verbs</button><button class="btn ghost" id="vq" type="button"${P.length?'':' disabled'}>Quick forms · ${Math.min(10,P.length)} verbs</button></div>
+      <div class="btns"><button class="btn go" id="vgo" type="button"${P.length?'':' disabled'}>Sentences · ${Math.min(5,P.length)} verbs</button><button class="btn ghost" id="vq" type="button"${P.length?'':' disabled'}>Quick forms · ${Math.min(5,P.length)} verbs</button></div>
       ${P.length?'':'<p class="small">No verbs in this list yet.</p>'}
       <div id="vrun"></div></div>
       <details class="card vmapc"${mapOpen?' open':''}><summary><h2>Verb map</h2><span class="small mut">${cnt('solid')}/${open.length} solid</span></summary><p class="small mut">Tap a verb to see its forms. <span class="vs new">new</span> <span class="vs learning">learning</span> <span class="vs solid">solid</span> <span class="vs lock">after a later session</span> · <span class="vx">✗</span> got wrong before</p><p class="small mut">★ linked to a mistake elsewhere on the site (your writing feedback, the daily review or a weak word card), so it comes up first in the drill.</p>
@@ -719,10 +719,10 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
   const saveRD=()=>{S.vb._rd={d:today(),ts:Date.now(),s:ser(RD[false]),q:ser(RD[true])};save()};
   {const sv=S.vb._rd,BY=new Map(L.map(e=>[e.v,e]));if(sv&&sv.d===today())[[false,sv.s],[true,sv.q]].forEach(([q,x])=>{if(!x)return;let list=x.list.map(v=>BY.get(v)).filter(Boolean);if(!list.length)return;
     /* a round saved with an older, larger size is cut to the current one (5 / 10 + repeats), keeping what's already done */
-    const N=(q?10:5)+Object.keys(x.rp||{}).length;if(list.length>N)list=list.slice(0,Math.max(N,Math.min(x.i,list.length)));
+    const N=5+Object.keys(x.rp||{}).length;if(list.length>N)list=list.slice(0,Math.max(N,Math.min(x.i,list.length)));
     RD[q]={quick:q,list,i:Math.min(x.i,list.length),res:x.res.filter(([v])=>BY.has(v)).map(([v,ok,r])=>[BY.get(v),ok,r]),e:(x.e&&BY.get(x.e))||null,card:!!x.card,rp:x.rp||{}}})}
-  const lbl=()=>{const P=pool();[[false,'#vgo'],[true,'#vq']].forEach(([q,id])=>{const b=$(id);if(!b)return;const o=RD[q];b.textContent=o?`${LBL[q]} · ${o.res.length}/${o.list.length} done`:`${LBL[q]} · ${Math.min(q?10:5,P.length)} verbs`;b.disabled=!o&&!P.length;const on=cur?cur.quick===q:!q;b.classList.toggle('go',on);b.classList.toggle('ghost',!on)})};
-  const start=quick=>{if(!RD[quick]){const list=vbPick(pool(),quick?10:5,prio);if(!list.length)return;RD[quick]={quick,list,i:0,res:[],e:null,card:false,rp:{}};saveRD()}
+  const lbl=()=>{const P=pool();[[false,'#vgo'],[true,'#vq']].forEach(([q,id])=>{const b=$(id);if(!b)return;const o=RD[q];b.textContent=o?`${LBL[q]} · ${o.res.length}/${o.list.length} done`:`${LBL[q]} · ${Math.min(5,P.length)} verbs`;b.disabled=!o&&!P.length;const on=cur?cur.quick===q:!q;b.classList.toggle('go',on);b.classList.toggle('ghost',!on)})};
+  const start=quick=>{if(!RD[quick]){const list=vbPick(pool(),5,prio);if(!list.length)return;RD[quick]={quick,list,i:0,res:[],e:null,card:false,rp:{}};saveRD()}
     cur=RD[quick];ticking=true;busyItem=true;lbl();$('#vrun').scrollIntoView({behavior:'smooth',block:'start'});cur.e?ask(cur.e):next()};
     const record=(e,allOk,quickMode)=>{const r=VBR(e.v),d=today();r.n++;r.d=d;r.ts=Date.now();if(r.tm&&r.tm<=d)delete r.tm;
       if(allOk){r.ok++;r.st++;r.mr=Math.max(0,r.mr-1);if(!quickMode)r.lv=Math.min(3,r.lv+1)}else{r.miss++;r.st=0;r.mr++;if(!quickMode)r.lv=Math.max(0,r.lv-1)}save()};

@@ -77,7 +77,7 @@ with sync_playwright() as p:
                     for x in byen[pg.inner_text("#vrun .q b")]:
                         seen.add(x["v"])  # its forms panel was shown here already
                     check("2/6 done" in pg.inner_text("#vgo"), f"{name}: sentences paused at 2/6: {pg.inner_text('#vgo')!r}")
-                    check("0/10 done" in pg.inner_text("#vq"), f"{name}: quick round counts: {pg.inner_text('#vq')!r}")
+                    check("0/5 done" in pg.inner_text("#vq"), f"{name}: quick round counts: {pg.inner_text('#vq')!r}")
                     pg.goto(URL + "#/")  # leave the drill and come back
                     pg.wait_for_selector("a[href='#/verbs']")
                     pg.goto(URL + "#/verbs")
