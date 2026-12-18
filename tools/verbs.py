@@ -141,6 +141,8 @@ def build(gate_forms=None):
             raise VerbError(f"{e['v']}: listed twice")
         seen.add(e["v"])
         F = forms(e)
+        # separable verbs show the particle in the past (Alex, 2026-12-18): maakte schoon, meldde zich aan
+        past = lambda f: f + (" zich" if e.get("refl") else "") + " " + e["sep"] if e.get("sep") else f
         if F["irr"] and not e.get("ps") and not e.get("pp"):
             raise VerbError(f"{e['v']}: irregular but no forms given")
         if gate_forms and e["src"] in ("l01", "l03") and F["ps"][0] not in gate_forms:  # (reden is left out of the gate list: it is also a noun)
@@ -155,7 +157,7 @@ def build(gate_forms=None):
         out.append({"v": e["v"], "en": e["en"], "inf": inf, "ps": F["ps"], "pp": F["pp"], "aux": e["aux"],
                     "sep": e.get("sep", ""), "refl": bool(e.get("refl")), "irr": F["irr"], "grp": e.get("grp", ""),
                     "src": e["src"], "fb": bool(e.get("fb")),
-                    "forms": f"{e['v']} – {F['ps'][0]}, {F['ps'][1]} – {aux} {F['pp']}", "sh": sh})
+                    "forms": f"{e['v']} – {past(F['ps'][0])}, {past(F['ps'][1])} – {aux} {F['pp']}", "sh": sh})
     return out
 
 

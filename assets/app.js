@@ -665,7 +665,9 @@ function vbPrio(L){const P=new Set(L.filter(e=>e.fb).map(e=>e.v)),tok=s=>nrm(s).
   const errA=Object.values(S.errs).filter(x=>!x.res||x.n>=2).map(x=>[].concat((x.it||{}).a||[]).join(' ')).join(' ');const ET=new Set(tok(errA));
   const W=new Set(Object.values(S.srs).filter(w=>(w.w||0)>0).map(w=>nrm(w.nl)));
   L.forEach(e=>{const F=[e.ps[0],e.ps[1],e.pp].map(nrm);if(F.some(f=>ET.has(f))||W.has(nrm(e.v))||F.some(f=>W.has(f)))P.add(e.v)});return P}
-function vbPick(L,n,prio){const d=today(),pool=L.slice(),out=[];
+function vbPick(L,n,prio){const d=today(),out=[];
+  /* verbs you asked to bring back (r.tm, a day) come first on or after that day */
+  const tmd=e=>{const r=S.vb[e.v];return r&&r.tm&&r.tm<=d};L.filter(tmd).sort((a,b)=>S.vb[a.v].tm-S.vb[b.v].tm).slice(0,n).forEach(e=>out.push(e));const pool=L.filter(e=>!out.includes(e));
   const wt=e=>{const r=S.vb[e.v];let w=1+(r&&r.n?0:2)+3*((r&&r.mr)||0)+(prio.has(e.v)?3:0)+(3-((r&&r.lv)||0));if(r&&r.d===d)w*=.15;return w};
   while(out.length<n&&pool.length){let x=Math.random()*pool.reduce((a,e)=>a+wt(e),0),k=0;for(;k<pool.length-1;k++){x-=wt(pool[k]);if(x<=0)break}out.push(pool.splice(k,1)[0])}return out}
 const VPP=[['ik','heb','ben','me'],['jij','hebt','bent','je'],['u','hebt','bent','u'],['hij','heeft','is','zich'],['zij (she)','heeft','is','zich'],['we','hebben','zijn','ons'],['jullie','hebben','zijn','je'],['zij (they)','hebben','zijn','zich']];
@@ -698,7 +700,7 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
   const draw=()=>{const P=pool();
     view.innerHTML=`<div class="card"><p class="eyebrow">Any time</p><h1>Werkwoorden</h1>
       <p>Every verb you've met so far: give the Dutch verb, then put a sentence in the <b>imperfectum</b> and the <b>perfectum</b>. Sentences get harder as a verb gets easier: inversion, questions, bijzinnen.</p>
-      <p class="small mut">${open.length} verbs · <span class="vs new">${cnt('new')} new</span> · <span class="vs learning">${cnt('learning')} learning</span> · <span class="vs solid">${cnt('solid')} solid</span>${prio.size?` · ★ ${prio.size} from your mistakes come first`:''}</p>
+      <p class="small mut">${open.length} verbs · <span class="vs new">${cnt('new')} new</span> · <span class="vs learning">${cnt('learning')} learning</span> · <span class="vs solid">${cnt('solid')} solid</span>${prio.size?` · ★ ${prio.size} from your mistakes come first`:''}${(n=>n?` · 📅 ${n} you asked to bring back today`:'')(open.filter(e=>{const r=S.vb[e.v];return r&&r.tm&&r.tm<=today()}).length)}</p>
       <div class="row vfilt">${[['all','All verbs'],['irr','Irregular only'],['miss','Ones I missed']].map(([k,l])=>`<button type="button" class="chip${filt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
       <p class="small mut">${drillNote()}</p>
       <div class="btns"><button class="btn go" id="vgo" type="button"${P.length?'':' disabled'}>Sentences · ${Math.min(5,P.length)} verbs</button><button class="btn ghost" id="vq" type="button"${P.length?'':' disabled'}>Quick forms · ${Math.min(10,P.length)} verbs</button></div>
@@ -722,7 +724,7 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
   const lbl=()=>{const P=pool();[[false,'#vgo'],[true,'#vq']].forEach(([q,id])=>{const b=$(id);if(!b)return;const o=RD[q];b.textContent=o?`${LBL[q]} · ${o.res.length}/${o.list.length} done`:`${LBL[q]} · ${Math.min(q?10:5,P.length)} verbs`;b.disabled=!o&&!P.length;const on=cur?cur.quick===q:!q;b.classList.toggle('go',on);b.classList.toggle('ghost',!on)})};
   const start=quick=>{if(!RD[quick]){const list=vbPick(pool(),quick?10:5,prio);if(!list.length)return;RD[quick]={quick,list,i:0,res:[],e:null,card:false,rp:{}};saveRD()}
     cur=RD[quick];ticking=true;busyItem=true;lbl();$('#vrun').scrollIntoView({behavior:'smooth',block:'start'});cur.e?ask(cur.e):next()};
-    const record=(e,allOk,quickMode)=>{const r=VBR(e.v),d=today();r.n++;r.d=d;r.ts=Date.now();
+    const record=(e,allOk,quickMode)=>{const r=VBR(e.v),d=today();r.n++;r.d=d;r.ts=Date.now();if(r.tm&&r.tm<=d)delete r.tm;
       if(allOk){r.ok++;r.st++;r.mr=Math.max(0,r.mr-1);if(!quickMode)r.lv=Math.min(3,r.lv+1)}else{r.miss++;r.st=0;r.mr++;if(!quickMode)r.lv=Math.max(0,r.lv-1)}save()};
     const answered=()=>{drillDay()};
     const next=()=>{const o=cur;if(o.i>=o.list.length)return end(o);const e=o.list[o.i++];o.e=e;o.card=vbFirst(e);saveRD();ask(e)};
@@ -746,10 +748,11 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
       const rep=o.rp[o.i-1],pi=rep&&rep.pr!=null?rep.pr:Math.floor(Math.random()*VPP.length),pr=VPP[pi];o.cx={pr:pi};const sub=pr[0].replace(/ \(.*/,''),hb=pr[0]==='u'?['hebt','heeft']:[pr[1]];
       const auxs=e.aux==='z'?[pr[2]]:e.aux==='h'?hb:hb.concat(pr[2]),ref=e.refl?[pr[3]+' ',''].concat(pr[0]==='u'?['zich ']:[]):[''];
       const pf=[].concat(...auxs.map(a=>ref.map(z=>bare(a+' '+z+e.pp))));
-      const F=[['Infinitive','',e.inf],['Imperfectum · ik / hij','',[e.ps[0]].concat(e.sep?[e.ps[0]+' '+e.sep]:[]).concat(e.refl?[e.ps[0]+' zich'+(e.sep?' '+e.sep:'')]:[])],
-        ['Imperfectum · wij','',[e.ps[1]].concat(e.sep?[e.ps[1]+' '+e.sep]:[]).concat(e.refl?[e.ps[1]+' zich'+(e.sep?' '+e.sep:'')]:[])],
+      /* separable verbs need the particle in the past (maakte schoon); reflexives may leave out zich (meldde zich aan / meldde aan) */
+      const imp=f=>e.sep?(e.refl?[f+' zich '+e.sep,f+' '+e.sep]:[f+' '+e.sep]):(e.refl?[f,f+' zich']:[f]);
+      const F=[['Infinitive','',e.inf],['Imperfectum · ik / hij','',imp(e.ps[0])],['Imperfectum · wij','',imp(e.ps[1])],
         [`Perfectum · ${pr[0]} …`,'',pf.concat(pf.map(x=>sub+' '+x))]];
-      box.innerHTML=head+`<div class="item"><div class="q"><p><b>${esc(e.en)}</b></p>${e.sep?'<p class="small mut">Separable: in the past the verb part alone is fine (<i>stond</i> or <i>stond op</i>).</p>':''}</div><div class="vq">${F.map((f,k)=>`<label class="vql"><span class="small mut">${f[0]}</span><input class="inp" data-k="${k}" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label>`).join('')}</div><div class="fb"></div></div>`;
+      box.innerHTML=head+`<div class="item"><div class="q"><p><b>${esc(e.en)}</b></p>${e.sep?'<p class="small mut">Separable: give the particle too in the past (<i>stond op</i>, <i>maakte schoon</i>).</p>':''}</div><div class="vq">${F.map((f,k)=>`<label class="vql"><span class="small mut">${f[0]}</span><input class="inp" data-k="${k}" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label>`).join('')}</div><div class="fb"></div></div>`;
       const ins=$$('.inp',box);if(matchMedia('(pointer:fine)').matches)setTimeout(()=>ins[0].focus(),50);
       ins.forEach((inp,k)=>inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(k<3&&!inp.disabled)ins[k+1].focus();else if(actFn)actFn()}}));
       const check=()=>{if(ins.some(x=>!x.value.trim())){ins.find(x=>!x.value.trim()).focus();return}answered();let all=true;
@@ -760,7 +763,10 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
     const againBtn=(o,e,el)=>{const cx=o.cx,b=document.createElement('button');b.type='button';b.className='chip vagain';let at=-1;
       const txt=()=>{b.textContent=at<0?'↻ Review again at the end of this round':'✓ Comes back at the end of this round · tap to undo';b.classList.toggle('on',at>=0);b.setAttribute('aria-pressed',at>=0)};txt();
       b.onclick=()=>{if(at<0){o.list.push(e);at=o.list.length-1;o.rp[at]=cx}else if(o.i<=at){o.list.splice(at,1);const N={};Object.entries(o.rp).forEach(([k,v])=>{k=+k;if(k!==at)N[k>at?k-1:k]=v});o.rp=N;at=-1}txt();lbl();saveRD()};
-      el.appendChild(b)};
+      const r=VBR(e.v),t=document.createElement('button');t.type='button';t.className='chip vagain vtm';
+      const ttxt=()=>{const on=r.tm===today()+1;t.textContent=on?'✓ Comes back tomorrow · tap to undo':'📅 Bring back tomorrow';t.classList.toggle('on',on);t.setAttribute('aria-pressed',on)};ttxt();
+      t.onclick=()=>{if(r.tm===today()+1)delete r.tm;else r.tm=today()+1;r.ts=Date.now();save();ttxt()};
+      const row=document.createElement('div');row.className='vagr';row.append(b,t);el.appendChild(row)};
     const end=o=>{RD[o.quick]=null;cur=null;saveRD();const other=RD[!o.quick],res=o.res,box=$('#vrun');busyItem=ticking=!!other;const base=res.filter(x=>!x[2]),reps=res.length-base.length,good=base.filter(x=>x[1]).length,bad=base.filter(x=>!x[1]);
       box.innerHTML=`<p class="good-t">✓ Round done: ${good}/${base.length} verbs fully right.</p>${reps?`<p class="small mut">Reviewed again: ${reps}. Repeats don't change how often a verb comes back.</p>`:''}${bad.length?'<p class="small">To look at again:</p><ul class="small">'+bad.map(([e])=>`<li>${esc(e.forms)}</li>`).join('')+'</ul>':''}${other?`<p class="small mut">Your ${LBL[!o.quick]} round is paused at ${other.res.length}/${other.list.length}. Tap it above to carry on.</p>`:''}`;
       lbl();setAct('Another round',()=>{draw();start(o.quick)},true)};

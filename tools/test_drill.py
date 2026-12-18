@@ -143,6 +143,10 @@ with sync_playwright() as p:
                     check("Goed" in fb, f"{name}: perfectum right ({e['v']})")
                 if k == 1:
                     check("Goed" in fb or "Almost" in fb, f"{name}: slip outside verb not counted: {fb[:60]!r}")
+                if k == 1:
+                    pg.click(".vtm")
+                    check("tomorrow" in pg.inner_text(".vtm") and state(pg)["vb"][e["v"]].get("tm") == D + 1, f"{name}: {e['v']} set to come back tomorrow")
+                    vt = e
                 if k == 0:
                     pg.click(".vagain")
                     check("Comes back" in pg.inner_text(".vagain"), f"{name}: marked to review again")
@@ -171,13 +175,21 @@ with sync_playwright() as p:
                 check(not moved and "_def" not in st["vb"], f"{name}: blocked → review stays due today")
             else:
                 check(moved and st["vb"]["_def"]["d"] == D, f"{name}: drill → due cards moved to next days {sorted(w['due']-D for w in st['srs'].values())}")
-            # ---- quick mode, one verb right, one wrong
+            # ---- quick mode, one verb right, one wrong; pretend "tomorrow" has come for the verb marked above
+            st1 = state(pg)
+            st1["vb"][vt["v"]]["tm"] = D
+            if st1["vb"].get("_rd"):
+                st1["vb"]["_rd"]["q"] = None  # the quick round opened during the switch test would otherwise resume
+            pg.evaluate("s => localStorage.setItem('nl:state', JSON.stringify(s))", st1)
+            pg.reload()
             pg.goto(URL + "#/")
             pg.wait_for_selector("a[href='#/verbs']")
             pg.goto(URL + "#/verbs")
             pg.wait_for_selector("#vq")
             pg.click("#vq")
             persons = set()
+            pg.wait_for_selector("#vrun .q b")
+            check(pg.inner_text("#vrun .q b") == vt["en"], f"{name}: verb marked for tomorrow comes first ({vt['v']})")
             for k in range(2):
                 pg.wait_for_selector("#vrun .kind")
                 en = pg.inner_text("#vrun .q b")
@@ -186,7 +198,8 @@ with sync_playwright() as p:
                 P = {"ik": ("heb", "ben", "me"), "jij": ("hebt", "bent", "je"), "u": ("hebt", "bent", "u"), "hij": ("heeft", "is", "zich"),
                      "zij (she)": ("heeft", "is", "zich"), "we": ("hebben", "zijn", "ons"), "jullie": ("hebben", "zijn", "je"), "zij (they)": ("hebben", "zijn", "zich")}[who]
                 aux, wrongaux = (P[1], P[0]) if e["aux"] == "z" else (P[0], P[1])
-                vals = [e["inf"][0], e["ps"][0], e["ps"][1], aux + (" " + P[2] + " " if e["refl"] else " ") + e["pp"]]
+                imp = lambda f: f + (" zich" if e["refl"] else "") + " " + e["sep"] if e["sep"] else f
+                vals = [e["inf"][0], imp(e["ps"][0]), imp(e["ps"][1]), aux + (" " + P[2] + " " if e["refl"] else " ") + e["pp"]]
                 if k == 1:
                     vals[3] = wrongaux + " " + e["pp"] if e["aux"] != "hz" else "x" + vals[3]
                 persons.add(who)
