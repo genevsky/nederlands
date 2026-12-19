@@ -1,0 +1,1324 @@
+{
+ "id": "m12",
+ "n": 12,
+ "lvl": "B1-",
+ "title": "Sport en bewegen",
+ "en": "Sport",
+ "flow": 2,
+ "goals": [
+  "Read a sports club's page for new members: training times, fees, trial lessons",
+  "Say why you do something with **om … te**: *Ik sport ==om== fit ==te blijven==.*",
+  "Call a club or office to ask for information",
+  "Write an email to sign yourself or your child up"
+ ],
+ "feedback": {
+  "for": [
+   "m11"
+  ],
+  "text": "Voor [[het nieuwjaar|WORD|het nieuwe jaar|*nieuwjaar* is only used in the greeting *Gelukkig nieuwjaar!* For *the new year* say **het nieuwe jaar** (or *volgend jaar*).]] [[hab|SP|heb|*ik* → **heb**, with an e.]] ik een [[goede|ADJ|goed|*het voornemen* with *een* → no -e: *een ==goed== voornemen* (Module 8).]] voornemen. [[ik wil|PUNCT|Ik wil|A new sentence starts with a capital letter.]] meer bewegen en hardlopen omdat ik [[voel me niet zo goed als vroeger|WO|me niet zo goed voel als vroeger|After **omdat** the verb goes to the end (Module 4). *me* stays right after *ik*: *omdat ik ==me== niet zo goed ==voel==*.]]. Ik ga drie keer per week hardlopen. Ik ga [[elke|ART|elk|*het uur* is a het-word, so **elk** (no -e): *elk uur*. *elke* is for de-words: *elke dag*.]] uur [[tidens|SP|tijdens|*during* = **tijdens**, with ij.]] [[werk|ART|het werk|*during work* = **tijdens het werk**: Dutch needs the article here.]] ook bewegen. [[Bij het kantoor|PREP|Op kantoor|*at the office* = **op kantoor**, without *het*.]] [[ga ik doen met|VERB|doe ik het samen met|*doen* needs an object: *doe ik ==het==*. The present is enough for a plan. *samen met* = together with.]] mijn collega. [[ik maak|PUNCT|Ik maak|A new sentence starts with a capital letter.]] me [[zorg|WORD|zorgen|*to worry* = **zich zorgen maken**, always with plural *zorgen* (Module 4).]] dat ik ouder [[worden|VERB|word|*ik* → **word** (no -en).]] en ik moet gezond blijven. Het [[gaat|WORD|is|*It's hard to …* = **Het is moeilijk om … te …**. *Het gaat moeilijk* means *it's going badly*.]] moeilijk  om het [[te volhouden|VERB|vol te houden|Separable verb: **te** goes between the parts, *vol ==te== houden*, like *mee te nemen* (Module 10). This is today's topic.]]. Dus [[moet ik het een gewoonte maken|WORD|moet het een gewoonte worden|*to make it a habit* doesn't work word for word. Say **het moet een gewoonte worden** (it must become a habit). The verb straight after *Dus* was right.]]. Hebben jullie wat tips om [[hoe best te het doen|WO|het goed te doen|In an **om**-clause everything else comes in the middle and **te + infinitive** at the very end: *om het goed ==te doen==*. *hoe* doesn't fit here.]]?",
+  "items": [
+   {
+    "you": "omdat ik voel me niet zo goed als vroeger",
+    "better": "omdat ik me niet zo goed voel als vroeger",
+    "why": "After **omdat** the conjugated verb goes to the **end** (Module 4). The reflexive pronoun stays right after the subject: *omdat ik ==me== … ==voel==*."
+   },
+   {
+    "you": "Het gaat moeilijk om het te volhouden.",
+    "better": "Het is moeilijk om het vol te houden.",
+    "why": "*It's hard to …* = **Het is moeilijk om … te**. With a separable verb *te* goes between the parts: *vol ==te== houden*. You'll practise this today."
+   },
+   {
+    "you": "Hebben jullie wat tips om hoe best te het doen?",
+    "better": "Hebben jullie tips om het goed te doen?",
+    "why": "**om** + the middle part + **te + infinitive** at the very end: *om het goed ==te doen==*."
+   },
+   {
+    "you": "een goede voornemen",
+    "better": "een goed voornemen",
+    "why": "*het voornemen* + *een* → no -e (Module 8)."
+   },
+   {
+    "you": "Bij het kantoor ga ik doen met mijn collega.",
+    "better": "Op kantoor doe ik het samen met mijn collega.",
+    "why": "*at the office* = **op kantoor**; *doen* needs an object: *doe ik ==het==*."
+   }
+  ],
+  "note": "Your post covers all four points and is easy to follow, and you used *Dus* well: *Dus ==moet ik==…* has the verb straight after it. You also used *ik maak me zorg(en)* and a modal plus infinitive correctly. Level: solid A2+, on the way to B1−. Focus for this week: in a bijzin with *omdat* or *dat* the verb goes **last**, also with reflexive verbs (*omdat ik me niet goed voel*). And today's topic, *om … te*, will fix your last sentence."
+ },
+ "personal": [
+  {
+   "t": "type",
+   "q": "Combine with **omdat**:\n\n*Ik blijf vandaag thuis. Ik voel me niet lekker.*",
+   "a": [
+    "Ik blijf vandaag thuis, omdat ik me niet lekker voel.",
+    "Ik blijf vandaag thuis omdat ik me niet lekker voel.",
+    "Vandaag blijf ik thuis, omdat ik me niet lekker voel.",
+    "Vandaag blijf ik thuis omdat ik me niet lekker voel."
+   ],
+   "x": "After *omdat* the verb goes last; *me* stays right after *ik*: *omdat ik ==me== niet lekker ==voel==*."
+  },
+  {
+   "t": "type",
+   "q": "**Vroeger _____ de kinderen elke dag naar de sportclub.** (fietsen, past)",
+   "a": [
+    "fietsten"
+   ],
+   "x": "*fiets* ends in s ('t kofschip) → **-te**, plural **-ten**: ==fietsten==."
+  },
+  {
+   "t": "type",
+   "q": "**Ik heb een _____ idee.** *goed*",
+   "a": [
+    "goed"
+   ],
+   "x": "*het idee* with *een* → no -e: *een ==goed== idee* (Module 8)."
+  },
+  {
+   "t": "type",
+   "q": "Translate with **hoeven**: *You don't have to pick me up.* (use *je*)",
+   "a": [
+    "Je hoeft me niet op te halen.",
+    "Je hoeft mij niet op te halen.",
+    "Jij hoeft me niet op te halen.",
+    "Jij hoeft mij niet op te halen."
+   ],
+   "x": "*hoeven … te*, and a separable verb splits around *te*: *op ==te== halen* (Module 10)."
+  }
+ ],
+ "words": [
+  {
+   "nl": "de vereniging",
+   "en": "club, association",
+   "ex": "Onze vereniging zoekt nieuwe leden.",
+   "cz": "vereniging",
+   "more": [
+    [
+     "Ik ben lid van een vereniging in mijn buurt.",
+     "vereniging",
+     ""
+    ],
+    [
+     "In ons dorp zijn veel verenigingen.",
+     "verenigingen",
+     "plural"
+    ],
+    [
+     "De vereniging bestaat al honderd jaar.",
+     "vereniging",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "de contributie",
+   "en": "membership fee",
+   "ex": "De contributie is 180 euro per jaar.",
+   "cz": "contributie",
+   "more": [
+    [
+     "Heb je de contributie al betaald?",
+     "contributie",
+     ""
+    ],
+    [
+     "De contributie voor kinderen is lager.",
+     "contributie",
+     ""
+    ],
+    [
+     "Wanneer moet ik de contributie betalen?",
+     "contributie",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "zich inschrijven",
+   "en": "to register, enrol",
+   "ex": "Je kunt je online inschrijven voor de zwemles.",
+   "cz": "inschrijven",
+   "form": "-",
+   "more": [
+    [
+     "Ik heb me ingeschreven voor een cursus.",
+     "ingeschreven",
+     "participle"
+    ],
+    [
+     "Mijn zoon wil zich inschrijven bij de voetbalclub.",
+     "inschrijven",
+     "infinitive"
+    ],
+    [
+     "Ze zegt dat ze zich morgen inschrijft.",
+     "inschrijft",
+     "present"
+    ]
+   ]
+  },
+  {
+   "nl": "de proefles",
+   "en": "trial lesson",
+   "ex": "De eerste proefles is gratis.",
+   "cz": "proefles",
+   "more": [
+    [
+     "Mijn dochter heeft twee proeflessen gedaan.",
+     "proeflessen",
+     "plural"
+    ],
+    [
+     "Kan ik eerst een proefles doen?",
+     "proefles",
+     ""
+    ],
+    [
+     "Na de proefles wist hij het zeker: hij wil lid worden.",
+     "proefles",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "de training",
+   "en": "practice session (sport)",
+   "ex": "De training begint om vier uur.",
+   "cz": "training",
+   "more": [
+    [
+     "Na de training ben ik altijd moe.",
+     "training",
+     ""
+    ],
+    [
+     "Ze heeft twee trainingen per week.",
+     "trainingen",
+     "plural"
+    ],
+    [
+     "Kom je morgen naar de training?",
+     "training",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "trainen",
+   "en": "to train, practise",
+   "ex": "Het team traint op woensdag.",
+   "cz": "traint",
+   "form": "present",
+   "more": [
+    [
+     "Ik heb gisteren twee uur getraind.",
+     "getraind",
+     "participle"
+    ],
+    [
+     "Vroeger trainde mijn vader elke dag.",
+     "trainde",
+     "past"
+    ],
+    [
+     "We moeten harder trainen.",
+     "trainen",
+     "infinitive"
+    ]
+   ]
+  },
+  {
+   "nl": "de trainer",
+   "en": "coach",
+   "ex": "De trainer geeft de kinderen tips.",
+   "cz": "trainer",
+   "more": [
+    [
+     "Mijn man is trainer van een jeugdteam.",
+     "trainer",
+     ""
+    ],
+    [
+     "De trainers zijn allemaal vrijwilligers.",
+     "trainers",
+     "plural"
+    ],
+    [
+     "Vraag het even aan de trainer.",
+     "trainer",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "de wedstrijd",
+   "en": "match, competition",
+   "ex": "Zaterdag speelt mijn zoon een belangrijke wedstrijd.",
+   "cz": "wedstrijd",
+   "more": [
+    [
+     "Wie heeft de wedstrijd gewonnen?",
+     "wedstrijd",
+     ""
+    ],
+    [
+     "Ze spelen elk weekend twee wedstrijden.",
+     "wedstrijden",
+     "plural"
+    ],
+    [
+     "We gaan naar de wedstrijd kijken.",
+     "wedstrijd",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "winnen",
+   "en": "to win",
+   "ex": "Ik hoop dat we vandaag winnen.",
+   "cz": "winnen",
+   "more": [
+    [
+     "Ons team heeft gisteren gewonnen.",
+     "gewonnen",
+     "participle"
+    ],
+    [
+     "Mijn zus wint altijd met spelletjes.",
+     "wint",
+     "present"
+    ],
+    [
+     "Het is niet belangrijk om te winnen.",
+     "winnen",
+     "infinitive"
+    ]
+   ]
+  },
+  {
+   "nl": "het team",
+   "en": "side, group of players",
+   "ex": "Ze speelt in het team van haar school.",
+   "cz": "team",
+   "more": [
+    [
+     "Ons team heeft een nieuwe trainer.",
+     "team",
+     ""
+    ],
+    [
+     "De club heeft tien teams.",
+     "teams",
+     "plural"
+    ],
+    [
+     "Hij wil graag in een team spelen.",
+     "team",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "de kleedkamer",
+   "en": "changing room",
+   "ex": "De kleedkamers zijn naast het veld.",
+   "cz": "kleedkamers",
+   "form": "plural",
+   "more": [
+    [
+     "Mijn tas staat nog in de kleedkamer.",
+     "kleedkamer",
+     ""
+    ],
+    [
+     "Na de training douchen we in de kleedkamer.",
+     "kleedkamer",
+     ""
+    ],
+    [
+     "Welke kleedkamer is van ons team?",
+     "kleedkamer",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "de conditie",
+   "en": "fitness, stamina",
+   "ex": "Door het hardlopen is mijn conditie veel beter.",
+   "cz": "conditie",
+   "more": [
+    [
+     "Ik heb een slechte conditie.",
+     "conditie",
+     ""
+    ],
+    [
+     "Fietsen is goed voor je conditie.",
+     "conditie",
+     ""
+    ],
+    [
+     "Mijn conditie is niet meer zo goed als vroeger.",
+     "conditie",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "opwarmen",
+   "en": "to warm up",
+   "ex": "Voor de wedstrijd moet je goed opwarmen.",
+   "cz": "opwarmen",
+   "more": [
+    [
+     "Heb je al opgewarmd?",
+     "opgewarmd",
+     "participle"
+    ],
+    [
+     "De trainer zegt dat we tien minuten opwarmen.",
+     "opwarmen",
+     "present"
+    ],
+    [
+     "Vergeet niet om eerst op te warmen.",
+     "op te warmen",
+     "te + infinitive"
+    ]
+   ]
+  },
+  {
+   "nl": "de blessure",
+   "en": "injury (sport)",
+   "ex": "Ze kan niet spelen, want ze heeft een blessure.",
+   "cz": "blessure",
+   "more": [
+    [
+     "Na zijn blessure moest hij drie maanden rusten.",
+     "blessure",
+     ""
+    ],
+    [
+     "Opwarmen helpt tegen blessures.",
+     "blessures",
+     "plural"
+    ],
+    [
+     "Heb je nog last van je blessure?",
+     "blessure",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "het zwembad",
+   "en": "swimming pool",
+   "ex": "Op zaterdag gaan we naar het zwembad.",
+   "cz": "zwembad",
+   "more": [
+    [
+     "Het zwembad is op maandag dicht.",
+     "zwembad",
+     ""
+    ],
+    [
+     "Het nieuwe zwembad ligt naast de school.",
+     "zwembad",
+     ""
+    ],
+    [
+     "In het zwembad is het altijd warm.",
+     "zwembad",
+     ""
+    ]
+   ]
+  }
+ ],
+ "preps": [
+  {
+   "nl": "meedoen aan",
+   "en": "to take part in",
+   "ex": "Mijn zoon doet mee aan een zwemwedstrijd.",
+   "cz": "aan",
+   "more": [
+    [
+     "Wil jij ook meedoen aan de training?",
+     "aan",
+     ""
+    ],
+    [
+     "Veel kinderen doen mee aan de sportdag.",
+     "aan",
+     ""
+    ],
+    [
+     "Ik heb nog nooit aan een wedstrijd meegedaan.",
+     "aan",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "lid zijn van",
+   "en": "to be a member of",
+   "ex": "Ik ben lid van een tennisclub.",
+   "cz": "van",
+   "more": [
+    [
+     "Is je dochter lid van een vereniging?",
+     "van",
+     ""
+    ],
+    [
+     "We zijn al tien jaar lid van de bibliotheek.",
+     "van",
+     ""
+    ],
+    [
+     "Hij is lid van het schoolteam.",
+     "van",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "goed zijn in",
+   "en": "to be good at",
+   "ex": "Mijn dochter is goed in zwemmen.",
+   "cz": "in",
+   "more": [
+    [
+     "Ik ben niet zo goed in sport.",
+     "in",
+     ""
+    ],
+    [
+     "Hij is erg goed in voetbal.",
+     "in",
+     ""
+    ],
+    [
+     "Ben je goed in wiskunde?",
+     "in",
+     ""
+    ]
+   ]
+  },
+  {
+   "nl": "zich voorbereiden op",
+   "en": "to prepare for",
+   "ex": "Het team bereidt zich voor op de finale.",
+   "cz": "op",
+   "more": [
+    [
+     "Hoe bereid jij je voor op een wedstrijd?",
+     "op",
+     ""
+    ],
+    [
+     "Ik bereid me goed voor op de toets.",
+     "op",
+     ""
+    ],
+    [
+     "We moeten ons voorbereiden op de wedstrijd van zaterdag.",
+     "op",
+     ""
+    ]
+   ]
+  }
+ ],
+ "read": {
+  "type": "Website van een sportclub",
+  "title": "Sportvereniging De Linde: word ook lid!",
+  "intro": "The 'new members' page of a local sports club. Read it once for the main idea, then answer the questions.",
+  "text": "Wil je meer bewegen, nieuwe mensen leren kennen of gewoon lekker sporten? Bij Sportvereniging De Linde kan het allemaal. Onze vereniging heeft ruim 600 leden, van zes tot tachtig jaar. Je kunt bij ons hockeyen, volleyballen en zwemmen. Het zwembad ligt naast het sportpark.\n\n{Twijfel|are unsure} je nog? Dan kun je drie gratis proeflessen doen. Zo kun je kijken of de sport en het team bij je passen. Om een proefles te plannen, stuur je een mail naar het {secretariaat|club office}.\n\nOm lid te worden, schrijf je je in via onze website. De contributie betaal je één keer per jaar: €180 voor jeugdleden en €240 voor volwassenen. Heb je twee kinderen bij de club? Dan krijg je voor het tweede kind korting.\n\nDe jeugd traint op woensdagmiddag, de volwassenen op dinsdag- of donderdagavond. In het weekend spelen de teams hun wedstrijden. Onze trainers beginnen elke training met een warming-up. Dat is belangrijk om blessures te {voorkomen|prevent}.\n\nKan jouw kind een keer niet komen? Zeg de training dan op tijd af bij de trainer, via de app van de club. Haal je kind na de training ook op tijd op, want de trainers hebben daarna vaak nog een vergadering of hun eigen wedstrijd. Alle trainers bij De Linde zijn {vrijwilligers|volunteers}.\n\nMaak je je zorgen omdat je kind nog nooit in een team heeft gespeeld? Dat is geen probleem. Veel kinderen beginnen bij ons zonder {ervaring|experience}. Ze komen om te leren, en vooral om plezier te maken.\n\nNa de wedstrijden is het altijd gezellig in ons clubhuis. Heb je een paar uur per maand over? Dan zoeken we jou om bij de bar te helpen of om kinderen naar {uitwedstrijden|away matches} te rijden.",
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Voor wie is deze tekst vooral geschreven?",
+    "o": [
+     "Voor mensen die misschien lid willen worden",
+     "Voor de trainers van de club",
+     "Voor mensen die het zwembad willen huren",
+     "Voor de leden van een andere club"
+    ],
+    "a": 0,
+    "ctx": "Wil je meer bewegen, nieuwe mensen leren kennen of gewoon lekker sporten?"
+   },
+   {
+    "t": "tf",
+    "q": "Je moet voor een proefles betalen.",
+    "a": false,
+    "ctx": "Dan kun je drie gratis proeflessen doen."
+   },
+   {
+    "t": "type",
+    "q": "Hoeveel contributie betaalt een volwassene per jaar?",
+    "a": [
+     "€240",
+     "240",
+     "240 euro",
+     "€ 240",
+     "€240,-",
+     "240 euro per jaar",
+     "€240 per jaar",
+     "tweehonderdveertig euro"
+    ],
+    "ctx": "De contributie betaal je één keer per jaar: €180 voor jeugdleden en €240 voor volwassenen."
+   },
+   {
+    "t": "mc",
+    "q": "Waarom begint elke training met een warming-up?",
+    "o": [
+     "Om blessures te voorkomen",
+     "Omdat de kinderen vaak te laat komen",
+     "Om de kleedkamers schoon te houden",
+     "Omdat de trainers dat leuk vinden"
+    ],
+    "a": 0,
+    "ctx": "Onze trainers beginnen elke training met een warming-up."
+   },
+   {
+    "t": "mc",
+    "q": "Waarom moeten ouders hun kind op tijd ophalen?",
+    "o": [
+     "De trainers hebben daarna vaak nog iets anders.",
+     "Het clubhuis gaat na de training dicht.",
+     "De kinderen moeten op tijd eten.",
+     "Het is anders te donker op het sportpark."
+    ],
+    "a": 0,
+    "ctx": "Haal je kind na de training ook op tijd op, want de trainers hebben daarna vaak nog een vergadering of hun eigen wedstrijd."
+   },
+   {
+    "t": "tf",
+    "q": "Een gezin met twee kinderen bij De Linde betaalt minder dan 2 × €180.",
+    "a": true,
+    "ctx": "Dan krijg je voor het tweede kind korting."
+   }
+  ]
+ },
+ "listen": {
+  "type": "Phone call",
+  "title": "Een proefles voor mijn dochter",
+  "intro": "Sanne calls the hockey club about her daughter. Listen for: how old the girl is, when the training is, and what she must bring.",
+  "voices": {
+   "Joost": "Xander (Enhanced)",
+   "Sanne": "Claire (Enhanced)"
+  },
+  "lines": [
+   {
+    "who": "Joost",
+    "t": "Met Joost van hockeyclub De Linde, goedemiddag."
+   },
+   {
+    "who": "Sanne",
+    "t": "Goedemiddag, met Sanne. Mijn dochter wil graag gaan hockeyen."
+   },
+   {
+    "who": "Joost",
+    "t": "Wat leuk! Hoe oud is ze, en heeft ze al eens hockey gespeeld?"
+   },
+   {
+    "who": "Sanne",
+    "t": "Ze is twaalf. Ze heeft nog nooit in een team gespeeld."
+   },
+   {
+    "who": "Joost",
+    "t": "Dat is geen probleem. Ze kan eerst drie proeflessen doen."
+   },
+   {
+    "who": "Sanne",
+    "t": "Mooi. Wanneer zijn de trainingen voor haar leeftijd?"
+   },
+   {
+    "who": "Joost",
+    "t": "Op woensdag van vier tot half zes, op het veld achter het zwembad."
+   },
+   {
+    "who": "Sanne",
+    "t": "Moet ze iets meenemen om mee te doen?"
+   },
+   {
+    "who": "Joost",
+    "t": "Een stick kan ze bij ons lenen. Ze heeft alleen sportschoenen en een fles water nodig."
+   },
+   {
+    "who": "Sanne",
+    "t": "En als ze lid wil worden, hoe gaat dat?"
+   },
+   {
+    "who": "Joost",
+    "t": "Dan schrijft u haar in via onze website. Dat kan na de proeflessen."
+   },
+   {
+    "who": "Sanne",
+    "t": "Kan ze volgende week al komen?"
+   },
+   {
+    "who": "Joost",
+    "t": "Ja hoor. Kom wel een kwartier eerder, om de trainer te leren kennen."
+   },
+   {
+    "who": "Sanne",
+    "t": "Prima. Dan zien we u woensdag. Bedankt!"
+   }
+  ],
+  "qs": [
+   {
+    "t": "mc",
+    "q": "Waarom belt Sanne?",
+    "o": [
+     "Haar dochter wil gaan hockeyen.",
+     "Haar dochter heeft een blessure.",
+     "Ze wil zelf lid worden.",
+     "Ze wil een training afzeggen."
+    ],
+    "a": 0,
+    "l": [
+     1
+    ]
+   },
+   {
+    "t": "tf",
+    "q": "De dochter van Sanne heeft al eens in een team gespeeld.",
+    "a": false,
+    "l": [
+     3
+    ]
+   },
+   {
+    "t": "type",
+    "q": "Op welke dag zijn de trainingen?",
+    "a": [
+     "woensdag",
+     "op woensdag",
+     "woensdagmiddag",
+     "op woensdagmiddag",
+     "'s woensdags",
+     "woensdag van vier tot half zes"
+    ],
+    "l": [
+     6
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Wat moet de dochter zelf meenemen?",
+    "o": [
+     "Sportschoenen en een fles water",
+     "Een stick",
+     "Een stick en sportschoenen",
+     "Niets"
+    ],
+    "a": 0,
+    "l": [
+     8
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Waarom moet ze een kwartier eerder komen?",
+    "o": [
+     "Om de trainer te leren kennen",
+     "Om zich in te schrijven",
+     "Om een stick te kopen",
+     "Om de contributie te betalen"
+    ],
+    "a": 0,
+    "l": [
+     12
+    ]
+   }
+  ],
+  "dict": [
+   5,
+   7,
+   11
+  ]
+ },
+ "gram": {
+  "title": "Om … te + infinitief",
+  "explain": "**om … te** + infinitive = *(in order) to*. It says **why** you do something:\n\n*Ik ga naar de sportschool ==om== fit ==te blijven==.* (I go to the gym to stay fit.)\n\n**Word order:** *om* first, then everything else, and **te + infinitive at the very end**:\n\n| main clause | om | middle | te + infinitive |\n|---|---|---|---|\n| Ik ga naar de club | om | met mijn dochter | ==te trainen==. |\n| Ze sport | om | vijf kilo | ==af te vallen==. |\n| Ik bel de trainer | om | de training | ==af te zeggen==. |\n\nThe *om*-part has **no subject** and no conjugated verb: the subject is the same as in the main clause.\n\n**Separable verbs:** *te* goes **between** the parts, as three words: *afvallen → ==af te vallen==*, *meedoen → ==mee te doen==*, *ophalen → ==op te halen==*. You saw this with *hoeven* in Module 10: *Je hoeft niets ==mee te nemen==.*\n\n**Reflexive verbs:** the pronoun comes right after *om* and matches the subject: *Ik bel ==om me== aan te melden.* *We gaan vroeg naar bed ==om ons== niet te verslapen.*\n\n**These phrases are also followed by om … te:**\n- *Het is leuk / moeilijk / gezond / belangrijk ==om== … ==te== …*: *Het is gezond om veel te bewegen.*\n- *Ik heb geen tijd ==om== … ==te== …* and *Ik heb zin ==om== … ==te== …*\n- *een tip / een idee ==om== … ==te== …*\n\n**Traps**\n- After a modal there is **no te**: *Ik wil sporten*, not *Ik wil te sporten*.\n- No subject after *om*: not *om ik fit te blijven*. With a subject, use **omdat** (verb last): *…==omdat== ik fit wil ==blijven==*.\n- English *for* doesn't work here: not *Ik train voor fit te worden*, but *Ik train ==om== fit ==te worden==*.\n- *te* always stands right before the infinitive, at the end: not *om te het doen*, but *om het ==te doen==*.",
+  "check": [
+   {
+    "t": "mc",
+    "q": "**Ik ga naar de sportschool _____ fit te blijven.**",
+    "o": [
+     "om",
+     "voor",
+     "omdat"
+    ],
+    "a": 0,
+    "keep": true,
+    "x": "*in order to* = **om … te**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "**We fietsen naar ons werk _____ meer te bewegen.**",
+      "o": [
+       "om",
+       "voor",
+       "omdat"
+      ],
+      "a": 0,
+      "keep": true,
+      "x": "*in order to* = **om … te**."
+     }
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "**Ik bel de trainer om de training _____.**",
+    "o": [
+     "af te zeggen",
+     "te afzeggen",
+     "afzeggen"
+    ],
+    "a": 0,
+    "x": "Separable: *te* goes between the parts: *af ==te== zeggen*.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "**Ik ga vroeg weg om mijn dochter _____.**",
+      "o": [
+       "op te halen",
+       "te ophalen",
+       "ophalen"
+      ],
+      "a": 0,
+      "x": "Separable: *te* goes between the parts: *op ==te== halen*."
+     }
+    ]
+   },
+   {
+    "t": "tf",
+    "q": "This is correct: *Ik wil vanavond te sporten.*",
+    "a": false,
+    "x": "After a modal there is no *te*: ==Ik wil vanavond sporten.==",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "This is correct: *Mijn zoon moet vandaag te trainen.*",
+      "a": false,
+      "x": "After a modal there is no *te*: ==Mijn zoon moet vandaag trainen.=="
+     }
+    ]
+   }
+  ],
+  "items": [
+   {
+    "t": "mc",
+    "q": "Mijn dochter traint elke week _____.",
+    "o": [
+     "om beter te worden",
+     "om te beter worden",
+     "om beter worden"
+    ],
+    "a": 0,
+    "x": "*te* + infinitive at the very end: *om beter ==te worden==*.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Ze gaan naar het zwembad _____.",
+      "o": [
+       "om te zwemmen",
+       "om zwemmen",
+       "te om zwemmen"
+      ],
+      "a": 0,
+      "x": "**om** + **te** + infinitive: *om ==te zwemmen==*."
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "**Ik sport om gezond _____.** (blijven, te + infinitive)",
+    "a": [
+     "te blijven"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**We gaan naar de club om samen _____.** (trainen, te + infinitive)",
+      "a": [
+       "te trainen"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "**Hij gaat naar de sportschool om vijf kilo _____.** (afvallen, te + infinitive)",
+    "a": [
+     "af te vallen"
+    ],
+    "x": "Separable: *af ==te== vallen*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Ik bel de club om de les _____.** (afzeggen, te + infinitive)",
+      "a": [
+       "af te zeggen"
+      ],
+      "x": "Separable: *af ==te== zeggen*."
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "**Ik ga naar de website om _____ in te schrijven.**",
+    "a": [
+     "me",
+     "mij"
+    ],
+    "x": "*ik* → **me**, right after *om*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**We gaan vroeg naar bed om _____ niet te verslapen.**",
+      "a": [
+       "ons"
+      ],
+      "x": "*we* → **ons**, right after *om*."
+     }
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Which sentence is correct?",
+    "o": [
+     "Ik heb geen tijd om te koken.",
+     "Ik heb geen tijd voor te koken.",
+     "Ik heb geen tijd om koken."
+    ],
+    "a": 0,
+    "x": "*geen tijd ==om== … ==te==*.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Which sentence is correct?",
+      "o": [
+       "Het is gezond om veel te bewegen.",
+       "Het is gezond voor veel te bewegen.",
+       "Het is gezond om veel bewegen."
+      ],
+      "a": 0,
+      "x": "*Het is gezond ==om== … ==te== …*."
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "Make one sentence with **om … te**:\n\n*Ik ga naar de club. Ik wil nieuwe mensen ontmoeten.*",
+    "a": [
+     "Ik ga naar de club om nieuwe mensen te ontmoeten.",
+     "Ik ga naar de club, om nieuwe mensen te ontmoeten."
+    ],
+    "x": "*wil* disappears; *te* + infinitive at the end.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Make one sentence with **om … te**:\n\n*Mijn zoon werkt in de supermarkt. Hij wil een nieuwe fiets kopen.*",
+      "a": [
+       "Mijn zoon werkt in de supermarkt om een nieuwe fiets te kopen.",
+       "Mijn zoon werkt in de supermarkt, om een nieuwe fiets te kopen."
+      ],
+      "x": "*wil* disappears; *te* + infinitive at the end."
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "**Het is niet makkelijk om elke week _____.** (hardlopen, te + infinitive)",
+    "a": [
+     "hard te lopen"
+    ],
+    "x": "Separable: *hard ==te== lopen*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Is het moeilijk om je voornemen _____?** (volhouden, te + infinitive)",
+      "a": [
+       "vol te houden"
+      ],
+      "x": "Separable: *vol ==te== houden*."
+     }
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "Ik train elke dag, _____ ik de wedstrijd wil winnen.",
+    "o": [
+     "omdat",
+     "om"
+    ],
+    "a": 0,
+    "keep": true,
+    "x": "A subject and a verb follow (*ik … wil*) → **omdat**. *om* has no subject.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Ik train elke dag _____ de wedstrijd te winnen.",
+      "o": [
+       "om",
+       "omdat"
+      ],
+      "a": 0,
+      "keep": true,
+      "x": "No subject, *te* + infinitive → **om**."
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "Make one sentence with **om … te**:\n\n*Ik bel de trainer. Ik wil mijn dochter aanmelden.*",
+    "a": [
+     "Ik bel de trainer om mijn dochter aan te melden.",
+     "Ik bel de trainer, om mijn dochter aan te melden."
+    ],
+    "x": "Separable: *aan ==te== melden*, at the end.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Make one sentence with **om … te**:\n\n*We gaan vroeg weg. We willen de kinderen ophalen.*",
+      "a": [
+       "We gaan vroeg weg om de kinderen op te halen.",
+       "Wij gaan vroeg weg om de kinderen op te halen.",
+       "We gaan vroeg weg, om de kinderen op te halen."
+      ],
+      "x": "Separable: *op ==te== halen*, at the end."
+     }
+    ]
+   },
+   {
+    "t": "order",
+    "q": "*We're going to the club to watch the match.*",
+    "a": [
+     "We gaan naar de club om naar de wedstrijd te kijken."
+    ],
+    "x": "*kijken ==naar==*; *te kijken* at the very end.",
+    "vars": [
+     {
+      "t": "order",
+      "q": "*I'm calling the coach to cancel the training.*",
+      "a": [
+       "Ik bel de trainer om de training af te zeggen."
+      ],
+      "x": "Separable: *af ==te== zeggen*, at the very end."
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "Translate: *It's fun to play in a team.*",
+    "a": [
+     "Het is leuk om in een team te spelen.",
+     "Het is leuk om in een team te sporten."
+    ],
+    "x": "*Het is leuk ==om== … ==te== spelen*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Translate: *I don't have time to cook tonight.*",
+      "a": [
+       "Ik heb vanavond geen tijd om te koken.",
+       "Vanavond heb ik geen tijd om te koken.",
+       "Ik heb geen tijd om vanavond te koken."
+      ],
+      "x": "*geen tijd ==om te== koken*."
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "Translate: *Tomorrow I'm calling the club to sign up.* (use *zich aanmelden*)",
+    "a": [
+     "Morgen bel ik de club om me aan te melden.",
+     "Ik bel morgen de club om me aan te melden.",
+     "Ik bel de club morgen om me aan te melden.",
+     "Morgen bel ik de club om mij aan te melden.",
+     "Morgen bel ik de club, om me aan te melden."
+    ],
+    "x": "*Morgen ==bel ik==* (inversion), then *om ==me== aan te melden*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Translate: *We hurry to be on time.* (use *zich haasten*)",
+      "a": [
+       "We haasten ons om op tijd te zijn.",
+       "Wij haasten ons om op tijd te zijn.",
+       "We haasten ons om op tijd te komen.",
+       "Wij haasten ons om op tijd te komen."
+      ],
+      "x": "*We haasten ==ons==*, then *om op tijd ==te zijn==*."
+     }
+    ]
+   }
+  ],
+  "review": [
+   {
+    "t": "type",
+    "q": "**Ik ga naar de bakker om brood _____.** (kopen, te + infinitive)",
+    "a": [
+     "te kopen"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Ze gaat naar de bibliotheek om een boek _____.** (lenen, te + infinitive)",
+      "a": [
+       "te lenen"
+      ]
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "**Ik ga vroeg naar huis om de kinderen _____.** (ophalen, te + infinitive)",
+    "a": [
+     "op te halen"
+    ],
+    "x": "Separable: *op ==te== halen*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Hij belt de dokter om zijn afspraak _____.** (verzetten, te + infinitive)",
+      "a": [
+       "te verzetten"
+      ],
+      "x": "*verzetten* is not separable: *==te verzetten==*."
+     }
+    ]
+   },
+   {
+    "t": "tf",
+    "q": "This is correct: *Het is gezond om te fietsen.*",
+    "a": true,
+    "vars": [
+     {
+      "t": "tf",
+      "q": "This is correct: *Ik heb geen zin om te koken.*",
+      "a": true
+     }
+    ]
+   },
+   {
+    "t": "tf",
+    "q": "This is correct: *Ik ga naar de club om ik nieuwe vrienden te maken.*",
+    "a": false,
+    "x": "No subject after *om*: ==Ik ga naar de club om nieuwe vrienden te maken.==",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "This is correct: *Mijn zoon wil morgen te zwemmen.*",
+      "a": false,
+      "x": "After a modal there is no *te*: ==Mijn zoon wil morgen zwemmen.=="
+     }
+    ]
+   },
+   {
+    "t": "type",
+    "q": "Make one sentence with **om … te**:\n\n*Ze gaat naar de sportschool. Ze wil zich ontspannen.*",
+    "a": [
+     "Ze gaat naar de sportschool om zich te ontspannen.",
+     "Zij gaat naar de sportschool om zich te ontspannen.",
+     "Ze gaat naar de sportschool, om zich te ontspannen."
+    ],
+    "x": "*ze* → **zich**, right after *om*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Make one sentence with **om … te**:\n\n*Ik sta vroeg op. Ik wil me niet haasten.*",
+      "a": [
+       "Ik sta vroeg op om me niet te haasten.",
+       "Ik sta vroeg op, om me niet te haasten.",
+       "Ik sta vroeg op om mij niet te haasten."
+      ],
+      "x": "*ik* → **me**, right after *om*."
+     }
+    ]
+   },
+   {
+    "t": "order",
+    "q": "*Is it difficult to learn Dutch?*",
+    "a": [
+     "Is het moeilijk om Nederlands te leren?"
+    ],
+    "vars": [
+     {
+      "t": "order",
+      "q": "*It's important to sleep well.*",
+      "a": [
+       "Het is belangrijk om goed te slapen."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tenses": {
+  "perfectum": [
+   {
+    "t": "type",
+    "q": "**Mijn dochter heeft de hele middag _____.** (trainen, participle)",
+    "a": [
+     "getraind"
+    ],
+    "x": "*train* ends in n → **-d**: ==getraind==."
+   },
+   {
+    "t": "type",
+    "q": "**We zijn vanochtend naar het zwembad _____.** (fietsen, participle)",
+    "a": [
+     "gefietst"
+    ],
+    "x": "*fiets* ends in s → **-t**. Movement to a place → *zijn*."
+   },
+   {
+    "t": "type",
+    "q": "**Heb je je al voor de proefles _____?** (aanmelden, participle)",
+    "a": [
+     "aangemeld"
+    ],
+    "x": "Separable: *aan-==ge==-meld*."
+   },
+   {
+    "t": "type",
+    "q": "**De trainer heeft de training _____.** (afzeggen, participle)",
+    "a": [
+     "afgezegd"
+    ],
+    "x": "Separable: *af-==ge==-zegd*."
+   },
+   {
+    "t": "type",
+    "q": "**Ik ben mijn sporttas in de kleedkamer _____.** (vergeten, participle)",
+    "a": [
+     "vergeten"
+    ],
+    "x": "*ver-* gets no ge-: ==vergeten==. *Ik ben … vergeten* is the usual form; *Ik heb … vergeten* is also used."
+   }
+  ],
+  "imperfectum": [
+   {
+    "t": "type",
+    "q": "**Vroeger _____ wij elke zaterdag naar de hockeyclub.** (fietsen, past)",
+    "a": [
+     "fietsten"
+    ],
+    "x": "*fiets* ends in s ('t kofschip) → **-te**, plural **-ten**: ==fietsten==."
+   },
+   {
+    "t": "type",
+    "q": "**Na de wedstrijd _____ de kinderen limonade.** (drinken, past)",
+    "a": [
+     "dronken"
+    ],
+    "x": "Irregular (Les 3): *drinken* → ==dronk / dronken==."
+   },
+   {
+    "t": "type",
+    "q": "**Ik _____ overal mijn sportschoenen.** (zoeken, past)",
+    "a": [
+     "zocht"
+    ],
+    "x": "Irregular (Les 3): *zoeken* → ==zocht==."
+   },
+   {
+    "t": "type",
+    "q": "**De spelers _____ in de kleedkamer op de trainer.** (wachten, past)",
+    "a": [
+     "wachtten"
+    ],
+    "x": "*wacht* + **-ten**: ==wachtten== (two t's)."
+   },
+   {
+    "t": "type",
+    "q": "**Ons team _____ gisteren met 3–1.** (verliezen, past)",
+    "a": [
+     "verloor"
+    ],
+    "x": "Irregular (Les 3): *verliezen* → ==verloor==."
+   }
+  ]
+ },
+ "write": {
+  "type": "Registration email",
+  "title": "Aanmelden bij een sportclub",
+  "task": "U wilt uw kind (of uzelf) aanmelden bij een sportvereniging. Schrijf een e-mail aan het secretariaat. Schrijf:\n- wie u wilt inschrijven en voor welke sport;\n- waarom (gebruik *om … te*);\n- één of twee vragen over de trainingen of de contributie;\n- wanneer u (of uw kind) een proefles kan komen doen.",
+  "en": "Use om … te at least twice (… om nieuwe vrienden te maken, … om fit te blijven). It's an email to an organisation: write u, start with Beste … or Geachte …, and end with Met vriendelijke groet.",
+  "min": 60,
+  "max": 110,
+  "useful": [
+   "Ik wil graag mijn dochter / zoon / mezelf inschrijven voor …",
+   "Ze wil graag … om … te …",
+   "Het lijkt me leuk om …",
+   "Ik heb een vraag over de contributie.",
+   "Op welke dag zijn de trainingen?",
+   "Kan ze eerst een proefles doen?",
+   "Met vriendelijke groet,"
+  ],
+  "check": [
+   "All four points: who and which sport, why, a question, when for a trial lesson.",
+   "*om … te* at least twice, with *te* + infinitive at the very end (separable: *mee ==te== doen*).",
+   "No *te* after a modal: *ze wil ==hockeyen==*.",
+   "*u* and a formal opening and closing.",
+   "60–110 words."
+  ],
+  "model": "Beste secretariaat,\n\nMijn dochter is twaalf jaar en ze wil graag gaan hockeyen. Daarom wil ik haar inschrijven bij uw vereniging. Ze zit sinds dit jaar op de middelbare school en ze zoekt een sport om nieuwe vrienden te maken. Ook is het goed voor haar om meer te bewegen.\n\nIk heb twee vragen. Op welke dagen trainen de teams voor haar leeftijd? En hoe hoog is de contributie voor jeugdleden?\n\nMijn dochter wil eerst graag een proefles doen. Kan ze op woensdag 7 januari komen?\n\nAlvast bedankt!\n\nMet vriendelijke groet,\nSam de Boer"
+ },
+ "speak": {
+  "tip": "**te** is never stressed: it sounds like a short *tuh*. Say *om fit te blijven* as *om FIT tuh BLIJ-ven*, with the stress on the content words, and let *om* and *te* fall in between.",
+  "lines": [
+   {
+    "t": "Ik sport twee keer per week om fit te blijven."
+   },
+   {
+    "t": "Het is gezond om veel te bewegen."
+   },
+   {
+    "t": "Ik bel om me aan te melden voor de proefles."
+   }
+  ],
+  "task": "In 30–60 seconds, tell a friend about a sport you (or your child) do or want to do: which sport, when, and why. Use *om … te* at least three times (*om fit te blijven, om nieuwe mensen te leren kennen, om me te ontspannen …*).",
+  "func": {
+   "title": "Informatie vragen aan de telefoon",
+   "tip": "On the phone the Dutch say **Met** + their name first: *Goedemiddag, ==met== Sam de Boer.* Then say why you're calling: *Ik bel omdat …* or *Ik bel om … te …*.",
+   "phrases": [
+    {
+     "nl": "Goedemiddag, met Sam de Boer.",
+     "en": "Good afternoon, this is Sam de Boer."
+    },
+    {
+     "nl": "Ik bel omdat ik een vraag heb over de trainingen.",
+     "en": "I'm calling because I have a question about the training sessions."
+    },
+    {
+     "nl": "Ik wil graag wat informatie over de zwemlessen.",
+     "en": "I'd like some information about the swimming lessons."
+    },
+    {
+     "nl": "Hoeveel kost het per jaar?",
+     "en": "How much does it cost per year?"
+    },
+    {
+     "nl": "Kan mijn dochter eerst een proefles doen?",
+     "en": "Can my daughter do a trial lesson first?"
+    },
+    {
+     "nl": "Hoe kan ik me inschrijven?",
+     "en": "How can I register?"
+    },
+    {
+     "nl": "Dank u wel voor de informatie.",
+     "en": "Thank you for the information."
+    }
+   ]
+  },
+  "role": "Jij bent vrijwilliger bij een sportvereniging (hockey, zwemmen of volleybal: kies zelf) en je neemt de telefoon op. Ik bel omdat ik mijn kind (of mezelf) wil aanmelden. Beantwoord mijn vragen over de trainingen, de contributie, de proefles en wat we moeten meenemen. Stel mij ook twee vragen (hoe oud? al ervaring?). Praat eenvoudig Nederlands (niveau A2/B1) en verbeter aan het eind mijn belangrijkste fouten, vooral om … te (om lid te worden, om me aan te melden) en het werkwoord aan het eind van een bijzin met omdat."
+ },
+ "extra": "- On **hetklokhuis.nl** or **schooltv.nl**, search for a sport you like (*hockey*, *zwemmen*) and watch one short video. Listen for *om … te*.\n- Look at the website of a sports club near you: find the *contributie*, the training times and how to *inschrijven*."
+}

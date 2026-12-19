@@ -2052,6 +2052,114 @@
 "de kinderen|3p|veel||op school",
 "mijn moeder|3|elke dag een halfuur||na haar operatie"
 ]
+},
+{
+"v": "trainen",
+"en": "to train, practise",
+"pr": "train,traint,trainen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m12",
+"fb": false,
+"grp": "",
+"cl": [
+"mijn dochter|3|met haar team||op woensdag",
+"ik|1|twee keer per week||in de winter",
+"de spelers|3p|op het veld||'s avonds"
+]
+},
+{
+"v": "winnen",
+"en": "to win",
+"pr": "win,wint,winnen",
+"ps": "won,wonnen",
+"pp": "gewonnen",
+"aux": "h",
+"sep": "",
+"refl": false,
+"src": "m12",
+"fb": false,
+"grp": "o",
+"cl": [
+"ons team|3|de wedstrijd||op zaterdag",
+"ik|1|bijna nooit||met kaarten",
+"we|1p|de finale||in mei"
+]
+},
+{
+"v": "zich inschrijven",
+"en": "to register, enrol",
+"pr": "schrijf,schrijft,schrijven",
+"ps": "schreef,schreven",
+"pp": "ingeschreven",
+"aux": "h",
+"sep": "in",
+"refl": true,
+"src": "m12",
+"fb": false,
+"grp": "ee",
+"cl": [
+"ik|1|voor een zwemcursus||na de kerstvakantie",
+"mijn zoon|3|bij de voetbalclub||na de zomer",
+"we|1p|voor de sportdag||via de website"
+]
+},
+{
+"v": "opwarmen",
+"en": "to warm up",
+"pr": "warm,warmt,warmen",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "op",
+"refl": false,
+"src": "m12",
+"fb": false,
+"grp": "",
+"cl": [
+"de spelers|3p|tien minuten||voor de wedstrijd",
+"ik|1|altijd goed||voor het hardlopen",
+"het team|3|op het veld||om half acht"
+]
+},
+{
+"v": "meedoen",
+"en": "to take part, join in",
+"pr": "doe,doet,doen",
+"ps": "deed,deden",
+"pp": "meegedaan",
+"aux": "h",
+"sep": "mee",
+"refl": false,
+"src": "m12",
+"fb": false,
+"grp": "x",
+"cl": [
+"mijn dochter|3|aan de zwemwedstrijd||in maart",
+"ik|1|aan een loop van vijf kilometer||in het voorjaar",
+"veel ouders|3p|met de sportdag||op school"
+]
+},
+{
+"v": "zich voorbereiden",
+"en": "to prepare",
+"pr": "bereid,bereidt,bereiden",
+"ps": "",
+"pp": "",
+"aux": "h",
+"sep": "voor",
+"refl": true,
+"src": "m12",
+"fb": false,
+"grp": "",
+"cl": [
+"het team|3|op de finale||de hele week",
+"ik|1|goed op de toets||op zondag",
+"de kinderen|3p|op de wedstrijd||op woensdag"
+]
 }
 ]
 }

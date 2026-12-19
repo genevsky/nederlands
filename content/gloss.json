@@ -134,5 +134,11 @@
     ["Heb je haar stem niet herkend?", "herkend", "participle"]]},
   "fitter": {"nl": "fit", "en": "in good shape", "form": "comparative"},
   "streng": {"nl": "streng", "en": "strict"},
-  "straf": {"nl": "de straf", "en": "punishment"}
+  "straf": {"nl": "de straf", "en": "punishment"},
+  "Twijfel": {"nl": "twijfelen", "en": "to doubt, be unsure", "vf": [["Ik twijfel nog over de cursus.", "twijfel", "present"], ["Hij twijfelde lang, maar toen zei hij ja.", "twijfelde", "past"], ["We hebben geen moment getwijfeld.", "getwijfeld", "participle"]]},
+  "secretariaat": {"nl": "het secretariaat", "en": "(club) office, secretary's office"},
+  "voorkomen": {"nl": "voorkomen", "en": "to prevent", "vf": [["Opwarmen voorkomt blessures.", "voorkomt", "present"], ["De trainer voorkwam een ruzie.", "voorkwam", "past"], ["Zo hebben we veel problemen voorkomen.", "voorkomen", "participle"]]},
+  "vrijwilligers": {"nl": "de vrijwilliger", "en": "volunteer", "form": "plural"},
+  "ervaring": {"nl": "de ervaring", "en": "experience"},
+  "uitwedstrijden": {"nl": "de uitwedstrijd", "en": "away match", "form": "plural"}
 }

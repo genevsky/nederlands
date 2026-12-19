@@ -42,7 +42,7 @@ with sync_playwright() as p:
             check(("stays due today" in info) == blocked, f"{name} blocked={blocked}: review note right")
             nverbs = pg.eval_on_selector_all(".vchip", "x=>x.length")
             locked = pg.eval_on_selector_all(".vchip.lock", "x=>x.length")
-            check(nverbs == 114 and locked > 10, f"{name}: map {nverbs} verbs, {locked} locked (after Module 11)")
+            check(nverbs == pg.evaluate("NL_VB.length") and locked > 10, f"{name}: map {nverbs} verbs, {locked} locked")
             check(not pg.is_visible(".vchip"), f"{name}: map starts closed")
             # a round saved earlier today with the old size (10) is cut to 5
             st0 = state(pg)
