@@ -74,9 +74,12 @@ function judge(input,answers,opts){opts=opts||{};const u=nrm(input);if(!u)return
 /* ---------- audio ---------- */
 let AUD=null;
 function stopAudio(){if(AUD){const a=AUD;AUD=null;try{a.pause()}catch(e){}if(a._end)a._end()}$$('.playing').forEach(e=>e.classList.remove('playing'))}
-/* word by word (slow 3): a listening line plays its lwNN clip (built slower, with a pause after every word) at normal speed */
-function play(src,rate,btn){return new Promise(res=>{stopAudio();if(!src){res();return}if(slow===3){const w=src.replace(/\/l(\d\d)\.m4a$/,'/lw$1.m4a');if(w!==src){src=w;rate=1}}const a=new Audio(src+(src.includes('?')?'&':'?')+'v='+VER);AUD=a;a.playbackRate=rate||1;if(btn)btn.classList.add('playing');
-  let fin=false;const end=()=>{if(fin)return;fin=true;if(btn)btn.classList.remove('playing');if(AUD===a)AUD=null;res()};a._end=end;a.onended=end;a.onerror=end;a.play().catch(end)})}
+/* word by word (slow 3): a clip of several words plays its word-by-word version (lNN -> lwNN, read -> readw, x4 -> xw4: built slower, with a pause after every word) at normal speed; single words (wN, pwN) play at 0.6 */
+const WW=src=>src.replace(/\/(l|x|px|s|f|read|disc)(\d*)\.m4a$/,'/$1w$2.m4a');
+function play(src,rate,btn){return new Promise(res=>{stopAudio();if(!src){res();return}let orig=null;if(slow===3){const w=WW(src);if(w!==src){orig=src;src=w;rate=1}}const a=new Audio(src+(src.includes('?')?'&':'?')+'v='+VER);AUD=a;a.playbackRate=rate||1;if(btn)btn.classList.add('playing');
+  let fin=false;const end=()=>{if(fin)return;fin=true;if(btn)btn.classList.remove('playing');if(AUD===a)AUD=null;res()};a._end=end;a.onended=end;
+  /* no word-by-word clip (a one-word phrase): play the normal one at 0.6 */
+  const err=()=>{if(fin)return;if(orig&&AUD===a){fin=true;const s0=slow;slow=0;play(orig,.6,btn).then(res);slow=s0}else end()};a.onerror=err;a.play().catch(e=>e&&e.name==='NotSupportedError'?err():end())})}
 /* play a list of clips in order; tapping the button again stops */
 let seqId=0;
 /* pause (Alex, 2026-12-05): pauseSeq() holds the current clip and the sequence where they are; calling it again resumes */
@@ -86,7 +89,7 @@ function stopSeq(){seqId++;paused=false;stopAudio()}
 async function playSeq(list,btn,gap){if(btn&&btn.classList.contains('playing')){stopSeq();return}paused=false;const my=++seqId;
   for(const s of list||[]){await holdWhilePaused(my);if(my!==seqId)break;await play(s,rate(),btn);if(btn&&my===seqId)btn.classList.add('playing');if(gap)await new Promise(r=>setTimeout(r,gap));await holdWhilePaused(my)}
   if(my===seqId&&btn)btn.classList.remove('playing')}
-/* listening speed: normal, slow (0.75), slower (0.6) or word by word (listening lines: their lwNN clip; anything else 0.6); the buttons toggle, one at a time, and stay set across steps */
+/* listening speed: normal, slow (0.75), slower (0.6) or word by word (word-by-word clip; single words 0.6); the buttons toggle, one at a time; back to normal on every new question and every new page */
 let slow=0;const SPEEDS=[[1,'🐢 Slow'],[2,'🐌 Slower'],[3,'🔤 Word by word']];
 const speedBtn=()=>SPEEDS.map(([k,l])=>`<button class="chip speed${slow===k?' on':''}" type="button" data-speed="${k}">${l}</button>`).join(' ');
 function bindSpeed(root){$$('[data-speed]',root).forEach(b=>b.onclick=()=>{const k=+b.dataset.speed;slow=slow===k?0:k;$$('[data-speed]').forEach(x=>x.classList.toggle('on',+x.dataset.speed===slow))})}
@@ -106,11 +109,12 @@ function runItems(root,items,opts){
       logResult(it,res.ok&&(!res.typo||!(it.word||it._word)),opts)}
     if(!res.ok&&opts.retry&&q.first)queue.push({it,first:false});
     if(q.first)i++}
-  function render(q){const it=q.it;busyItem=true;stopAudio();window.__curItem=it;
+  /* every new question starts at normal speed (Alex, 2026-12-19) */
+  function render(q){const it=q.it;busyItem=true;stopAudio();window.__curItem=it;slow=0;
     const ctx=it.ctx?`<blockquote class="ctx">${md(it.ctx)}</blockquote>`:'';
     const lines=it.au&&it.au.length?`<div class="row"><button class="btn sm ghost" type="button" data-pl>${icoPlay} Listen</button>${speedBtn()}</div>`:'';
     root.innerHTML=bar()+`<div class="item">${q.first?'':'<p class="again">Try this one again</p>'}${it.kind?`<p class="kind">${esc(it.kind)}</p>`:''}${ctx}${lines}<div class="q">${md(it.q||'')}</div><div class="ans"></div><div class="fb" aria-live="polite"></div></div>`;
-    bindSpeed(root);const pl=$('[data-pl]',root);if(pl){pl.onclick=()=>playSeq(it.au,pl);if(it.t==='dict')setTimeout(()=>pl.click(),250)}
+    $$('[data-speed]').forEach(x=>x.classList.toggle('on',false));bindSpeed(root);const pl=$('[data-pl]',root);if(pl){pl.onclick=()=>playSeq(it.au,pl);if(it.t==='dict')setTimeout(()=>pl.click(),250)}
     const A=$('.ans',root),F=$('.fb',root);let answered=false;
     const done=(res,shown)=>{if(answered)return;answered=true;finish(q,res);
       F.innerHTML=`<div class="fbx ${res.ok?(res.typo||res.note?'mid':'good'):'bad'}"><b>${res.ok?(res.typo?'Almost!':'Goed zo!'):'Niet helemaal.'}</b>${res.note?' '+md(res.note).replace(/^<p>|<\/p>$/g,''):''}${shown?'<div class="sol">'+shown+'</div>':''}${it.x?'<div class="x">'+md(it.x)+'</div>':''}</div>`;
@@ -345,7 +349,7 @@ function loadModule(id){return new Promise((res,rej)=>{if(window.NL_MOD&&NL_MOD[
 
 /* ---------- views ---------- */
 let curMod=null;
-function route(){stopSeq();if(reloadLater){reloadLater=false;S=load();try{fixGloss()}catch(e){}}AHEAD=false;ticking=false;curMod=null;setAct(null);busyItem=false;
+function route(){stopSeq();slow=0;if(reloadLater){reloadLater=false;S=load();try{fixGloss()}catch(e){}}AHEAD=false;ticking=false;curMod=null;setAct(null);busyItem=false;
   const h=location.hash.replace(/^#\/?/,'').split('/');
   if(h[0]==='m'&&h[1])return viewModule(h[1],h[2]==='end'?-1:h[2]!=null&&h[2]!==''?+h[2]:null);
   if(h[0]==='grammar')return viewGrammar();

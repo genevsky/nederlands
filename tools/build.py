@@ -280,12 +280,25 @@ def validate(m, mid):
     gate_check(m, mid)
 
 
-WORD_RATE = 125
+WORD_RATE = 110  # word by word: slow, with a clear pause after every word (Alex, 2026-12-19: 125 + 380 ms sounded like "Slower")
+WORD_GAP = 750
+PARA_GAP = 1500
 
 
 def wordwise(text):
-    """'Ik ga morgen.' -> 'Ik [[slnc 380]] ga [[slnc 380]] morgen.' (say's silence command between words)"""
-    return " [[slnc 380]] ".join(w.strip('"“”‘’') for w in text.split() if w.strip('"“”‘’'))
+    """'Ik ga morgen.' -> 'Ik [[slnc 750]] ga [[slnc 750]] morgen.' (say's silence command); paragraphs (\n) get a longer pause"""
+    paras = []
+    for p in text.split("\n"):
+        ws = [w.strip('"“”‘’') for w in p.split()]
+        ws = [w for w in ws if w]
+        if ws:
+            paras.append(f" [[slnc {WORD_GAP}]] ".join(ws))
+    return f" [[slnc {PARA_GAP}]] ".join(paras)
+
+
+def wname(rel):
+    """audio/m11/l03.m4a -> audio/m11/lw03.m4a, read -> readw, x4 -> xw4 (the app makes the same swap)"""
+    return re.sub(r"/([a-z]+)(\d*)\.m4a$", r"/\1w\2.m4a", rel)
 
 
 def say(text, voice, rate, out, cache, force=False):
@@ -300,6 +313,14 @@ def say(text, voice, rate, out, cache, force=False):
         subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "48000", aiff, out], check=True)
     cache[rel] = key
     return True
+
+
+def add_wordwise(jobs):
+    """word by word (Alex, 2026-12-18/19): every clip of more than one word also gets a slow version with a pause
+    after every word, played by the app in its place when the "Word by word" speed is on"""
+    for text, voice, r, rel in list(jobs):
+        if len(text.split()) > 1:
+            jobs.append((wordwise(text), voice, WORD_RATE, wname(rel)))
 
 
 def build(mid, cache, audio=True):
@@ -337,9 +358,6 @@ def build(mid, cache, audio=True):
             order.append(who)
         l["au"] = A(f"l{k:02d}")
         jobs.append((plain(l["t"]), voices[who], L.get("rate", rate), l["au"]))
-        # word by word (Alex, 2026-12-18): the same line, slower, with a pause after every word; the app plays
-        # audio/<id>/lwNN.m4a in place of lNN.m4a when the "Word by word" speed is on
-        jobs.append((wordwise(plain(l["t"])), voices[who], WORD_RATE, A(f"lw{k:02d}")))
     for k, l in enumerate(m["speak"]["lines"]):
         if "l" in l:
             src_line = L["lines"][l["l"]]
@@ -352,6 +370,7 @@ def build(mid, cache, audio=True):
 
 def finish(m, mid, jobs, cache, audio):
     made = 0
+    add_wordwise(jobs)
     if audio:
         for text, voice, r, rel in jobs:
             made += say(text, voice, r, os.path.join(ROOT, rel), cache)
