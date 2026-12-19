@@ -715,8 +715,10 @@ const VPP=[['ik','heb','ben','me'],['jij','hebt','bent','je'],['u','hebt','bent'
 const AUXW={heb:'h',hebt:'h',heeft:'h',hebben:'h',ben:'z',bent:'z',is:'z',zijn:'z'};
 const GRPT={ie:'ie-group (Les 3): the vowel becomes **ie**',a:'a-group (Les 3): the vowel becomes **a**',o:'o-group (Les 3): the vowel becomes **o**',cht:'-cht group (Les 3): the past ends in **-cht**',ee:'ee-group: the vowel becomes **ee**',x:'learn this one by heart (Les 1)',pp:'regular past, but an irregular participle'};
 function vbHints(e,input,best,step){const H=[],w=nrm(input).split(' ');
-  if(e.irr&&e.grp&&GRPT[e.grp]){const sib=(window.NL_VB||[]).filter(x=>x.grp===e.grp&&x.v!==e.v&&!x.sep&&x.irr).slice(0,4).map(x=>x.ps[0]);H.push('**'+e.v+'**: '+GRPT[e.grp]+(sib.length&&e.grp!=='x'&&e.grp!=='pp'?', like *'+sib.join(', ')+'*':'')+'.')}
-  if(!e.irr){const st=e.ps[0].slice(0,-2),te=/te$/.test(e.ps[0]);H.push(`Regular: stem **${st}**${te?' ends in a letter from \'t kofschip → **-te(n)**, participle **-t**':' → **-de(n)**, participle **-d**'}.`)}
+  /* the perfectum step explains the participle, not the past-tense group (Alex, 2026-12-19) */
+  if(step==='p'){const pp=e.pp||'';if(e.irr||e.grp==='pp')H.push('**'+e.v+'**: irregular participle **'+pp+'** (*'+e.forms+'*).');else H.push(`Regular: stem **${e.ps[0].split(" ")[0].replace(/(te|de)$/,"")}** → participle ${/te$/.test(e.ps[0].split(" ")[0])?"ends in **-t** ('t kofschip)":'ends in **-d**'}: **${pp}**.`)}
+  else if(e.irr&&e.grp&&GRPT[e.grp]){const sib=(window.NL_VB||[]).filter(x=>x.grp===e.grp&&x.v!==e.v&&!x.sep&&x.irr).slice(0,4).map(x=>x.ps[0]);H.push('**'+e.v+'**: '+GRPT[e.grp]+(sib.length&&e.grp!=='x'&&e.grp!=='pp'?', like *'+sib.join(', ')+'*':'')+'.')}
+  if(!e.irr&&step!=='p'){const st=e.ps[0].slice(0,-2),te=/te$/.test(e.ps[0]);H.push(`Regular: stem **${st}**${te?' ends in a letter from \'t kofschip → **-te(n)**, participle **-t**':' → **-de(n)**, participle **-d**'}.`)}
   if(step==='p'){const want=nrm(best).split(' ').map(t=>AUXW[t]).find(Boolean),got=w.map(t=>AUXW[t]).find(Boolean);
     if(want&&got&&want!==got)H.push(want==='z'?'This one takes **zijn** here: movement to a place or a change of state (*ik ben vertrokken, gegaan, gevallen, opgestaan*).':'This one takes **hebben**, like most verbs. *zijn* is only for movement to a place or a change of state.')}
   if(e.refl&&!w.some(t=>['me','je','zich','ons'].includes(t)))H.push('Reflexive: keep the pronoun (*me, je, zich, ons*) right after the verb.');
