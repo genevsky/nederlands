@@ -89,6 +89,12 @@ function stopSeq(){seqId++;paused=false;stopAudio()}
 async function playSeq(list,btn,gap){if(btn&&btn.classList.contains('playing')){stopSeq();return}paused=false;const my=++seqId;
   for(const s of list||[]){await holdWhilePaused(my);if(my!==seqId)break;await play(s,rate(),btn);if(btn&&my===seqId)btn.classList.add('playing');if(gap)await new Promise(r=>setTimeout(r,gap));await holdWhilePaused(my)}
   if(my===seqId&&btn)btn.classList.remove('playing')}
+/* a text's read-aloud button (Lezen, Ontdekken), like the listening one (Alex, 2026-12-19): Read along → ■ Stop,
+   plus a Pause / Resume button that keeps the place in the recording */
+function readCtl(ra,src){if(!ra)return;const lbl=ra.textContent.trim(),pb=document.createElement('button');pb.className='btn sm ghost';pb.type='button';pb.id='rpause';pb.hidden=true;pb.innerHTML=icoPause+' Pause';ra.after(pb);
+  pb.onclick=()=>{pb.innerHTML=pauseSeq()?icoPlay+' Resume':icoPause+' Pause'};
+  ra.onclick=async()=>{if(ra.classList.contains('playing')){stopSeq();return}ra.innerHTML='■ Stop';pb.hidden=false;pb.innerHTML=icoPause+' Pause';await playSeq([src],ra);
+    if(!ra.classList.contains('playing')){ra.innerHTML=icoPlay+' '+lbl;pb.hidden=true}}}
 /* listening speed: normal, slow (0.75), slower (0.6) or word by word (word-by-word clip; single words 0.6); the buttons toggle, one at a time; back to normal on every new question and every new page */
 let slow=0;const SPEEDS=[[1,'🐢 Slow'],[2,'🐌 Slower'],[3,'🔤 Word by word']];
 const speedBtn=()=>SPEEDS.map(([k,l])=>`<button class="chip speed${slow===k?' on':''}" type="button" data-speed="${k}">${l}</button>`).join(' ');
@@ -500,7 +506,7 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
       runItems($('#run'),items,{retry:true,sk:'words',mod:id,star:RSTAR,less:RLESS,onDone:s=>{sc('words',s);addWords(id,W.concat(P));$('#run').innerHTML=`<p class="good-t">✓ ${Math.round(s[0])}/${s[1]} right first time. These words are now in your daily review.</p>`;setAct(nxl,nxt,true)}})})}
   else if(kind==='read'){const R=M.read;
     stage.innerHTML=`<div class="card read"><p class="eyebrow">${esc(R.type||'Text')}</p><h2>${esc(R.title)}</h2>${R.intro?`<p class="small mut">${esc(R.intro)}</p>`:''}<div class="row">${R.au?`<button class="btn sm ghost" type="button" id="rau">${icoPlay} Read along</button>${speedBtn()}`:''}<span class="small mut">Tap underlined words for a translation.</span></div><article class="txt">${md(R.text)}</article></div><div class="card"><h2>Questions</h2><p class="small mut">Answer from the text. You can scroll back up.</p><div id="run"></div></div>`;
-    bindGloss(stage);bindSpeed(stage);const ra=$('#rau');if(ra)ra.onclick=()=>AUD?stopAudio():play(R.au,rate(),ra);
+    bindGloss(stage);bindSpeed(stage);readCtl($('#rau'),R.au);
     runItems($('#run'),R.qs.map((q,k)=>Object.assign({id:id+'.r.'+k},q)),{sk:'read',mod:id,onDone:s=>{sc('read',s);$('#run').innerHTML=`<p class="good-t">✓ ${s[0]}/${s[1]} correct.</p>`+(R.after?md(R.after):'');setAct(nxl,nxt,true)}})}
   else if(kind==='listen'){const L=M.listen;
     stage.innerHTML=`<div class="card"><p class="eyebrow">${esc(L.type||'Listening')}</p><h2>${esc(L.title)}</h2>${L.intro?`<p class="small">${esc(L.intro)}</p>`:''}<p class="small mut">Listen once without reading, then a second time if you need it. The transcript appears after the questions.</p><div class="row"><button class="btn ghost" type="button" id="lall">${icoPlay} Play</button><button class="btn ghost" type="button" id="lpause" hidden>${icoPause} Pause</button>${speedBtn()}<span class="small mut" id="lcount"></span></div><div id="tr" hidden></div></div><div class="card"><h2>Questions</h2><div id="run"></div></div>`;
@@ -528,7 +534,7 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
   else if(kind==='disc'){const D=M.discover;
     stage.innerHTML=`<div class="card"><h2>In this lesson</h2><ul class="goals">${(M.goals||[]).map(g=>'<li>'+esc(g)+'</li>').join('')}</ul><p class="small mut">A focused grammar lesson: discover → explanation in small steps → practice → learn the forms → use them. About 15 minutes.</p></div>
       <div class="card read"><p class="eyebrow">Discover</p><h2>${esc(D.title)}</h2>${D.intro?`<p class="small mut">${esc(D.intro)}</p>`:''}<div class="row">${D.au?`<button class="btn sm ghost" type="button" id="rau">${icoPlay} Listen</button>${speedBtn()}`:''}</div><article class="txt">${md(D.text)}</article></div><div class="card"><h2>What do you notice?</h2><div id="run"></div></div>`;
-    bindGloss(stage);bindSpeed(stage);const ra=$('#rau');if(ra)ra.onclick=()=>AUD?stopAudio():play(D.au,rate(),ra);
+    bindGloss(stage);bindSpeed(stage);readCtl($('#rau'),D.au);
     runItems($('#run'),D.qs.map(q=>Object.assign({},q)),{onDone:()=>{$('#run').innerHTML='<p class="good-t">✓ Now the rule, step by step.</p>';setAct(nxl,nxt,true)}})}
   else if(kind==='learn'){const CH=M.chunks;
     stage.innerHTML=CH.map((c,k)=>`<div class="card gram" id="ch${k}" ${k?'hidden':''}><p class="eyebrow">Step ${k+1} of ${CH.length}</p><h2>${esc(c.title)}</h2>${md(c.explain)}<div class="chk" id="cr${k}"></div></div>`).join('');bindGloss(stage);
