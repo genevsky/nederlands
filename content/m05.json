@@ -92,72 +92,259 @@
    "nl": "vroeger",
    "en": "in the past, when I was young",
    "ex": "Vroeger woonde ik in een klein dorp.",
-   "cz": "Vroeger"
+   "cz": "Vroeger",
+   "more": [
+    [
+     "Vroeger had ik lang haar.",
+     "Vroeger",
+     ""
+    ],
+    [
+     "Waar woonde je vroeger?",
+     "vroeger",
+     ""
+    ],
+    [
+     "Vroeger fietsten we elke dag naar school.",
+     "Vroeger",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de jeugd",
    "en": "childhood, youth",
    "ex": "Ik had een fijne jeugd.",
-   "cz": "jeugd"
+   "cz": "jeugd",
+   "more": [
+    [
+     "Ik denk vaak aan mijn jeugd.",
+     "jeugd",
+     ""
+    ],
+    [
+     "In mijn jeugd woonde ik bij de zee.",
+     "jeugd",
+     ""
+    ],
+    [
+     "Hij had een moeilijke jeugd.",
+     "jeugd",
+     ""
+    ]
+   ]
   },
   {
    "nl": "opgroeien",
    "en": "to grow up",
    "ex": "Mijn moeder is in Zeeland opgegroeid.",
    "cz": "opgegroeid",
-   "form": "participle"
+   "form": "participle",
+   "more": [
+    [
+     "Waar ben je opgegroeid?",
+     "opgegroeid",
+     "participle"
+    ],
+    [
+     "Ik wil dat mijn kinderen hier opgroeien.",
+     "opgroeien",
+     "present"
+    ],
+    [
+     "Hij is in een klein dorp opgegroeid.",
+     "opgegroeid",
+     "participle"
+    ]
+   ]
   },
   {
    "nl": "het dorp",
    "en": "village",
    "ex": "Hij woonde in een klein dorp bij de zee.",
-   "cz": "dorp"
+   "cz": "dorp",
+   "more": [
+    [
+     "Ik woon in een rustig dorp.",
+     "dorp",
+     ""
+    ],
+    [
+     "In ons dorp is geen supermarkt.",
+     "dorp",
+     ""
+    ],
+    [
+     "Het dorp ligt vlak bij de zee.",
+     "dorp",
+     ""
+    ]
+   ]
   },
   {
    "nl": "buiten spelen",
    "en": "to play outside",
    "ex": "Na school speelden we altijd buiten.",
    "cz": "buiten",
-   "form": "-"
+   "form": "-",
+   "more": [
+    [
+     "De kinderen spelen de hele dag buiten.",
+     "buiten",
+     "-"
+    ],
+    [
+     "Mag ik buiten spelen?",
+     "buiten",
+     "-"
+    ],
+    [
+     "Vroeger speelden we altijd buiten.",
+     "speelden",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "de herinnering",
    "en": "memory",
    "ex": "Ik heb mooie herinneringen aan de zomer.",
    "cz": "herinneringen",
-   "form": "plural"
+   "form": "plural",
+   "more": [
+    [
+     "Dat is een mooie herinnering.",
+     "herinnering",
+     ""
+    ],
+    [
+     "Ik heb geen herinneringen aan die tijd.",
+     "herinneringen",
+     "plural"
+    ],
+    [
+     "Die foto brengt veel herinneringen terug.",
+     "herinneringen",
+     "plural"
+    ]
+   ]
   },
   {
    "nl": "zich herinneren",
    "en": "to remember",
    "ex": "Ik herinner me mijn eerste schooldag nog goed.",
    "cz": "herinner",
-   "form": "present"
+   "form": "present",
+   "more": [
+    [
+     "Herinner je je mijn broer nog?",
+     "Herinner",
+     "present"
+    ],
+    [
+     "Ik herinnerde me zijn naam niet.",
+     "herinnerde",
+     "past"
+    ],
+    [
+     "Ze herinnert zich alles.",
+     "herinnert",
+     "present"
+    ]
+   ]
   },
   {
    "nl": "de basisschool",
    "en": "primary school",
    "ex": "Op de basisschool had ik een strenge juf.",
-   "cz": "basisschool"
+   "cz": "basisschool",
+   "more": [
+    [
+     "Mijn zoon zit nog op de basisschool.",
+     "basisschool",
+     ""
+    ],
+    [
+     "De basisschool is om drie uur uit.",
+     "basisschool",
+     ""
+    ],
+    [
+     "Na de basisschool gaat ze naar de middelbare school.",
+     "basisschool",
+     ""
+    ]
+   ]
   },
   {
    "nl": "toen",
    "en": "then; when (one time in the past)",
    "ex": "Toen ik tien was, kreeg ik mijn eerste fiets.",
-   "cz": "Toen"
+   "cz": "Toen",
+   "more": [
+    [
+     "Toen ik jong was, speelde ik veel buiten.",
+     "Toen",
+     ""
+    ],
+    [
+     "Toen we in Utrecht woonden, had ik geen auto.",
+     "Toen",
+     ""
+    ],
+    [
+     "Toen ze klein was, was ze bang voor honden.",
+     "Toen",
+     ""
+    ]
+   ]
   },
   {
    "nl": "missen",
    "en": "to miss",
    "ex": "Ik mis mijn oma.",
    "cz": "mis",
-   "form": "present"
+   "form": "present",
+   "more": [
+    [
+     "Ik miste mijn familie heel erg.",
+     "miste",
+     "past"
+    ],
+    [
+     "Mis je je land?",
+     "Mis",
+     "present"
+    ],
+    [
+     "We missen de zon in de winter.",
+     "missen",
+     "present"
+    ]
+   ]
   },
   {
    "nl": "het verschil",
    "en": "difference",
    "ex": "Het verschil met nu is groot.",
-   "cz": "verschil"
+   "cz": "verschil",
+   "more": [
+    [
+     "Wat is het verschil?",
+     "verschil",
+     ""
+    ],
+    [
+     "Ik zie geen verschil.",
+     "verschil",
+     ""
+    ],
+    [
+     "Er zijn grote verschillen tussen de scholen.",
+     "verschillen",
+     "plural"
+    ]
+   ]
   }
  ],
  "read": {
@@ -372,7 +559,17 @@
     "a": [
      "woonde"
     ],
-    "x": "*woon-* ends in n → **-de**."
+    "x": "*woon-* ends in n → **-de**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Vroeger _____ mijn opa in een klein dorp.** (wonen, past)",
+      "a": [
+       "woonde"
+      ],
+      "x": "*woon-* ends in n → **-de**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -380,7 +577,17 @@
     "a": [
      "werkte"
     ],
-    "x": "*werk-* ends in k (in 't kofschip) → **-te**."
+    "x": "*werk-* ends in k (in 't kofschip) → **-te**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Mijn oma _____ elke dag voor ons.** (koken, past)",
+      "a": [
+       "kookte"
+      ],
+      "x": "*kook-* ends in k (in 't kofschip) → **-te**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -388,7 +595,25 @@
     "a": [
      "fietsten"
     ],
-    "x": "*fiets-* ends in s → -te, plural **-ten**."
+    "x": "*fiets-* ends in s → -te, plural **-ten**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Wij _____ gisteren drie uur.** (werken, past)",
+      "a": [
+       "werkten"
+      ],
+      "x": "*werk-* ends in k → -te, plural **-ten**."
+     },
+     {
+      "t": "type",
+      "q": "**De kinderen _____ de hele middag buiten.** (spelen, past)",
+      "a": [
+       "speelden"
+      ],
+      "x": "*speel-* ends in l, not in 't kofschip → -de, plural **-den**."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -399,7 +624,19 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*speel-* ends in l → **-den**."
+    "x": "*speel-* ends in l → **-den**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Na school _____ we altijd in het park.",
+      "o": [
+       "speelden",
+       "speelten"
+      ],
+      "a": 0,
+      "x": "*speel-* ends in l → **-den**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -407,7 +644,17 @@
     "a": [
      "verdiende"
     ],
-    "x": "*verdien-* ends in n → **-de**."
+    "x": "*verdien-* ends in n → **-de**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Mijn vader _____ veel geld met zijn winkel.** (verdienen, past)",
+      "a": [
+       "verdiende"
+      ],
+      "x": "*verdien-* ends in n → **-de**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -415,7 +662,17 @@
     "a": [
      "bakte"
     ],
-    "x": "Stem *bak* (one k) ends in k → **-te**: *bakte*."
+    "x": "Stem *bak* (one k) ends in k → **-te**: *bakte*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**De bus _____ voor ons huis.** (stoppen, past)",
+      "a": [
+       "stopte"
+      ],
+      "x": "Stem *stop* (one p) ends in p → **-te**: *stopte*."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -426,13 +683,33 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "Look at the infinitive: *verhui**z**en*. z is not in 't kofschip → **-de**. The stem is spelled with s: *verhuisde*."
+    "x": "Look at the infinitive: *verhui**z**en*. z is not in 't kofschip → **-de**. The stem is spelled with s: *verhuisde*.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Hij _____ elke zomer naar Frankrijk. (reizen, past)",
+      "o": [
+       "reisde",
+       "reiste"
+      ],
+      "a": 0,
+      "x": "Look at the infinitive: *rei**z**en*. z is not in 't kofschip → **-de**. The s in *reis* doesn't count."
+     }
+    ]
    },
    {
     "t": "tf",
     "q": "*leven* → *ik leefte*",
     "a": false,
-    "x": "*le**v**en*: v is not in 't kofschip → ***leefde***."
+    "x": "*le**v**en*: v is not in 't kofschip → ***leefde***.",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "*geloven* → *ik geloofte*",
+      "a": false,
+      "x": "*gelo**v**en*: v is not in 't kofschip → ***geloofde***."
+     }
+    ]
    },
    {
     "t": "type",
@@ -440,7 +717,17 @@
     "a": [
      "startte"
     ],
-    "x": "Stem *start* + **-te** → *startte* (two t's)."
+    "x": "Stem *start* + **-te** → *startte* (two t's).",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Ik _____ een uur op de bus.** (wachten, past)",
+      "a": [
+       "wachtte"
+      ],
+      "x": "Stem *wacht* + **-te** → *wachtte* (two t's)."
+     }
+    ]
    },
    {
     "t": "order",
@@ -449,7 +736,18 @@
      "Elke zomer speelden we op het strand.",
      "We speelden elke zomer op het strand."
     ],
-    "x": "A time word first → verb next: *Elke zomer **speelden** we …*"
+    "x": "A time word first → verb next: *Elke zomer **speelden** we …*",
+    "vars": [
+     {
+      "t": "order",
+      "q": "*Every winter we skated on the lake.*",
+      "a": [
+       "Elke winter schaatsten we op het meer.",
+       "We schaatsten elke winter op het meer."
+      ],
+      "x": "A time word first → verb next: *Elke winter **schaatsten** we …*"
+     }
+    ]
    },
    {
     "t": "type",
@@ -461,7 +759,23 @@
      "Ik woonde in een klein dorp, toen ik jong was.",
      "Toen ik klein was, woonde ik in een klein dorp."
     ],
-    "x": "*Toen* (when, past) starts a bijzin: verb last (*toen ik jong **was***). Bijzin first → main verb straight after the comma: ***woonde** ik*."
+    "x": "*Toen* (when, past) starts a bijzin: verb last (*toen ik jong **was***). Bijzin first → main verb straight after the comma: ***woonde** ik*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Translate: *When I was little, I played outside a lot.*",
+      "a": [
+       "Toen ik klein was, speelde ik veel buiten.",
+       "Toen ik klein was speelde ik veel buiten.",
+       "Ik speelde veel buiten toen ik klein was.",
+       "Ik speelde veel buiten, toen ik klein was.",
+       "Toen ik jong was, speelde ik veel buiten.",
+       "Toen ik klein was, speelde ik vaak buiten.",
+       "Ik speelde vaak buiten toen ik klein was."
+      ],
+      "x": "*Toen* (when, past) starts a bijzin: verb last (*toen ik klein **was***), then the main clause starts with its verb: *speelde ik*."
+     }
+    ]
    },
    {
     "t": "type",
@@ -469,7 +783,17 @@
     "a": [
      "gefietst"
     ],
-    "x": "*fiets-* ends in s → *ge-fiets-**t***, just like *fiets**te***."
+    "x": "*fiets-* ends in s → *ge-fiets-**t***, just like *fiets**te***.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Participle, same rule: **We hebben de hele dag _____.** (werken, participle)",
+      "a": [
+       "gewerkt"
+      ],
+      "x": "*werk-* ends in k → *ge-werk-**t***, just like *werk**te***."
+     }
+    ]
    }
   ],
   "review": [
@@ -478,6 +802,15 @@
     "q": "**Vroeger _____ wij in een klein huis.** (wonen, past)",
     "a": [
      "woonden"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Vroeger _____ mijn ouders in Den Haag.** (wonen, past)",
+      "a": [
+       "woonden"
+      ]
+     }
     ]
    },
    {
@@ -485,6 +818,15 @@
     "q": "**Ik _____ elke dag mijn oma.** (bellen, past)",
     "a": [
      "belde"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Hij _____ zijn moeder elke week.** (bellen, past)",
+      "a": [
+       "belde"
+      ]
+     }
     ]
    },
    {
@@ -496,13 +838,33 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*praat* ends in t ('t kofschip) → **-te**: praat-te."
+    "x": "*praat* ends in t ('t kofschip) → **-te**: praat-te.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Ze _____ de hele dag. (werken, past)",
+      "o": [
+       "werkte",
+       "werkde"
+      ],
+      "a": 0,
+      "x": "*werk* ends in k ('t kofschip) → **-te**."
+     }
+    ]
    },
    {
     "t": "tf",
     "q": "*reizen* → *ik reisde*",
     "a": true,
-    "x": "Look at the infinitive: rei**z**en → z is not in 't kofschip → **-de**."
+    "x": "Look at the infinitive: rei**z**en → z is not in 't kofschip → **-de**.",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "*verhuizen* → *we verhuisden*",
+      "a": true,
+      "x": "Look at the infinitive: verhui**z**en → z is not in 't kofschip → **-den**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -510,6 +872,16 @@
     "a": [
      "We maakten een foto.",
      "Wij maakten een foto."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Make it past: **We fietsen naar het strand.**",
+      "a": [
+       "We fietsten naar het strand.",
+       "Wij fietsten naar het strand."
+      ]
+     }
     ]
    },
    {
@@ -518,6 +890,16 @@
     "a": [
      "Als kind voetbalde ik.",
      "Ik voetbalde als kind."
+    ],
+    "vars": [
+     {
+      "t": "order",
+      "q": "*As a child I lived in Rotterdam.*",
+      "a": [
+       "Als kind woonde ik in Rotterdam.",
+       "Ik woonde als kind in Rotterdam."
+      ]
+     }
     ]
    }
   ]

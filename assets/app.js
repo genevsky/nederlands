@@ -107,7 +107,7 @@ function runItems(root,items,opts){
   function finish(q,res){busyItem=false;
     const it=q.it;if(q.first){n++;if(res.ok&&!res.typo)ok++;else if(res.ok&&res.typo)ok+=.5;/* a slip (shown and corrected) only counts as a mistake on word cards, where the spelling is what is being learnt (Alex, 2026-12-11) */
       logResult(it,res.ok&&(!res.typo||!(it.word||it._word)),opts)}
-    if(!res.ok&&opts.retry&&q.first)queue.push({it,first:false});
+    if(!res.ok&&opts.retry&&q.first)queue.push({it:altOf(it)||it,first:false});
     if(q.first)i++}
   /* every new question starts at normal speed (Alex, 2026-12-19) */
   function render(q){const it=q.it;busyItem=true;stopAudio();window.__curItem=it;slow=0;
@@ -234,7 +234,11 @@ function addWords(modId,words){const d=today(),L=[1,2,3].map(k=>loadOn(d+k));wor
 
 /* review deck: open errors due + words due */
 const isCheck=e=>e.res&&(e.cb===1||e.cb===2);
-function dueErrs(){const d=today();return Object.entries(S.errs).filter(([k,e])=>!COMP(k)&&(!e.res||isCheck(e))&&(AHEAD?!SEEN.has(k):e.due<=d)).map(([k,e])=>varyDict(Object.assign({},e.it,(window.NL_Q||{})[k]||{},{id:k,_err:1,_n:e.n||1,kind:(isCheck(e)?'Check-back: an old mistake · ':'From your mistakes · ')+(SKILL[e.sk]||'')}),e))}
+function dueErrs(){const d=today();return Object.entries(S.errs).filter(([k,e])=>!COMP(k)&&(!e.res||isCheck(e))&&(AHEAD?!SEEN.has(k):e.due<=d)).map(([k,e])=>varyDict(varyErr(Object.assign({},e.it,(window.NL_Q||{})[k]||{},{id:k,_err:1,_n:e.n||1,kind:(isCheck(e)?'Check-back: an old mistake · ':'From your mistakes · ')+(SKILL[e.sk]||'')}),e),e))}
+/* a mistake with other versions (twins, or the word's other sentences) comes back as a different one each time */
+function varyErr(it,e){if(it.t==='dict')return it;const V=versions(it);if(!V)return it;
+  const k=pickIdx(V.length,e.vx);e.vx=k;const v=V[k];if(sig(v)===sig(it))return it;
+  return keepIds(it,Object.assign({},v,{kind:it.kind+' · new sentence'}))}
 /* most-missed first, then mixed up */
 const pickErrs=(L,n)=>shuffle(shuffle(L).sort((a,b)=>b._n-a._n).slice(0,n));
 (function(){let ch=0;Object.entries(S.errs).forEach(([k,e])=>{if(COMP(k)&&!(e.res&&e.cb===3)){e.res=true;e.cb=3;e.comp=1;e.ts=Date.now();ch=1}});if(ch)save()})();
@@ -251,7 +255,9 @@ function gramItem(id){const g=S.gram[id],P=(window.NL_GP||{})[id],Q=window.NL_Q|
   const lo=new Set(g.less||[]),ok2=ids.filter(x=>!lo.has(x)),c=ok2.filter(x=>!recent.has(x)),pool=c.length?c:ok2.length?ok2:ids;
   const wt=x=>1+2*((g.miss||{})[x]||0)+((S.errs[x]||{}).n||0);let r=Math.random()*pool.reduce((a,x)=>a+wt(x),0),pick=pool[0];
   for(const x of pool){r-=wt(x);if(r<=0){pick=x;break}}
-  return Object.assign({},Q[pick],{id:'gr:'+pick,_gram:id,_gid:pick,kind:'Grammar review · '+P.t})}
+  return Object.assign({},twin(Q[pick],g,pick),{id:'gr:'+pick,_gram:id,_gid:pick,kind:'Grammar review · '+P.t})}
+/* an exercise or one of its twins, never the version asked last time */
+function twin(q,g,pick){if(!q||!q.vars||!q.vars.length)return q;const V=[q].concat(q.vars);g.vv=g.vv||{};const k=pickIdx(V.length,g.vv[pick]);g.vv[pick]=k;return Object.assign({},V[k],{vars:undefined})}
 function dueGram(){addGram();const d=today();return Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&(AHEAD?!SEEN.has('g:'+k):g.due<=d)).sort((a,b)=>a[1].due-b[1].due||b[1].w-a[1].w).map(([k])=>gramItem(k)).filter(Boolean)}
 /* strands (NL_ST): the perfectum and the past tense come back in EVERY daily review, one item each, from all finished
    sessions that teach them, preferring items you missed and never one you saw recently. Asked once a day per strand;
@@ -263,7 +269,7 @@ function strandItems(max,skip){if(AHEAD)return[];const d=today();if(movedOn(d))r
     const recent=new Set((g.seen||[]).slice(-Math.min(20,Math.floor(ids.length/2)))),lo=new Set(g.less||[]),ok2=ids.filter(x=>!lo.has(x)),c=ok2.filter(x=>!recent.has(x)),pool=c.length?c:ok2.length?ok2:ids;
     const wt=x=>1+3*((g.miss||{})[x]||0)+((S.errs[x]||{}).n||0)+((g.fav||{})[x]?8:0);let r=Math.random()*pool.reduce((a,x)=>a+wt(x),0),pick=pool[0];
     for(const x of pool){r-=wt(x);if(r<=0){pick=x;break}}
-    out.push(Object.assign({},Q[pick],{id:'gr:'+pick,_st:k,_gid:pick,kind:'Every day · '+ST[k].t}))}
+    out.push(Object.assign({},twin(Q[pick],g,pick),{id:'gr:'+pick,_st:k,_gid:pick,kind:'Every day · '+ST[k].t}))}
   return out}
 /* a dictation mistake comes back as a different sentence from the same module (preferring ones that share words with
    the original), so you practise the sounds and spellings, not one memorised sentence; it never repeats the last one served */
@@ -274,13 +280,38 @@ function varyDict(it,e){const P=(window.NL_POOL||{})[e.mod||it.id.split('.')[0]]
   if(!pick||!pick.au)return it;return Object.assign(it,{a:[pick.t],au:[pick.au],_var:pick.t,kind:it.kind+' · new sentence, same sounds'})}
 /* a preposition card blanks the whole word only (not 'op' inside 'opgeven') */
 const gapWord=(ex,cz)=>ex.replace(new RegExp('(^|[^A-Za-zÀ-ÿ])'+cz.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-zÀ-ÿ])'),'$1_____');
+/* variety (Alex, 2026-12-19: "the sentence changes, perhaps the conjugation as well"):
+   - a word has its own example plus extra sentences (NL_WX: [sentence, gap, form]); its card rotates through them;
+   - an exercise can have twins (NL_Q[id].vars): the same rule in a new sentence, asked in its place in the review;
+   - a mistake comes back in another version each time, and the "try again" in the same batch uses another one too. */
+const pickIdx=(n,last)=>{if(n<2)return 0;let k=Math.floor(Math.random()*(n-1));if(last!=null&&k>=last)k++;else if(last==null)k=Math.floor(Math.random()*n);return k};
+const WX=w=>[[w.ex,w.cz,w.form||(window.NL_WF||{})[w.nl]||'']].concat((window.NL_WX||{})[w.nl]||[]).filter(e=>e[0]&&e[1]&&e[0].includes(e[1]));
+function wGap(w,e,base){const[ex,cz,f]=e,prep=w.kind==='prep'||/\.pr\./.test((base||{}).id||''),pv=/^past of (\S+)/.exec(w.en||'');
+  /* a past-tense card's sentence: the hint names the verb and the form, as everywhere else: (lopen, past) */
+  const hint=pv?pv[1]+', past':w.en+(f&&f!=='-'?', '+f:'');
+  return Object.assign({t:'type',kind:prep?'Preposition':'Word · in context',q:'**'+(prep?gapWord(ex,cz):ex.replace(cz,'_____'))+'**\n\n*('+hint+')*',a:[cz],x:ex+(w.say&&w.say!==w.nl?'\n\n**'+w.say.replace(/, /g,' – ')+'**':'')},base)}
+const IDK=['id','_err','_n','_gram','_gid','_st','_word','word','sk','mod','_var'];
+const keepIds=(from,to)=>{IDK.forEach(k=>{if(from[k]!=null)to[k]=from[k]});return to};
+/* the versions of an exercise: its twins, or (a word exercise) the word's sentences */
+function versions(it){const Q=window.NL_Q||{},q=Q[it._gid||it.id]||{};
+  if(q.vars&&q.vars.length)return[Object.assign({},q,{vars:undefined})].concat(q.vars).map(v=>Object.assign({},v,{kind:it.kind}));
+  const w=it.word||(it._word&&S.srs[it._word])||(q.wd&&(S.srs[q.wd]||null));if(!w)return null;
+  const V=WX(w).map(e=>wGap(w,e,{id:it._gid||it.id||''}));
+  if(pastForms(w))V.push(pastItem(w,false,{}),pastItem(w,true,{}));
+  return V.length>1?V:null}
+/* another version than the one just asked (null: there is none) */
+const sig=v=>JSON.stringify([v.q,v.o,v.a]);
+function altOf(it){const V=versions(it);if(!V)return null;const o=V.filter(v=>sig(v)!==sig(it));if(!o.length)return null;
+  return keepIds(it,Object.assign({},o[Math.floor(Math.random()*o.length)],it.kind&&/mistake|review|Every day/i.test(it.kind)?{kind:it.kind}:{}))}
 function wordItem(w){const b=w.b||1;const ex=w.ex||'';const cz=w.cz&&ex.includes(w.cz)?w.cz:null;
   /* past-tense cards (Les 1, 3…) always say singular or plural, and alternate between them from one review to the next */
   if(w.vf&&w.vf.length){const k=(w.n||0)%(w.vf.length+1);if(!k)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Verb · '+(b<=1?'new':'box '+b),q:'In Dutch (infinitive): **'+w.en+'**',a:[w.nl].concat(w.alt||[]),x:w.vf.map(v=>v[0]).join('\n\n')};
     const[vx,vc,vfm]=w.vf[k-1];return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Verb · '+vfm,q:'**'+vx.replace(vc,'_____')+'**\n\n*('+w.en+', '+vfm+')*',a:[vc],x:vx}}
-  if(pastForms(w))return pastItem(w,(w.n||0)%2===1,{id:'w:'+w.nl,_word:w.nl});
-  if(w.kind==='prep'&&cz)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Preposition · '+(b<=1?'new':'box '+b),q:'**'+gapWord(ex,cz)+'**\n\n*('+w.en+')*',a:[cz],x:xOf(w)};
-  if(b>=3&&cz)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · in context',q:'**'+ex.replace(cz,'_____')+'**\n\n'+glo(w),a:[cz],x:xOf(w)};
+  const E=WX(w);
+  if(pastForms(w)){const r=(w.n||0)%(2+E.length-1);if(r<2||E.length<2)return pastItem(w,r===1,{id:'w:'+w.nl,_word:w.nl});
+    return wGap(w,E[r-1],{id:'w:'+w.nl,_word:w.nl,kind:'Past tense · in a sentence'})}
+  if((w.kind==='prep'||b>=3)&&cz){const k=pickIdx(E.length,w.vx);w.vx=k;
+    return wGap(w,E[k],{id:'w:'+w.nl,_word:w.nl,kind:w.kind==='prep'?'Preposition · '+(b<=1?'new':'box '+b):'Word · in context'})}
   if(b>=5&&w.au)return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · listen and write',q:'Write the word you hear (with article if it has one).',au:[w.au],a:[w.nl],art:true};
   return{t:'type',id:'w:'+w.nl,_word:w.nl,kind:'Word · '+(b<=1?'new':'box '+b),q:'In Dutch: **'+w.en+'**',a:[w.nl].concat(w.alt||[]),art:true,x:xOf(w)}}
 function dueWords(){const d=today();return Object.values(S.srs).filter(w=>AHEAD?!SEEN.has('w:'+w.nl):w.due<=d).sort((a,b)=>a.due-b.due||a.b-b.b).map(wordItem)}

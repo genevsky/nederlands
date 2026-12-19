@@ -99,64 +99,234 @@
    "nl": "het perron",
    "en": "platform",
    "ex": "De trein naar Utrecht vertrekt van perron 5.",
-   "cz": "perron"
+   "cz": "perron",
+   "more": [
+    [
+     "Op welk perron vertrekt de trein?",
+     "perron",
+     ""
+    ],
+    [
+     "Ik wacht op het perron.",
+     "perron",
+     ""
+    ],
+    [
+     "Het perron is erg vol.",
+     "perron",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de vertraging",
    "en": "delay",
    "ex": "De trein had twintig minuten vertraging.",
-   "cz": "vertraging"
+   "cz": "vertraging",
+   "more": [
+    [
+     "Heeft de trein vertraging?",
+     "vertraging",
+     ""
+    ],
+    [
+     "Door de sneeuw zijn er veel vertragingen.",
+     "vertragingen",
+     "plural"
+    ],
+    [
+     "De bus had tien minuten vertraging.",
+     "vertraging",
+     ""
+    ]
+   ]
   },
   {
    "nl": "overstappen",
    "en": "to change (trains, buses)",
    "ex": "In Utrecht moet je overstappen.",
-   "cz": "overstappen"
+   "cz": "overstappen",
+   "more": [
+    [
+     "Moet ik in Utrecht overstappen?",
+     "overstappen",
+     "infinitive"
+    ],
+    [
+     "We zijn in Amersfoort overgestapt.",
+     "overgestapt",
+     "participle"
+    ],
+    [
+     "Je hoeft niet over te stappen.",
+     "over te stappen",
+     "te + infinitive"
+    ]
+   ]
   },
   {
    "nl": "inchecken",
    "en": "to check in (with your card)",
    "ex": "Vergeet niet in te checken met je pas.",
    "cz": "in te checken",
-   "form": "te + infinitive"
+   "form": "te + infinitive",
+   "more": [
+    [
+     "Heb je ingecheckt?",
+     "ingecheckt",
+     "participle"
+    ],
+    [
+     "Je moet inchecken bij de poort.",
+     "inchecken",
+     "infinitive"
+    ],
+    [
+     "Ik vergat in te checken.",
+     "in te checken",
+     "te + infinitive"
+    ]
+   ]
   },
   {
    "nl": "de storing",
    "en": "breakdown, technical fault",
    "ex": "Door een storing reden er geen treinen.",
-   "cz": "storing"
+   "cz": "storing",
+   "more": [
+    [
+     "Er is een storing bij Utrecht.",
+     "storing",
+     ""
+    ],
+    [
+     "Door de storing kwam ik te laat.",
+     "storing",
+     ""
+    ],
+    [
+     "Is de storing al voorbij?",
+     "storing",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de aansluiting",
    "en": "connection (to the next train)",
    "ex": "Ik miste mijn aansluiting in Amersfoort.",
-   "cz": "aansluiting"
+   "cz": "aansluiting",
+   "more": [
+    [
+     "Haal ik mijn aansluiting nog?",
+     "aansluiting",
+     ""
+    ],
+    [
+     "De aansluiting in Utrecht is krap.",
+     "aansluiting",
+     ""
+    ],
+    [
+     "Door de vertraging miste ze haar aansluiting.",
+     "aansluiting",
+     ""
+    ]
+   ]
   },
   {
    "nl": "vertrekken",
    "en": "to leave, depart",
    "ex": "De trein naar Utrecht vertrekt om acht uur.",
    "cz": "vertrekt",
-   "form": "present"
+   "form": "present",
+   "more": [
+    [
+     "We vertrekken om zeven uur.",
+     "vertrekken",
+     "present"
+    ],
+    [
+     "Wanneer vertrekt de volgende trein?",
+     "vertrekt",
+     "present"
+    ],
+    [
+     "Ik wil vroeg vertrekken.",
+     "vertrekken",
+     "infinitive"
+    ]
+   ]
   },
   {
    "nl": "aankomen",
    "en": "to arrive",
    "ex": "We kwamen pas om elf uur aan.",
    "cz": "kwamen",
-   "form": "past"
+   "form": "past",
+   "more": [
+    [
+     "Hoe laat komen we aan?",
+     "komen",
+     "present"
+    ],
+    [
+     "De trein kwam om tien uur aan.",
+     "kwam",
+     "past"
+    ],
+    [
+     "Ben je goed aangekomen?",
+     "aangekomen",
+     "participle"
+    ]
+   ]
   },
   {
    "nl": "het retourtje",
    "en": "return ticket",
    "ex": "Een retourtje Amsterdam, alstublieft.",
-   "cz": "retourtje"
+   "cz": "retourtje",
+   "more": [
+    [
+     "Een retourtje Utrecht, graag.",
+     "retourtje",
+     ""
+    ],
+    [
+     "Is een retourtje goedkoper?",
+     "retourtje",
+     ""
+    ],
+    [
+     "Ik koop een retourtje voor de kinderen.",
+     "retourtje",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de vergoeding",
    "en": "compensation, refund",
    "ex": "Bij vertraging kun je een vergoeding aanvragen.",
-   "cz": "vergoeding"
+   "cz": "vergoeding",
+   "more": [
+    [
+     "Ik krijg een vergoeding van NS.",
+     "vergoeding",
+     ""
+    ],
+    [
+     "Hoe vraag ik een vergoeding aan?",
+     "vergoeding",
+     ""
+    ],
+    [
+     "De vergoeding is vijf euro.",
+     "vergoeding",
+     ""
+    ]
+   ]
   },
   {
    "nl": "druk",
@@ -168,13 +338,47 @@
    "nl": "de conducteur",
    "en": "conductor (on the train)",
    "ex": "De conducteur controleert je kaartje.",
-   "cz": "conducteur"
+   "cz": "conducteur",
+   "more": [
+    [
+     "Vraag het aan de conducteur.",
+     "conducteur",
+     ""
+    ],
+    [
+     "De conducteur zegt dat we moeten overstappen.",
+     "conducteur",
+     ""
+    ],
+    [
+     "De conducteur loopt door de trein.",
+     "conducteur",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de spits",
    "en": "rush hour",
    "ex": "In de spits is de trein altijd vol.",
-   "cz": "spits"
+   "cz": "spits",
+   "more": [
+    [
+     "Ik reis liever niet in de spits.",
+     "spits",
+     ""
+    ],
+    [
+     "In de spits is het overal druk.",
+     "spits",
+     ""
+    ],
+    [
+     "Na de spits is de trein rustig.",
+     "spits",
+     ""
+    ]
+   ]
   },
   {
    "nl": "op tijd",
@@ -186,7 +390,24 @@
    "nl": "de klacht",
    "en": "complaint",
    "ex": "Ik wil een klacht indienen bij NS.",
-   "cz": "klacht"
+   "cz": "klacht",
+   "more": [
+    [
+     "Heeft u een klacht?",
+     "klacht",
+     ""
+    ],
+    [
+     "Ik heb een klacht over de bezorging.",
+     "klacht",
+     ""
+    ],
+    [
+     "Er komen veel klachten binnen.",
+     "klachten",
+     "plural"
+    ]
+   ]
   }
  ],
  "preps": [
@@ -194,19 +415,70 @@
    "nl": "wachten op",
    "en": "to wait for",
    "ex": "We wachten al twintig minuten op de trein.",
-   "cz": "op"
+   "cz": "op",
+   "more": [
+    [
+     "Ik wacht op de bus.",
+     "op",
+     ""
+    ],
+    [
+     "We wachten op een pakketje.",
+     "op",
+     ""
+    ],
+    [
+     "Wacht je op mij?",
+     "op",
+     ""
+    ]
+   ]
   },
   {
    "nl": "klagen over",
    "en": "to complain about",
    "ex": "Veel reizigers klagen over de vertragingen.",
-   "cz": "over"
+   "cz": "over",
+   "more": [
+    [
+     "Hij klaagt altijd over het weer.",
+     "over",
+     ""
+    ],
+    [
+     "De buren klagen over het lawaai.",
+     "over",
+     ""
+    ],
+    [
+     "Ik wil klagen over de service.",
+     "over",
+     ""
+    ]
+   ]
   },
   {
    "nl": "vragen om",
    "en": "to ask for",
    "ex": "Ik vraag om een vergoeding.",
-   "cz": "om"
+   "cz": "om",
+   "more": [
+    [
+     "Ze vraagt om hulp.",
+     "om",
+     ""
+    ],
+    [
+     "Ik vraag de mentor om een gesprek.",
+     "om",
+     ""
+    ],
+    [
+     "Mag ik om de rekening vragen?",
+     "om",
+     ""
+    ]
+   ]
   }
  ],
  "read": {
@@ -426,6 +698,15 @@
     "q": "**Gisteren _____ ik met de trein naar Utrecht.** (gaan, past)",
     "a": [
      "ging"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Vorige week _____ ik met de bus naar mijn werk.** (gaan, past)",
+      "a": [
+       "ging"
+      ]
+     }
     ]
    },
    {
@@ -434,7 +715,17 @@
     "a": [
      "stonden"
     ],
-    "x": "*staan* → **stond / stonden**."
+    "x": "*staan* → **stond / stonden**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**De kinderen _____ op het perron.** (staan, past)",
+      "a": [
+       "stonden"
+      ],
+      "x": "*staan* → **stond / stonden**."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -446,13 +737,35 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "ij → ee: *reed*, plural ***reden*** (open syllable, so one e)."
+    "x": "ij → ee: *reed*, plural ***reden*** (open syllable, so one e).",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Mijn vader _____ elke dag naar zijn werk. (rijden, past)",
+      "o": [
+       "reed",
+       "rijdde",
+       "reedde"
+      ],
+      "a": 0,
+      "x": "ij → ee: ***reed***, plural *reden*."
+     }
+    ]
    },
    {
     "t": "type",
     "q": "**Ik _____ het pas toen ik in de trein zat.** (zien, past)",
     "a": [
      "zag"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**We _____ een mooie film.** (zien, past)",
+      "a": [
+       "zagen"
+      ]
+     }
     ]
    },
    {
@@ -461,7 +774,17 @@
     "a": [
      "namen"
     ],
-    "x": "*nemen* → **nam / namen**."
+    "x": "*nemen* → **nam / namen**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Ik _____ de trein van acht uur.** (nemen, past)",
+      "a": [
+       "nam"
+      ],
+      "x": "*nemen* → **nam / namen**."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -473,7 +796,20 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*zeggen* → **zei / zeiden**."
+    "x": "*zeggen* → **zei / zeiden**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Wat _____ de buren? (zeggen, past)",
+      "o": [
+       "zeiden",
+       "zegden",
+       "zeien"
+      ],
+      "a": 0,
+      "x": "*zeggen* → **zei / zeiden**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -481,13 +817,31 @@
     "a": [
      "kwamen"
     ],
-    "x": "*komen* → *kwam / **kwamen***; *aan* goes to the end."
+    "x": "*komen* → *kwam / **kwamen***; *aan* goes to the end.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Mijn moeder _____ om negen uur aan.** (aankomen, past)",
+      "a": [
+       "kwam"
+      ],
+      "x": "*komen* → ***kwam*** / *kwamen*; *aan* goes to the end."
+     }
+    ]
    },
    {
     "t": "tf",
     "q": "*blijven* → *ik bleef, wij bleven*",
     "a": true,
-    "x": "The **ij → ee** group: *blijven – bleef – bleven*."
+    "x": "The **ij → ee** group: *blijven – bleef – bleven*.",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "*krijgen* → *ik kreeg, wij kregen*",
+      "a": true,
+      "x": "The **ij → ee** group: *krijgen – kreeg – kregen*."
+     }
+    ]
    },
    {
     "t": "type",
@@ -495,7 +849,17 @@
     "a": [
      "Ik kreeg een vergoeding."
     ],
-    "x": "ij → ee: *krijgen* → ***kreeg***."
+    "x": "ij → ee: *krijgen* → ***kreeg***.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Rewrite in the imperfectum: **Ik blijf thuis.**",
+      "a": [
+       "Ik bleef thuis."
+      ],
+      "x": "ij → ee: *blijven* → ***bleef***."
+     }
+    ]
    },
    {
     "t": "order",
@@ -504,7 +868,18 @@
      "Gisteren was de trein erg druk.",
      "De trein was gisteren erg druk."
     ],
-    "x": "Time word first → verb next: *Gisteren **was** de trein …*"
+    "x": "Time word first → verb next: *Gisteren **was** de trein …*",
+    "vars": [
+     {
+      "t": "order",
+      "q": "*Yesterday the bus was very late.*",
+      "a": [
+       "Gisteren was de bus erg laat.",
+       "De bus was gisteren erg laat."
+      ],
+      "x": "Time word first → verb next: *Gisteren **was** de bus …*"
+     }
+    ]
    },
    {
     "t": "type",
@@ -515,7 +890,20 @@
      "Ik wist niet, dat de trein vertraging had.",
      "Ik wist niet, dat de trein te laat was."
     ],
-    "x": "*weten* → **wist**; after *dat* the verb goes to the end: *dat de trein te laat **was***."
+    "x": "*weten* → **wist**; after *dat* the verb goes to the end: *dat de trein te laat **was***.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Translate: *I didn't know that the shop was closed.*",
+      "a": [
+       "Ik wist niet dat de winkel dicht was.",
+       "Ik wist niet, dat de winkel dicht was.",
+       "Ik wist niet dat de winkel gesloten was.",
+       "Ik wist niet, dat de winkel gesloten was."
+      ],
+      "x": "*weten* → **wist**; after *dat* the verb goes to the end: *dat de winkel dicht **was***."
+     }
+    ]
    },
    {
     "t": "type",
@@ -523,7 +911,17 @@
     "a": [
      "werkte"
     ],
-    "x": "*werken* is regular (module 5): *werk-* ends in k → **-te**."
+    "x": "*werken* is regular (module 5): *werk-* ends in k → **-te**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Regular or not? **We _____ de hele reis.** (praten, past)",
+      "a": [
+       "praatten"
+      ],
+      "x": "*praten* is regular (module 5): *praat-* ends in t → **-te**, plural **-ten**."
+     }
+    ]
    }
   ],
   "check": [
@@ -535,7 +933,18 @@
      "gaade"
     ],
     "a": 0,
-    "keep": true
+    "keep": true,
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Vorig jaar _____ we naar Spanje. (gaan, past)",
+      "o": [
+       "gingen",
+       "gaanden"
+      ],
+      "a": 0
+     }
+    ]
    },
    {
     "t": "mc",
@@ -546,7 +955,19 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "Separable: *we **kwamen** … **aan***."
+    "x": "Separable: *we **kwamen** … **aan***.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "De bus _____ om tien uur aan. (aankomen, past)",
+      "o": [
+       "kwam",
+       "aankwam"
+      ],
+      "a": 0,
+      "x": "Separable: *de bus **kwam** … **aan***."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -557,7 +978,19 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*overstappen* is regular: *stap-* ends in p → **-te**."
+    "x": "*overstappen* is regular: *stap-* ends in p → **-te**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Ik _____ de hele dag. (werken, past)",
+      "o": [
+       "werkte",
+       "werk"
+      ],
+      "a": 0,
+      "x": "*werken* is regular: *werk-* ends in k → **-te**."
+     }
+    ]
    }
   ],
   "review": [
@@ -566,6 +999,15 @@
     "q": "**Gisteren _____ ik de hele dag thuis.** (blijven, past)",
     "a": [
      "bleef"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Vorig weekend _____ wij thuis.** (blijven, past)",
+      "a": [
+       "bleven"
+      ]
+     }
     ]
    },
    {
@@ -573,6 +1015,15 @@
     "q": "**De treinen _____ niet.** (rijden, past)",
     "a": [
      "reden"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Mijn man _____ de auto naar de garage.** (rijden, past)",
+      "a": [
+       "reed"
+      ]
+     }
     ]
    },
    {
@@ -583,19 +1034,47 @@
      "weetten"
     ],
     "a": 0,
-    "keep": true
+    "keep": true,
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Ik _____ niet waar het station was. (weten, past)",
+      "o": [
+       "wist",
+       "weette"
+      ],
+      "a": 0
+     }
+    ]
    },
    {
     "t": "type",
     "q": "Make it past: **Ik zie mijn vriend op het station.**",
     "a": [
      "Ik zag mijn vriend op het station."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Make it past: **We krijgen een cadeau.**",
+      "a": [
+       "We kregen een cadeau.",
+       "Wij kregen een cadeau."
+      ]
+     }
     ]
    },
    {
     "t": "tf",
     "q": "This is correct: *Ze kwam te laat, want de bus reed niet.*",
-    "a": true
+    "a": true,
+    "vars": [
+     {
+      "t": "tf",
+      "q": "This is correct: *Hij kwam niet, want hij was ziek.*",
+      "a": true
+     }
+    ]
    },
    {
     "t": "type",
@@ -603,7 +1082,17 @@
     "a": [
      "wachtten"
     ],
-    "x": "*wachten* is regular: stem *wacht* ends in t → **-te**, plural **-ten**: wacht-ten."
+    "x": "*wachten* is regular: stem *wacht* ends in t → **-te**, plural **-ten**: wacht-ten.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Regular or not? **Ik _____ op de bus.** (wachten, past)",
+      "a": [
+       "wachtte"
+      ],
+      "x": "*wachten* is regular: stem *wacht* ends in t → **-te**: wacht-te."
+     }
+    ]
    }
   ]
  },

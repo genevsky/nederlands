@@ -15,77 +15,281 @@
    "nl": "de verjaardag",
    "en": "birthday",
    "ex": "Zaterdag was de verjaardag van mijn schoonmoeder.",
-   "cz": "verjaardag"
+   "cz": "verjaardag",
+   "more": [
+    [
+     "Wanneer is je verjaardag?",
+     "verjaardag",
+     ""
+    ],
+    [
+     "Mijn zoon viert zijn verjaardag op zaterdag.",
+     "verjaardag",
+     ""
+    ],
+    [
+     "We gaan naar een verjaardag bij de buren.",
+     "verjaardag",
+     ""
+    ]
+   ]
   },
   {
    "nl": "uitslapen",
    "en": "to sleep in",
    "ex": "Zondag heb ik lekker uitgeslapen.",
    "cz": "uitgeslapen",
-   "form": "participle"
+   "form": "participle",
+   "more": [
+    [
+     "Morgen wil ik lekker uitslapen.",
+     "uitslapen",
+     "infinitive"
+    ],
+    [
+     "Heb je goed uitgeslapen?",
+     "uitgeslapen",
+     "participle"
+    ],
+    [
+     "In de vakantie kunnen we elke dag uitslapen.",
+     "uitslapen",
+     "infinitive"
+    ]
+   ]
   },
   {
    "nl": "gezellig",
    "en": "cosy, fun, sociable",
    "ex": "Het feest was heel gezellig.",
-   "cz": "gezellig"
+   "cz": "gezellig",
+   "more": [
+    [
+     "Kom je ook? Het wordt vast gezellig!",
+     "gezellig",
+     ""
+    ],
+    [
+     "Ons café is heel gezellig.",
+     "gezellig",
+     ""
+    ],
+    [
+     "Was het gezellig bij je zus?",
+     "gezellig",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de buren",
    "en": "the neighbours",
    "ex": "We hebben bij de buren gegeten.",
-   "cz": "buren"
+   "cz": "buren",
+   "more": [
+    [
+     "Onze buren hebben een hond.",
+     "buren",
+     ""
+    ],
+    [
+     "Ik ken de buren nog niet goed.",
+     "buren",
+     ""
+    ],
+    [
+     "De buren hebben een feest gegeven.",
+     "buren",
+     ""
+    ]
+   ]
   },
   {
    "nl": "het bos",
    "en": "forest, woods",
    "ex": "Zondagmiddag hebben we in het bos gewandeld.",
-   "cz": "bos"
+   "cz": "bos",
+   "more": [
+    [
+     "We fietsen door het bos.",
+     "bos",
+     ""
+    ],
+    [
+     "In het bos is het rustig.",
+     "bos",
+     ""
+    ],
+    [
+     "Achter ons huis ligt een groot bos.",
+     "bos",
+     ""
+    ]
+   ]
   },
   {
    "nl": "wandelen",
    "en": "to walk (for pleasure)",
    "ex": "We wandelen elke zondag een uur.",
-   "cz": "wandelen"
+   "cz": "wandelen",
+   "more": [
+    [
+     "Ik wandel elke avond met de hond.",
+     "wandel",
+     "present"
+    ],
+    [
+     "Gisteren hebben we twee uur gewandeld.",
+     "gewandeld",
+     "participle"
+    ],
+    [
+     "Zullen we gaan wandelen?",
+     "wandelen",
+     "infinitive"
+    ]
+   ]
   },
   {
    "nl": "de taart",
    "en": "cake",
    "ex": "Mijn dochter heeft een taart gebakken.",
-   "cz": "taart"
+   "cz": "taart",
+   "more": [
+    [
+     "Er is taart voor iedereen!",
+     "taart",
+     ""
+    ],
+    [
+     "Ik heb een taart voor de verjaardag gekocht.",
+     "taart",
+     ""
+    ],
+    [
+     "Wil je nog een stuk taart?",
+     "taart",
+     ""
+    ]
+   ]
   },
   {
    "nl": "moe",
    "en": "tired",
    "ex": "Na het feest was ik heel moe.",
-   "cz": "moe"
+   "cz": "moe",
+   "more": [
+    [
+     "Ben je moe?",
+     "moe",
+     ""
+    ],
+    [
+     "Na het werk ben ik altijd moe.",
+     "moe",
+     ""
+    ],
+    [
+     "De kinderen zijn moe van het spelen.",
+     "moe",
+     ""
+    ]
+   ]
   },
   {
    "nl": "vorig",
    "en": "last, previous",
    "ex": "Vorig weekend zijn we naar Utrecht gegaan.",
-   "cz": "Vorig"
+   "cz": "Vorig",
+   "more": [
+    [
+     "Vorig jaar zijn we naar Spanje gegaan.",
+     "Vorig",
+     ""
+    ],
+    [
+     "Ik heb vorig weekend gewerkt.",
+     "vorig",
+     ""
+    ],
+    [
+     "Vorige week was ik ziek.",
+     "Vorige",
+     "with -e"
+    ]
+   ]
   },
   {
    "nl": "blijven",
    "en": "to stay",
    "ex": "We zijn de hele dag thuis gebleven.",
    "cz": "gebleven",
-   "form": "participle"
+   "form": "participle",
+   "more": [
+    [
+     "Hoe lang blijf je?",
+     "blijf",
+     "present"
+    ],
+    [
+     "Ik ben gisteren thuis gebleven.",
+     "gebleven",
+     "participle"
+    ],
+    [
+     "Mijn moeder blijft een week bij ons.",
+     "blijft",
+     "present"
+    ]
+   ]
   },
   {
    "nl": "gebeuren",
    "en": "to happen",
    "ex": "Wat is er gebeurd?",
    "cz": "gebeurd",
-   "form": "participle"
+   "form": "participle",
+   "more": [
+    [
+     "Wat gebeurt er?",
+     "gebeurt",
+     "present"
+    ],
+    [
+     "Er is iets ergs gebeurd.",
+     "gebeurd",
+     "participle"
+    ],
+    [
+     "Dat gebeurt niet vaak.",
+     "gebeurt",
+     "present"
+    ]
+   ]
   },
   {
    "nl": "regenen",
    "en": "to rain",
    "ex": "Het heeft de hele zaterdag geregend.",
    "cz": "geregend",
-   "form": "participle"
+   "form": "participle",
+   "more": [
+    [
+     "Het regent al de hele dag.",
+     "regent",
+     "present"
+    ],
+    [
+     "Heeft het vannacht geregend?",
+     "geregend",
+     "participle"
+    ],
+    [
+     "Het gaat morgen regenen.",
+     "regenen",
+     "infinitive"
+    ]
+   ]
   }
  ],
  "read": {
@@ -300,6 +504,16 @@
     "q": "**Ik heb de hele dag _____.** (werken, participle)",
     "a": [
      "gewerkt"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**We hebben de hele avond _____.** (dansen, participle)",
+      "a": [
+       "gedanst"
+      ],
+      "x": "*dans* ends in s ('t kofschip) → **-t**."
+     }
     ]
    },
    {
@@ -308,7 +522,17 @@
     "a": [
      "gewandeld"
     ],
-    "x": "*wandel* ends in *l*, not in 't kofschip → **-d**."
+    "x": "*wandel* ends in *l*, not in 't kofschip → **-d**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Mijn dochter heeft de hele middag _____.** (spelen, participle)",
+      "a": [
+       "gespeeld"
+      ],
+      "x": "*speel* ends in *l*, not in 't kofschip → **-d**."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -317,7 +541,19 @@
      "zijn",
      "hebben"
     ],
-    "a": 0
+    "a": 0,
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Mijn ouders _____ naar Spanje gereden.",
+      "o": [
+       "zijn",
+       "hebben"
+      ],
+      "a": 0,
+      "x": "Movement to a destination → **zijn**."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -327,7 +563,19 @@
      "ben"
     ],
     "a": 0,
-    "x": "No destination, just the activity → **hebben**."
+    "x": "No destination, just the activity → **hebben**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "We _____ de hele middag gewandeld.",
+      "o": [
+       "hebben",
+       "zijn"
+      ],
+      "a": 0,
+      "x": "No destination, just the activity → **hebben**."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -337,7 +585,19 @@
      "heb"
     ],
     "a": 0,
-    "x": "Movement to a destination (*naar de markt*) → **zijn**."
+    "x": "Movement to a destination (*naar de markt*) → **zijn**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Ik _____ naar mijn werk gelopen.",
+      "o": [
+       "ben",
+       "heb"
+      ],
+      "a": 0,
+      "x": "Movement to a destination (*naar mijn werk*) → **zijn**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -345,13 +605,33 @@
     "a": [
      "gebeurd"
     ],
-    "x": "*ge-* is already a prefix → no extra ge-. Stem *gebeur* → **-d**."
+    "x": "*ge-* is already a prefix → no extra ge-. Stem *gebeur* → **-d**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Ik heb het hem al _____.** (vertellen, participle)",
+      "a": [
+       "verteld"
+      ],
+      "x": "*ver-* is a prefix → no ge-. Stem *vertel* → **-d**."
+     }
+    ]
    },
    {
     "t": "type",
     "q": "**Zij heeft de rekening al _____.** (betalen, participle)",
     "a": [
      "betaald"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Ik heb een pizza _____.** (bestellen, participle)",
+      "a": [
+       "besteld"
+      ],
+      "x": "*be-* is a prefix → no ge-."
+     }
     ]
    },
    {
@@ -359,13 +639,30 @@
     "q": "**Hebben jullie die film al _____?** (zien, participle)",
     "a": [
      "gezien"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Heb je het nieuws al _____?** (lezen, participle)",
+      "a": [
+       "gelezen"
+      ]
+     }
     ]
    },
    {
     "t": "tf",
     "q": "*fietsen* → *gefietsd*",
     "a": false,
-    "x": "*fiets* ends in **s** (in 't kofschip) → ==gefietst==."
+    "x": "*fiets* ends in **s** (in 't kofschip) → ==gefietst==.",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "*koken* → *gekookd*",
+      "a": false,
+      "x": "*kook* ends in **k** (in 't kofschip) → ==gekookt==."
+     }
+    ]
    },
    {
     "t": "order",
@@ -374,13 +671,32 @@
      "Gisteren ben ik laat naar bed gegaan.",
      "Ik ben gisteren laat naar bed gegaan."
     ],
-    "keepCap": true
+    "keepCap": true,
+    "vars": [
+     {
+      "t": "order",
+      "q": "*Last week I went to the dentist.*",
+      "a": [
+       "Vorige week ben ik naar de tandarts gegaan.",
+       "Ik ben vorige week naar de tandarts gegaan."
+      ]
+     }
+    ]
    },
    {
     "t": "type",
     "q": "**Het is gelukkig droog _____.** (worden, participle)",
     "a": [
      "geworden"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Het is erg koud _____.** (worden, participle)",
+      "a": [
+       "geworden"
+      ]
+     }
     ]
    },
    {
@@ -391,6 +707,16 @@
      "Wij zijn thuisgebleven.",
      "We zijn thuis gebleven.",
      "Wij zijn thuis gebleven."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Translate: *We stayed in the car.*",
+      "a": [
+       "We zijn in de auto gebleven.",
+       "Wij zijn in de auto gebleven."
+      ]
+     }
     ]
    }
   ],
@@ -401,7 +727,17 @@
     "a": [
      "gepraat"
     ],
-    "x": "Stem *praat* already ends in t → no extra t: ==gepraat=="
+    "x": "Stem *praat* already ends in t → no extra t: ==gepraat==",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Hij heeft de hele dag _____.** (wachten, participle)",
+      "a": [
+       "gewacht"
+      ],
+      "x": "Stem *wacht* already ends in t → no extra t: ==gewacht=="
+     }
+    ]
    },
    {
     "t": "mc",
@@ -412,26 +748,65 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*blijven* takes **zijn**: ik ben gebleven."
+    "x": "*blijven* takes **zijn**: ik ben gebleven.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Mijn zoon _____ gisteren thuisgebleven.",
+      "o": [
+       "is",
+       "heeft"
+      ],
+      "a": 0,
+      "x": "*blijven* takes **zijn**: hij is gebleven."
+     }
+    ]
    },
    {
     "t": "type",
     "q": "**Heb jij je moeder al _____?** (bellen, participle)",
     "a": [
      "gebeld"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Heb je je tanden al _____?** (poetsen, participle)",
+      "a": [
+       "gepoetst"
+      ]
+     }
     ]
    },
    {
     "t": "tf",
     "q": "This is correct: *Ik heb naar Amsterdam gegaan.*",
     "a": false,
-    "x": "*gaan* takes **zijn**: ==Ik ben naar Amsterdam gegaan.=="
+    "x": "*gaan* takes **zijn**: ==Ik ben naar Amsterdam gegaan.==",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "This is correct: *We hebben naar huis gefietst.*",
+      "a": false,
+      "x": "Movement to a destination takes **zijn**: ==We zijn naar huis gefietst.=="
+     }
+    ]
    },
    {
     "t": "type",
     "q": "Make it perfectum: **Ik werk in de tuin.**",
     "a": [
      "Ik heb in de tuin gewerkt."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Make it perfectum: **We koken samen.**",
+      "a": [
+       "We hebben samen gekookt.",
+       "Wij hebben samen gekookt."
+      ]
+     }
     ]
    },
    {
@@ -440,6 +815,16 @@
     "a": [
      "We hebben in het park gevoetbald.",
      "In het park hebben we gevoetbald."
+    ],
+    "vars": [
+     {
+      "t": "order",
+      "q": "*We cycled in the forest.*",
+      "a": [
+       "We hebben in het bos gefietst.",
+       "In het bos hebben we gefietst."
+      ]
+     }
     ]
    }
   ]

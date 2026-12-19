@@ -15,76 +15,280 @@
    "nl": "de aanbieding",
    "en": "special offer",
    "ex": "Kaas is deze week in de aanbieding.",
-   "cz": "aanbieding"
+   "cz": "aanbieding",
+   "more": [
+    [
+     "Deze schoenen zijn in de aanbieding.",
+     "aanbieding",
+     ""
+    ],
+    [
+     "Ik koop alleen dingen in de aanbieding.",
+     "aanbieding",
+     ""
+    ],
+    [
+     "Welke aanbiedingen zijn er deze week?",
+     "aanbiedingen",
+     "plural"
+    ]
+   ]
   },
   {
    "nl": "afrekenen",
    "en": "to pay (at the checkout)",
    "ex": "Je kunt hier ook zelf afrekenen.",
-   "cz": "afrekenen"
+   "cz": "afrekenen",
+   "more": [
+    [
+     "Waar kan ik afrekenen?",
+     "afrekenen",
+     "infinitive"
+    ],
+    [
+     "U kunt bij de kassa afrekenen.",
+     "afrekenen",
+     "infinitive"
+    ],
+    [
+     "Mag ik met de pin afrekenen?",
+     "afrekenen",
+     "infinitive"
+    ]
+   ]
   },
   {
    "nl": "meenemen",
    "en": "to take along, bring",
    "ex": "Neem je een tas mee?",
    "cz": "mee",
-   "form": "-"
+   "form": "-",
+   "more": [
+    [
+     "Wil je brood meenemen?",
+     "meenemen",
+     "infinitive"
+    ],
+    [
+     "Ik neem de kinderen mee naar de markt.",
+     "mee",
+     "-"
+    ],
+    [
+     "Mag ik mijn hond meenemen?",
+     "meenemen",
+     "infinitive"
+    ]
+   ]
   },
   {
    "nl": "de kassa",
    "en": "checkout, till",
    "ex": "Er staat een lange rij bij de kassa.",
-   "cz": "kassa"
+   "cz": "kassa",
+   "more": [
+    [
+     "Je betaalt bij de kassa.",
+     "kassa",
+     ""
+    ],
+    [
+     "Bij de kassa staat niemand.",
+     "kassa",
+     ""
+    ],
+    [
+     "Er is maar één kassa open.",
+     "kassa",
+     ""
+    ]
+   ]
   },
   {
    "nl": "het bonnetje",
    "en": "receipt",
    "ex": "Wilt u het bonnetje?",
-   "cz": "bonnetje"
+   "cz": "bonnetje",
+   "more": [
+    [
+     "Bewaar het bonnetje goed.",
+     "bonnetje",
+     ""
+    ],
+    [
+     "Zonder bonnetje kunt u niet omruilen.",
+     "bonnetje",
+     ""
+    ],
+    [
+     "Ik heb het bonnetje weggegooid.",
+     "bonnetje",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de bezorging",
    "en": "delivery",
    "ex": "De bezorging is gratis vanaf vijftig euro.",
-   "cz": "bezorging"
+   "cz": "bezorging",
+   "more": [
+    [
+     "De bezorging duurt twee dagen.",
+     "bezorging",
+     ""
+    ],
+    [
+     "Wat kost de bezorging?",
+     "bezorging",
+     ""
+    ],
+    [
+     "Bij deze winkel is de bezorging altijd snel.",
+     "bezorging",
+     ""
+    ]
+   ]
   },
   {
    "nl": "ophalen",
    "en": "to pick up, collect",
    "ex": "Ik kom het morgen ophalen.",
-   "cz": "ophalen"
+   "cz": "ophalen",
+   "more": [
+    [
+     "Kun jij de kinderen ophalen?",
+     "ophalen",
+     "infinitive"
+    ],
+    [
+     "Wanneer kom je het pakketje ophalen?",
+     "ophalen",
+     "infinitive"
+    ],
+    [
+     "Mijn man moet het brood nog ophalen.",
+     "ophalen",
+     "infinitive"
+    ]
+   ]
   },
   {
    "nl": "het pakketje",
    "en": "parcel",
    "ex": "Het pakketje is nog niet bezorgd.",
-   "cz": "pakketje"
+   "cz": "pakketje",
+   "more": [
+    [
+     "Mijn pakketje is bij de buren.",
+     "pakketje",
+     ""
+    ],
+    [
+     "Ik wacht op een pakketje.",
+     "pakketje",
+     ""
+    ],
+    [
+     "De bezorger brengt drie pakketjes.",
+     "pakketjes",
+     "plural"
+    ]
+   ]
   },
   {
    "nl": "vers",
    "en": "fresh",
    "ex": "Op de markt is de vis altijd vers.",
-   "cz": "vers"
+   "cz": "vers",
+   "more": [
+    [
+     "Is het brood vers?",
+     "vers",
+     ""
+    ],
+    [
+     "Ik koop altijd vers fruit.",
+     "vers",
+     ""
+    ],
+    [
+     "Deze vis is niet vers.",
+     "vers",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de prijs",
    "en": "price",
    "ex": "De prijzen zijn weer omhooggegaan.",
    "cz": "prijzen",
-   "form": "plural"
+   "form": "plural",
+   "more": [
+    [
+     "Wat is de prijs van deze jas?",
+     "prijs",
+     ""
+    ],
+    [
+     "De prijs is te hoog.",
+     "prijs",
+     ""
+    ],
+    [
+     "Op de markt zijn de prijzen laag.",
+     "prijzen",
+     "plural"
+    ]
+   ]
   },
   {
    "nl": "omruilen",
    "en": "to exchange (a product)",
    "ex": "Kan ik deze broek nog omruilen?",
-   "cz": "omruilen"
+   "cz": "omruilen",
+   "more": [
+    [
+     "Kan ik dit omruilen?",
+     "omruilen",
+     "infinitive"
+    ],
+    [
+     "Ik wil deze schoenen omruilen.",
+     "omruilen",
+     "infinitive"
+    ],
+    [
+     "U mag het binnen dertig dagen omruilen.",
+     "omruilen",
+     "infinitive"
+    ]
+   ]
   },
   {
    "nl": "uitgeven",
    "en": "to spend (money)",
    "ex": "Hoeveel geef je per week uit aan eten?",
    "cz": "uit",
-   "form": "-"
+   "form": "-",
+   "more": [
+    [
+     "Ik wil niet te veel geld uitgeven.",
+     "uitgeven",
+     "infinitive"
+    ],
+    [
+     "Hoeveel wil je uitgeven aan een cadeau?",
+     "uitgeven",
+     "infinitive"
+    ],
+    [
+     "Ze geeft veel geld uit aan kleren.",
+     "uit",
+     "-"
+    ]
+   ]
   }
  ],
  "read": {
@@ -298,6 +502,16 @@
     "a": [
      "Ik bel je morgen op.",
      "Morgen bel ik je op."
+    ],
+    "vars": [
+     {
+      "t": "order",
+      "q": "*I'm getting up early tomorrow.*",
+      "a": [
+       "Ik sta morgen vroeg op.",
+       "Morgen sta ik vroeg op."
+      ]
+     }
     ]
    },
    {
@@ -305,6 +519,15 @@
     "q": "**Neem je een tas ___?** (meenemen, present)",
     "a": [
      "mee"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Ik _____ mijn moeder vanavond op.** (opbellen, present)",
+      "a": [
+       "bel"
+      ]
+     }
     ]
    },
    {
@@ -312,6 +535,15 @@
     "q": "Perfectum: **Ik heb mijn jas _____.** (omruilen, participle)",
     "a": [
      "omgeruild"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Perfectum: **Ik heb de kinderen _____.** (ophalen, participle)",
+      "a": [
+       "opgehaald"
+      ]
+     }
     ]
    },
    {
@@ -323,13 +555,34 @@
      "open … gaat"
     ],
     "a": 0,
-    "keep": true
+    "keep": true,
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Om zes uur ___ de winkel ___.",
+      "o": [
+       "gaat … dicht",
+       "dichtgaat … –",
+       "dicht … gaat"
+      ],
+      "a": 0
+     }
+    ]
    },
    {
     "t": "type",
     "q": "Perfectum: **We hebben met de pin _____.** (afrekenen, participle)",
     "a": [
      "afgerekend"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Perfectum: **We hebben veel geld _____.** (uitgeven, participle)",
+      "a": [
+       "uitgegeven"
+      ]
+     }
     ]
    },
    {
@@ -338,7 +591,17 @@
     "a": [
      "opstaan"
     ],
-    "x": "With a modal (*moet*) the verb stays whole at the end."
+    "x": "With a modal (*moet*) the verb stays whole at the end.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Ik wil de kinderen om drie uur _____.** (ophalen, infinitive)",
+      "a": [
+       "ophalen"
+      ],
+      "x": "With a modal (*wil*) the verb stays whole at the end."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -348,7 +611,19 @@
      "Ik heb de rekening gebetaald.",
      "Ik heb de rekening begetaald."
     ],
-    "a": 0
+    "a": 0,
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Which sentence is correct?",
+      "o": [
+       "Ik heb het pakketje besteld.",
+       "Ik heb het pakketje gebesteld.",
+       "Ik heb het pakketje begesteld."
+      ],
+      "a": 0
+     }
+    ]
    },
    {
     "t": "order",
@@ -357,20 +632,47 @@
      "Na vier uur gaan de prijzen omlaag.",
      "De prijzen gaan na vier uur omlaag."
     ],
-    "keepCap": true
+    "keepCap": true,
+    "vars": [
+     {
+      "t": "order",
+      "q": "*On Sunday the shops open at twelve.*",
+      "a": [
+       "Op zondag gaan de winkels om twaalf uur open.",
+       "De winkels gaan op zondag om twaalf uur open."
+      ]
+     }
+    ]
    },
    {
     "t": "type",
     "q": "Perfectum: **Hij is gisteren even _____.** (langskomen, participle)",
     "a": [
      "langsgekomen"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Perfectum: **Ze is gisteren _____.** (aankomen, participle)",
+      "a": [
+       "aangekomen"
+      ]
+     }
     ]
    },
    {
     "t": "tf",
     "q": "The perfectum of *uitgeven* is *uitgegeeft*.",
     "a": false,
-    "x": "*geven* is irregular → *gegeven*, so ==uitgegeven==."
+    "x": "*geven* is irregular → *gegeven*, so ==uitgegeven==.",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "The perfectum of *meenemen* is *meegenomt*.",
+      "a": false,
+      "x": "*nemen* is irregular → *genomen*, so ==meegenomen==."
+     }
+    ]
    },
    {
     "t": "type",
@@ -379,6 +681,17 @@
      "Ik haal vandaag het pakketje op.",
      "Ik haal het pakketje vandaag op.",
      "Vandaag haal ik het pakketje op."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Translate: *I'm exchanging the shoes tomorrow.*",
+      "a": [
+       "Ik ruil morgen de schoenen om.",
+       "Ik ruil de schoenen morgen om.",
+       "Morgen ruil ik de schoenen om."
+      ]
+     }
     ]
    }
   ],
@@ -388,6 +701,15 @@
     "q": "**Ik _____ vandaag het pakketje op.** (ophalen, present)",
     "a": [
      "haal"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Wanneer _____ je de kinderen op?** (ophalen, present)",
+      "a": [
+       "haal"
+      ]
+     }
     ]
    },
    {
@@ -396,7 +718,17 @@
     "a": [
      "opgebeld"
     ],
-    "x": "*ge-* goes between the parts: op-**ge**-beld."
+    "x": "*ge-* goes between the parts: op-**ge**-beld.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Perfectum: **We hebben de tafel _____.** (afruimen, participle)",
+      "a": [
+       "afgeruimd"
+      ],
+      "x": "*ge-* goes between the parts: af-**ge**-ruimd."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -406,7 +738,19 @@
      "Ik omruil de trui morgen."
     ],
     "a": 0,
-    "x": "In a main clause the prefix splits off and goes to the end."
+    "x": "In a main clause the prefix splits off and goes to the end.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Which sentence is correct?",
+      "o": [
+       "Ik bel je vanavond op.",
+       "Ik opbel je vanavond."
+      ],
+      "a": 0,
+      "x": "In a main clause the prefix splits off and goes to the end."
+     }
+    ]
    },
    {
     "t": "type",
@@ -414,12 +758,29 @@
     "a": [
      "omruilen"
     ],
-    "x": "After *wil* the verb stays whole, at the end."
+    "x": "After *wil* the verb stays whole, at the end.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Je moet je schoenen _____.** (uitdoen, infinitive)",
+      "a": [
+       "uitdoen"
+      ],
+      "x": "After *moet* the verb stays whole, at the end."
+     }
+    ]
    },
    {
     "t": "tf",
     "q": "In *Ik bel je morgen op* the *op* stands at the end of the sentence.",
-    "a": true
+    "a": true,
+    "vars": [
+     {
+      "t": "tf",
+      "q": "In *We gaan vanavond uit* the *uit* stands at the end of the sentence.",
+      "a": true
+     }
+    ]
    },
    {
     "t": "order",
@@ -427,6 +788,16 @@
     "a": [
      "We gaan vanavond uit.",
      "Vanavond gaan we uit."
+    ],
+    "vars": [
+     {
+      "t": "order",
+      "q": "*I'm coming along tomorrow.*",
+      "a": [
+       "Ik kom morgen mee.",
+       "Morgen kom ik mee."
+      ]
+     }
     ]
    }
   ]

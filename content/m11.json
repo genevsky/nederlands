@@ -94,96 +94,351 @@
    "nl": "het voornemen",
    "en": "resolution, intention",
    "ex": "Mijn voornemen is: elke dag een halfuur wandelen.",
-   "cz": "voornemen"
+   "cz": "voornemen",
+   "more": [
+    [
+     "Heb jij goede voornemens?",
+     "voornemens",
+     "plural"
+    ],
+    [
+     "Mijn voornemen voor dit jaar is meer lezen.",
+     "voornemen",
+     ""
+    ],
+    [
+     "Na twee weken was ik mijn voornemen al vergeten.",
+     "voornemen",
+     ""
+    ]
+   ]
   },
   {
    "nl": "het doel",
    "en": "goal",
    "ex": "Mijn doel is tien kilometer hardlopen.",
-   "cz": "doel"
+   "cz": "doel",
+   "more": [
+    [
+     "Wat is je doel voor volgend jaar?",
+     "doel",
+     ""
+    ],
+    [
+     "Ik heb mijn doel gehaald!",
+     "doel",
+     ""
+    ],
+    [
+     "Een klein doel is makkelijker vol te houden.",
+     "doel",
+     ""
+    ]
+   ]
   },
   {
    "nl": "gezond",
    "en": "healthy",
    "ex": "Groente en fruit zijn gezond.",
-   "cz": "gezond"
+   "cz": "gezond",
+   "more": [
+    [
+     "Ik wil gezonder leven.",
+     "gezonder",
+     "comparative"
+    ],
+    [
+     "Fietsen is gezond en goedkoop.",
+     "gezond",
+     ""
+    ],
+    [
+     "We eten elke dag een gezonde lunch.",
+     "gezonde",
+     "with -e"
+    ]
+   ]
   },
   {
    "nl": "afvallen",
    "en": "to lose weight",
    "ex": "Mijn buurman wil vijf kilo afvallen.",
-   "cz": "afvallen"
+   "cz": "afvallen",
+   "more": [
+    [
+     "Hij is al drie kilo afgevallen.",
+     "afgevallen",
+     "participle"
+    ],
+    [
+     "Ze zegt dat ze wil afvallen.",
+     "afvallen",
+     "infinitive"
+    ],
+    [
+     "Mijn broer vertelt dat hij elke maand een kilo afvalt.",
+     "afvalt",
+     "present"
+    ]
+   ]
   },
   {
    "nl": "roken",
    "en": "to smoke",
    "ex": "Mijn oom rookt niet meer.",
    "cz": "rookt",
-   "form": "present"
+   "form": "present",
+   "more": [
+    [
+     "Vroeger rookte mijn vader veel.",
+     "rookte",
+     "past"
+    ],
+    [
+     "Hij heeft nooit gerookt.",
+     "gerookt",
+     "participle"
+    ],
+    [
+     "Je mag hier niet roken.",
+     "roken",
+     "infinitive"
+    ]
+   ]
   },
   {
    "nl": "bewegen",
    "en": "to move, get exercise",
    "ex": "Je moet elke dag een halfuur bewegen.",
-   "cz": "bewegen"
+   "cz": "bewegen",
+   "more": [
+    [
+     "Ik beweeg te weinig.",
+     "beweeg",
+     "present"
+    ],
+    [
+     "Kinderen moeten genoeg bewegen.",
+     "bewegen",
+     "infinitive"
+    ],
+    [
+     "Mijn oma beweegt elke dag een uur.",
+     "beweegt",
+     "present"
+    ]
+   ]
   },
   {
    "nl": "hardlopen",
    "en": "to run, go jogging",
    "ex": "Op zondag ga ik hardlopen in het park.",
-   "cz": "hardlopen"
+   "cz": "hardlopen",
+   "more": [
+    [
+     "Ik heb vanochtend een uur hardgelopen.",
+     "hardgelopen",
+     "participle"
+    ],
+    [
+     "Mijn zus wil gaan hardlopen.",
+     "hardlopen",
+     "infinitive"
+    ],
+    [
+     "Ga je mee hardlopen in het bos?",
+     "hardlopen",
+     "infinitive"
+    ]
+   ]
   },
   {
    "nl": "de sportschool",
    "en": "gym",
    "ex": "Ik ga twee keer per week naar de sportschool.",
-   "cz": "sportschool"
+   "cz": "sportschool",
+   "more": [
+    [
+     "De sportschool gaat om zeven uur open.",
+     "sportschool",
+     ""
+    ],
+    [
+     "Hoeveel kost de sportschool per maand?",
+     "sportschool",
+     ""
+    ],
+    [
+     "Ik zie je morgen in de sportschool.",
+     "sportschool",
+     ""
+    ]
+   ]
   },
   {
    "nl": "het abonnement",
    "en": "subscription, membership",
    "ex": "Een abonnement kost dertig euro per maand.",
-   "cz": "abonnement"
+   "cz": "abonnement",
+   "more": [
+    [
+     "Ik heb een abonnement op de krant.",
+     "abonnement",
+     ""
+    ],
+    [
+     "Mijn abonnement stopt in maart.",
+     "abonnement",
+     ""
+    ],
+    [
+     "Hoe kan ik mijn abonnement opzeggen?",
+     "abonnement",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de gewoonte",
    "en": "habit",
    "ex": "Wandelen na het eten is een goede gewoonte.",
-   "cz": "gewoonte"
+   "cz": "gewoonte",
+   "more": [
+    [
+     "Elke dag lezen is een goede gewoonte.",
+     "gewoonte",
+     ""
+    ],
+    [
+     "Ik wil een paar slechte gewoontes veranderen.",
+     "gewoontes",
+     "plural"
+    ],
+    [
+     "Het is een oude gewoonte van mijn vader.",
+     "gewoonte",
+     ""
+    ]
+   ]
   },
   {
    "nl": "minder",
    "en": "less, fewer",
    "ex": "Ik wil minder suiker eten.",
-   "cz": "minder"
+   "cz": "minder",
+   "more": [
+    [
+     "Ik werk minder dan vorig jaar.",
+     "minder",
+     ""
+    ],
+    [
+     "We kijken minder tv.",
+     "minder",
+     ""
+    ],
+    [
+     "Doe minder suiker in je koffie.",
+     "minder",
+     ""
+    ]
+   ]
   },
   {
    "nl": "volhouden",
    "en": "to keep up, stick with",
    "ex": "Ik heb het drie weken volgehouden.",
    "cz": "volgehouden",
-   "form": "participle"
+   "form": "participle",
+   "more": [
+    [
+     "Ik weet niet of ik dit kan volhouden.",
+     "volhouden",
+     "infinitive"
+    ],
+    [
+     "Hij heeft het dieet maar een week volgehouden.",
+     "volgehouden",
+     "participle"
+    ],
+    [
+     "Het is moeilijk om een voornemen vol te houden.",
+     "vol te houden",
+     "te + infinitive"
+    ]
+   ]
   },
   {
    "nl": "lukken",
    "en": "to work out, succeed",
    "ex": "Het lukt niet altijd, maar ik probeer het.",
    "cz": "lukt",
-   "form": "present"
+   "form": "present",
+   "more": [
+    [
+     "Het is me gelukt!",
+     "gelukt",
+     "participle"
+    ],
+    [
+     "Het lukte niet om op tijd te komen.",
+     "lukte",
+     "past"
+    ],
+    [
+     "Ik hoop dat het lukt.",
+     "lukt",
+     "present"
+    ]
+   ]
   },
   {
    "nl": "zich voelen",
    "en": "to feel",
    "ex": "Na het sporten voel ik me beter.",
    "cz": "voel",
-   "form": "present"
+   "form": "present",
+   "more": [
+    [
+     "Hoe voel je je vandaag?",
+     "voel",
+     "present"
+    ],
+    [
+     "Gisteren voelde ik me niet zo goed.",
+     "voelde",
+     "past"
+    ],
+    [
+     "Ze voelt zich vaak moe.",
+     "voelt",
+     "present"
+    ]
+   ]
   },
   {
    "nl": "zich ontspannen",
    "en": "to relax",
    "ex": "In het weekend wil ik me ontspannen.",
    "cz": "ontspannen",
-   "form": "-"
+   "form": "-",
+   "more": [
+    [
+     "Na het werk ontspan ik me met een boek.",
+     "ontspan",
+     "present"
+    ],
+    [
+     "Hoe ontspan jij je in het weekend?",
+     "ontspan",
+     "present"
+    ],
+    [
+     "Op vakantie heb ik me goed ontspannen.",
+     "ontspannen",
+     "participle"
+    ]
+   ]
   }
  ],
  "preps": [
@@ -191,25 +446,93 @@
    "nl": "stoppen met",
    "en": "to stop, give up (doing)",
    "ex": "Op 1 januari stop ik met snoepen.",
-   "cz": "met"
+   "cz": "met",
+   "more": [
+    [
+     "Mijn vader is gestopt met roken.",
+     "met",
+     ""
+    ],
+    [
+     "Wanneer stop je met werken?",
+     "met",
+     ""
+    ],
+    [
+     "Ik wil stoppen met suiker in mijn thee.",
+     "met",
+     ""
+    ]
+   ]
   },
   {
    "nl": "zich aanmelden voor",
    "en": "to sign up for",
    "ex": "Ik meld me aan voor een yogacursus.",
-   "cz": "voor"
+   "cz": "voor",
+   "more": [
+    [
+     "Heb je je al aangemeld voor de cursus?",
+     "voor",
+     ""
+    ],
+    [
+     "We melden ons aan voor een loop van vijf kilometer.",
+     "voor",
+     ""
+    ],
+    [
+     "Ik wil me aanmelden voor de nieuwsbrief.",
+     "voor",
+     ""
+    ]
+   ]
   },
   {
    "nl": "zich ergeren aan",
    "en": "to be annoyed by",
    "ex": "Ik erger me aan de rommel in huis.",
-   "cz": "aan"
+   "cz": "aan",
+   "more": [
+    [
+     "Mijn moeder ergert zich aan lawaai.",
+     "aan",
+     ""
+    ],
+    [
+     "Ik erger me aan mensen die te laat komen.",
+     "aan",
+     ""
+    ],
+    [
+     "Hij ergert zich altijd aan de buren.",
+     "aan",
+     ""
+    ]
+   ]
   },
   {
    "nl": "zich houden aan",
    "en": "to stick to (a plan, a rule)",
    "ex": "Dit jaar houd ik me aan mijn plan.",
-   "cz": "aan"
+   "cz": "aan",
+   "more": [
+    [
+     "Je moet je aan de regels houden.",
+     "aan",
+     ""
+    ],
+    [
+     "Ze houdt zich altijd aan haar afspraken.",
+     "aan",
+     ""
+    ],
+    [
+     "Hou je je aan je voornemen?",
+     "aan",
+     ""
+    ]
+   ]
   }
  ],
  "read": {
@@ -444,7 +767,20 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*ik* → **me**."
+    "x": "*ik* → **me**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "**We voelen _____ thuis in Nederland.**",
+      "o": [
+       "ons",
+       "zich",
+       "we"
+      ],
+      "a": 0,
+      "x": "*we* → **ons**."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -456,7 +792,20 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*hij* → **zich**."
+    "x": "*hij* → **zich**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "**Ze haast _____ naar haar werk.**",
+      "o": [
+       "zich",
+       "haar",
+       "me"
+      ],
+      "a": 0,
+      "x": "*zij* → **zich**."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -468,7 +817,20 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*Morgen* first, then the verb, then the subject, then the pronoun: *Morgen ==meld ik me== aan.*"
+    "x": "*Morgen* first, then the verb, then the subject, then the pronoun: *Morgen ==meld ik me== aan.*",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Which is correct?",
+      "o": [
+       "Vandaag voel ik me beter.",
+       "Vandaag ik voel me beter.",
+       "Vandaag voel me ik beter."
+      ],
+      "a": 0,
+      "x": "*Vandaag* first, then the verb, then the subject, then the pronoun."
+     }
+    ]
    }
   ],
   "items": [
@@ -482,7 +844,20 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*wij* → **ons**."
+    "x": "*wij* → **ons**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "**Jullie vergissen _____ in de datum.**",
+      "o": [
+       "je",
+       "zich",
+       "jullie"
+      ],
+      "a": 0,
+      "x": "*jullie* → **je**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -490,7 +865,17 @@
     "a": [
      "je"
     ],
-    "x": "*je* → **je**: *Voel je ==je== beter?* Two *je*'s in a row is normal."
+    "x": "*je* → **je**: *Voel je ==je== beter?* Two *je*'s in a row is normal.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Erger je _____ niet aan het lawaai?**",
+      "a": [
+       "je"
+      ],
+      "x": "*je* → **je**: *Erger je ==je== niet …?*"
+     }
+    ]
    },
    {
     "t": "type",
@@ -498,7 +883,17 @@
     "a": [
      "zich"
     ],
-    "x": "*zij* → **zich**."
+    "x": "*zij* → **zich**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Mijn zoon heeft _____ aangemeld voor voetbal.**",
+      "a": [
+       "zich"
+      ],
+      "x": "*hij* → **zich**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -506,7 +901,17 @@
     "a": [
      "je"
     ],
-    "x": "*jullie* → **je**: *Jullie hoeven ==je== niet te haasten.*"
+    "x": "*jullie* → **je**: *Jullie hoeven ==je== niet te haasten.*",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**We moeten _____ haasten, de trein vertrekt zo.**",
+      "a": [
+       "ons"
+      ],
+      "x": "*we* → **ons**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -515,13 +920,32 @@
      "u",
      "zich"
     ],
-    "x": "With *u* both **u** and **zich** are correct."
+    "x": "With *u* both **u** and **zich** are correct.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Mevrouw, voelt u _____ al beter?**",
+      "a": [
+       "u",
+       "zich"
+      ],
+      "x": "With *u* both **u** and **zich** are correct."
+     }
+    ]
    },
    {
     "t": "tf",
     "q": "*Ik ben me gisteren verslapen.*\n\nThis sentence is correct.",
     "a": false,
-    "x": "Reflexive verbs take **hebben**: *Ik ==heb== me gisteren verslapen.*"
+    "x": "Reflexive verbs take **hebben**: *Ik ==heb== me gisteren verslapen.*",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "*Hij is zich vanochtend vergist.*\n\nThis sentence is correct.",
+      "a": false,
+      "x": "Reflexive verbs take **hebben**: *Hij ==heeft== zich vergist.*"
+     }
+    ]
    },
    {
     "t": "type",
@@ -530,7 +954,18 @@
      "Vandaag voel ik me veel beter.",
      "Vandaag voel ik mij veel beter."
     ],
-    "x": "*Vandaag* first → verb, subject, pronoun: *Vandaag ==voel ik me==*. No comma."
+    "x": "*Vandaag* first → verb, subject, pronoun: *Vandaag ==voel ik me==*. No comma.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Rewrite, starting with **Op zaterdag**:\n\n*Ik ontspan me in de tuin.*",
+      "a": [
+       "Op zaterdag ontspan ik me in de tuin.",
+       "Op zaterdag ontspan ik mij in de tuin."
+      ],
+      "x": "*Op zaterdag* first → verb, subject, pronoun: *==ontspan ik me==*."
+     }
+    ]
    },
    {
     "t": "type",
@@ -541,7 +976,20 @@
      "Ik wil mij aanmelden voor de sportschool.",
      "Ik wil mij voor de sportschool aanmelden."
     ],
-    "x": "*me* stays after *wil*; the separable verb joins up at the end: *Ik ==wil me== … ==aanmelden==.*"
+    "x": "*me* stays after *wil*; the separable verb joins up at the end: *Ik ==wil me== … ==aanmelden==.*",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Add the modal **moeten**:\n\n*Je meldt je aan bij de receptie.*",
+      "a": [
+       "Je moet je aanmelden bij de receptie.",
+       "Je moet je bij de receptie aanmelden.",
+       "Jij moet je aanmelden bij de receptie.",
+       "Jij moet je bij de receptie aanmelden."
+      ],
+      "x": "*je* stays after *moet*; the separable verb joins up at the end."
+     }
+    ]
    },
    {
     "t": "type",
@@ -552,7 +1000,18 @@
      "Ik ga vroeg naar bed, omdat ik mij moe voel.",
      "Ik ga vroeg naar bed omdat ik mij moe voel."
     ],
-    "x": "In the bijzin *me* stays right after *ik*, and the verb goes to the end: *omdat ik ==me== moe ==voel==*."
+    "x": "In the bijzin *me* stays right after *ik*, and the verb goes to the end: *omdat ik ==me== moe ==voel==*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Combine with **omdat**:\n\n*Hij blijft thuis. Hij voelt zich ziek.*",
+      "a": [
+       "Hij blijft thuis, omdat hij zich ziek voelt.",
+       "Hij blijft thuis omdat hij zich ziek voelt."
+      ],
+      "x": "In the bijzin *zich* stays right after *hij*, the verb goes to the end: *omdat hij zich ziek ==voelt==*."
+     }
+    ]
    },
    {
     "t": "type",
@@ -563,7 +1022,20 @@
      "Ik heb mij aangemeld voor een cursus.",
      "Ik heb mij voor een cursus aangemeld."
     ],
-    "x": "*hebben* + *me*, participle at the end: *Ik ==heb me== … ==aangemeld==.*"
+    "x": "*hebben* + *me*, participle at the end: *Ik ==heb me== … ==aangemeld==.*",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Make it perfectum:\n\n*We vervelen ons op de verjaardag.*",
+      "a": [
+       "We hebben ons verveeld op de verjaardag.",
+       "We hebben ons op de verjaardag verveeld.",
+       "Wij hebben ons verveeld op de verjaardag.",
+       "Wij hebben ons op de verjaardag verveeld."
+      ],
+      "x": "*hebben* + *ons*, participle at the end: *We ==hebben ons== … ==verveeld==.*"
+     }
+    ]
    },
    {
     "t": "order",
@@ -574,7 +1046,19 @@
      "Ik verveel me vaak op zondag.",
      "Vaak verveel ik me op zondag."
     ],
-    "x": "*me* comes right after *verveel ik* (or *ik verveel*)."
+    "x": "*me* comes right after *verveel ik* (or *ik verveel*).",
+    "vars": [
+     {
+      "t": "order",
+      "q": "*I always relax on Saturdays.*",
+      "a": [
+       "Op zaterdag ontspan ik me altijd.",
+       "Ik ontspan me op zaterdag altijd.",
+       "Ik ontspan me altijd op zaterdag."
+      ],
+      "x": "*me* comes right after *ontspan ik* (or *ik ontspan*)."
+     }
+    ]
    },
    {
     "t": "type",
@@ -583,7 +1067,18 @@
      "Heb je je aangemeld?",
      "Heb jij je aangemeld?"
     ],
-    "x": "*Heb je* + *je* + participle: *Heb je ==je== aangemeld?*"
+    "x": "*Heb je* + *je* + participle: *Heb je ==je== aangemeld?*",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Translate: *Did you relax?* (use *je*)",
+      "a": [
+       "Heb je je ontspannen?",
+       "Heb jij je ontspannen?"
+      ],
+      "x": "*Heb je* + *je* + participle: *Heb je ==je== ontspannen?*"
+     }
+    ]
    }
   ],
   "review": [
@@ -593,7 +1088,17 @@
     "a": [
      "zich"
     ],
-    "x": "*zij* (plural) → **zich**."
+    "x": "*zij* (plural) → **zich**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Mijn ouders ergeren _____ aan het vuurwerk.**",
+      "a": [
+       "zich"
+      ],
+      "x": "*zij* (plural) → **zich**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -602,7 +1107,18 @@
      "me",
      "mij"
     ],
-    "x": "*ik* → **me**: *Ik heb ==me== vergist.*"
+    "x": "*ik* → **me**: *Ik heb ==me== vergist.*",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Ik heb _____ aangemeld voor de cursus.**",
+      "a": [
+       "me",
+       "mij"
+      ],
+      "x": "*ik* → **me**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -611,7 +1127,18 @@
      "Gisteren haastte ik me naar het station.",
      "Gisteren haastte ik mij naar het station."
     ],
-    "x": "*Gisteren* first → *haastte ik me*. No comma."
+    "x": "*Gisteren* first → *haastte ik me*. No comma.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Rewrite, starting with **Vorige week**:\n\n*We verveelden ons op het feest.*",
+      "a": [
+       "Vorige week verveelden we ons op het feest.",
+       "Vorige week verveelden wij ons op het feest."
+      ],
+      "x": "*Vorige week* first → *verveelden we ons*. No comma."
+     }
+    ]
    },
    {
     "t": "type",
@@ -619,7 +1146,20 @@
     "a": [
      "Hij zegt dat hij zich beter voelt."
     ],
-    "x": "In the bijzin *zich* stays after *hij*, the verb goes to the end: *dat hij ==zich== beter ==voelt==*."
+    "x": "In the bijzin *zich* stays after *hij*, the verb goes to the end: *dat hij ==zich== beter ==voelt==*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Combine with **dat**:\n\n*Ze zegt het volgende: ze ergert zich aan de buren.*",
+      "a": [
+       "Ze zegt dat ze zich aan de buren ergert.",
+       "Ze zegt dat ze zich ergert aan de buren.",
+       "Zij zegt dat ze zich aan de buren ergert.",
+       "Zij zegt dat ze zich ergert aan de buren."
+      ],
+      "x": "In the bijzin *zich* stays after *ze*, and the verb goes to the end (the *aan* phrase may follow it)."
+     }
+    ]
    },
    {
     "t": "type",
@@ -627,7 +1167,17 @@
     "a": [
      "je"
     ],
-    "x": "*je* → **je**."
+    "x": "*je* → **je**.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Hoe voel je _____ vandaag?**",
+      "a": [
+       "je"
+      ],
+      "x": "*je* → **je**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -635,7 +1185,17 @@
     "a": [
      "ons"
     ],
-    "x": "*we* → **ons**: *zich houden aan*."
+    "x": "*we* → **ons**: *zich houden aan*.",
+    "vars": [
+     {
+      "t": "type",
+      "q": "**Jullie moeten _____ goed voorbereiden.**",
+      "a": [
+       "je"
+      ],
+      "x": "*jullie* → **je**: *zich voorbereiden*."
+     }
+    ]
    },
    {
     "t": "type",
@@ -646,7 +1206,18 @@
      "Ik versliep me.",
      "Ik versliep mij."
     ],
-    "x": "*zich verslapen*: perfectum *Ik ==heb me verslapen==*, or past *Ik ==versliep me==* (like *sliep*, Les 3)."
+    "x": "*zich verslapen*: perfectum *Ik ==heb me verslapen==*, or past *Ik ==versliep me==* (like *sliep*, Les 3).",
+    "vars": [
+     {
+      "t": "type",
+      "q": "Translate: *She is in a hurry.* (use *zich haasten*)",
+      "a": [
+       "Ze haast zich.",
+       "Zij haast zich."
+      ],
+      "x": "*zij* → **zich**: *Ze haast ==zich==.*"
+     }
+    ]
    }
   ]
  },

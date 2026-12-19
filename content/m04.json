@@ -15,76 +15,280 @@
    "nl": "de mentor",
    "en": "form tutor (secondary school)",
    "ex": "De mentor van mijn dochter heeft ons gemaild.",
-   "cz": "mentor"
+   "cz": "mentor",
+   "more": [
+    [
+     "Ik bel de mentor morgen.",
+     "mentor",
+     ""
+    ],
+    [
+     "De mentor helpt de leerlingen.",
+     "mentor",
+     ""
+    ],
+    [
+     "Wie is de mentor van jouw zoon?",
+     "mentor",
+     ""
+    ]
+   ]
   },
   {
    "nl": "het cijfer",
    "en": "grade, mark",
    "ex": "Een zeven voor wiskunde is een mooi cijfer.",
-   "cz": "cijfer"
+   "cz": "cijfer",
+   "more": [
+    [
+     "Wat voor cijfer heb je gehaald?",
+     "cijfer",
+     ""
+    ],
+    [
+     "Mijn zoon heeft goede cijfers.",
+     "cijfers",
+     "plural"
+    ],
+    [
+     "Een vijf is een slecht cijfer.",
+     "cijfer",
+     ""
+    ]
+   ]
   },
   {
    "nl": "het huiswerk",
    "en": "homework",
    "ex": "Hij maakt zijn huiswerk meestal na het eten.",
-   "cz": "huiswerk"
+   "cz": "huiswerk",
+   "more": [
+    [
+     "Heb je je huiswerk al gemaakt?",
+     "huiswerk",
+     ""
+    ],
+    [
+     "Ik help mijn dochter met haar huiswerk.",
+     "huiswerk",
+     ""
+    ],
+    [
+     "Na school maakt hij eerst zijn huiswerk.",
+     "huiswerk",
+     ""
+    ]
+   ]
   },
   {
    "nl": "de toets",
    "en": "test (at school)",
    "ex": "Morgen heeft ze een toets voor Frans.",
-   "cz": "toets"
+   "cz": "toets",
+   "more": [
+    [
+     "Hoe ging de toets?",
+     "toets",
+     ""
+    ],
+    [
+     "Volgende week heeft hij drie toetsen.",
+     "toetsen",
+     "plural"
+    ],
+    [
+     "Ze leert voor een toets.",
+     "toets",
+     ""
+    ]
+   ]
   },
   {
    "nl": "het rapport",
    "en": "school report",
    "ex": "Voor de kerst krijgen de leerlingen hun rapport.",
-   "cz": "rapport"
+   "cz": "rapport",
+   "more": [
+    [
+     "Het rapport is goed!",
+     "rapport",
+     ""
+    ],
+    [
+     "Wanneer krijgt je dochter haar rapport?",
+     "rapport",
+     ""
+    ],
+    [
+     "Op zijn rapport staat een acht voor Engels.",
+     "rapport",
+     ""
+    ]
+   ]
   },
   {
    "nl": "zich zorgen maken",
    "en": "to worry",
    "ex": "Ik maak me zorgen over zijn cijfers.",
    "cz": "zorgen",
-   "form": "-"
+   "form": "-",
+   "more": [
+    [
+     "Maak je geen zorgen!",
+     "zorgen",
+     "-"
+    ],
+    [
+     "Mijn moeder maakt zich altijd zorgen.",
+     "zorgen",
+     "-"
+    ],
+    [
+     "We maken ons zorgen over de toets.",
+     "zorgen",
+     "-"
+    ]
+   ]
   },
   {
    "nl": "het gesprek",
    "en": "conversation, meeting",
    "ex": "Het gesprek duurde maar tien minuten.",
-   "cz": "gesprek"
+   "cz": "gesprek",
+   "more": [
+    [
+     "Ik heb morgen een gesprek met de mentor.",
+     "gesprek",
+     ""
+    ],
+    [
+     "Het was een goed gesprek.",
+     "gesprek",
+     ""
+    ],
+    [
+     "Hoe lang duurt het gesprek?",
+     "gesprek",
+     ""
+    ]
+   ]
   },
   {
    "nl": "verbeteren",
    "en": "to improve",
    "ex": "Hij wil zijn cijfer voor wiskunde verbeteren.",
-   "cz": "verbeteren"
+   "cz": "verbeteren",
+   "more": [
+    [
+     "Hoe kan ik mijn Nederlands verbeteren?",
+     "verbeteren",
+     "infinitive"
+    ],
+    [
+     "Haar cijfers verbeteren elke maand.",
+     "verbeteren",
+     "present"
+    ],
+    [
+     "Hij heeft zijn cijfer verbeterd.",
+     "verbeterd",
+     "participle"
+    ]
+   ]
   },
   {
    "nl": "moeite hebben met",
    "en": "to struggle with",
    "ex": "Ze heeft moeite met Franse grammatica.",
    "cz": "moeite",
-   "form": "-"
+   "form": "-",
+   "more": [
+    [
+     "Hij heeft moeite met lezen.",
+     "moeite",
+     "-"
+    ],
+    [
+     "Heb je moeite met de nieuwe stof?",
+     "moeite",
+     "-"
+    ],
+    [
+     "Veel kinderen hebben moeite met wiskunde.",
+     "moeite",
+     "-"
+    ]
+   ]
   },
   {
    "nl": "de bijles",
    "en": "tutoring",
    "ex": "Hij krijgt twee keer per week bijles.",
-   "cz": "bijles"
+   "cz": "bijles",
+   "more": [
+    [
+     "Mijn zoon heeft bijles nodig.",
+     "bijles",
+     ""
+    ],
+    [
+     "Bijles is duur.",
+     "Bijles",
+     ""
+    ],
+    [
+     "Ze geeft bijles in wiskunde.",
+     "bijles",
+     ""
+    ]
+   ]
   },
   {
    "nl": "het voorstel",
    "en": "proposal, suggestion",
    "ex": "Ik heb een voorstel: we praten over een maand weer.",
-   "cz": "voorstel"
+   "cz": "voorstel",
+   "more": [
+    [
+     "Wat vind je van mijn voorstel?",
+     "voorstel",
+     ""
+    ],
+    [
+     "De mentor doet een voorstel.",
+     "voorstel",
+     ""
+    ],
+    [
+     "Dat is een goed voorstel.",
+     "voorstel",
+     ""
+    ]
+   ]
   },
   {
    "nl": "afspreken",
    "en": "to agree, arrange",
    "ex": "We spreken af dat hij elke dag een half uur oefent.",
    "cz": "spreken",
-   "form": "present"
+   "form": "present",
+   "more": [
+    [
+     "Zullen we morgen afspreken?",
+     "afspreken",
+     "infinitive"
+    ],
+    [
+     "We hebben om acht uur afgesproken.",
+     "afgesproken",
+     "participle"
+    ],
+    [
+     "Waar spreken we af?",
+     "spreken",
+     "present"
+    ]
+   ]
   }
  ],
  "read": {
@@ -296,6 +500,15 @@
     "q": "Finish: *Noor maakt haar huiswerk niet, …* (because she finds planning difficult)",
     "a": [
      "omdat ze plannen moeilijk vindt."
+    ],
+    "vars": [
+     {
+      "t": "order",
+      "q": "Finish: *Ik ga niet mee, …* (because I have a test tomorrow)",
+      "a": [
+       "omdat ik morgen een toets heb."
+      ]
+     }
     ]
    },
    {
@@ -307,7 +520,19 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "*ik ben ziek* has normal word order → **want**. With *omdat*: *omdat ik ziek ben*."
+    "x": "*ik ben ziek* has normal word order → **want**. With *omdat*: *omdat ik ziek ben*.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "We gaan niet naar het park, _____ het is te koud.",
+      "o": [
+       "want",
+       "omdat"
+      ],
+      "a": 0,
+      "x": "*het is te koud* has normal word order → **want**. With *omdat*: *omdat het te koud is*."
+     }
+    ]
    },
    {
     "t": "mc",
@@ -317,13 +542,34 @@
      "ben ziek"
     ],
     "a": 0,
-    "keep": true
+    "keep": true,
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Hij komt niet, omdat hij _____.",
+      "o": [
+       "moe is",
+       "is moe"
+      ],
+      "a": 0
+     }
+    ]
    },
    {
     "t": "type",
     "q": "Combine with **omdat**:\n\n*Ik kom niet. Ik heb een vergadering.*",
     "a": [
      "Ik kom niet, omdat ik een vergadering heb."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Combine with **omdat**:\n\n*Ik bel de mentor. Ik heb een vraag.*",
+      "a": [
+       "Ik bel de mentor, omdat ik een vraag heb.",
+       "Ik bel de mentor omdat ik een vraag heb."
+      ]
+     }
     ]
    },
    {
@@ -331,6 +577,15 @@
     "q": "Combine with **dat**:\n\n*Ik denk het volgende: het is een goed idee.*",
     "a": [
      "Ik denk dat het een goed idee is."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Combine with **dat**:\n\n*Ik denk het volgende: de toets is moeilijk.*",
+      "a": [
+       "Ik denk dat de toets moeilijk is."
+      ]
+     }
     ]
    },
    {
@@ -339,7 +594,16 @@
     "a": [
      "Als het regent, blijven we thuis."
     ],
-    "keepCap": true
+    "keepCap": true,
+    "vars": [
+     {
+      "t": "order",
+      "q": "Start with the **als**-clause: *If you are ill, you stay at home.*",
+      "a": [
+       "Als je ziek bent, blijf je thuis."
+      ]
+     }
+    ]
    },
    {
     "t": "mc",
@@ -349,26 +613,64 @@
      "ze kan"
     ],
     "a": 0,
-    "keep": true
+    "keep": true,
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Als het morgen mooi weer is, _____ naar het strand.",
+      "o": [
+       "gaan we",
+       "we gaan"
+      ],
+      "a": 0
+     }
+    ]
    },
    {
     "t": "type",
     "q": "Combine with **omdat** (careful: separable verb!):\n\n*Ik ga vroeg naar bed. Ik sta morgen om vijf uur op.*",
     "a": [
      "Ik ga vroeg naar bed, omdat ik morgen om vijf uur opsta."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Combine with **omdat** (careful: separable verb!):\n\n*Ik ben moe. Ik sta elke dag om zes uur op.*",
+      "a": [
+       "Ik ben moe, omdat ik elke dag om zes uur opsta.",
+       "Ik ben moe omdat ik elke dag om zes uur opsta."
+      ]
+     }
     ]
    },
    {
     "t": "tf",
     "q": "This is correct: *Ik weet dat hij heeft zijn huiswerk gemaakt.*",
     "a": false,
-    "x": "Verbs go to the end: *…dat hij zijn huiswerk ==heeft gemaakt==* (or *==gemaakt heeft==*)."
+    "x": "Verbs go to the end: *…dat hij zijn huiswerk ==heeft gemaakt==* (or *==gemaakt heeft==*).",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "This is correct: *Ik denk dat ze heeft de toets gehaald.*",
+      "a": false,
+      "x": "Verbs go to the end: *…dat ze de toets ==heeft gehaald==* (or *==gehaald heeft==*)."
+     }
+    ]
    },
    {
     "t": "type",
     "q": "Fill in: **Ik weet niet of hij morgen _____.** (komen, present)",
     "a": [
      "komt"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Fill in: **Ik weet niet of de winkel morgen open _____.** (zijn, present)",
+      "a": [
+       "is"
+      ]
+     }
     ]
    },
    {
@@ -376,6 +678,15 @@
     "q": "*The mentor says that Noor is doing well.*",
     "a": [
      "De mentor zegt dat Noor het goed doet."
+    ],
+    "vars": [
+     {
+      "t": "order",
+      "q": "*My son says that the test is easy.*",
+      "a": [
+       "Mijn zoon zegt dat de toets makkelijk is."
+      ]
+     }
     ]
    },
    {
@@ -387,6 +698,18 @@
      "Ik hoop dat jij kunt komen.",
      "Ik hoop dat jij kan komen.",
      "Ik hoop dat je komen kunt."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Translate: *I think that she can help.*",
+      "a": [
+       "Ik denk dat ze kan helpen.",
+       "Ik denk dat zij kan helpen.",
+       "Ik denk dat ze helpen kan.",
+       "Ik denk dat zij helpen kan."
+      ]
+     }
     ]
    }
   ],
@@ -397,6 +720,16 @@
     "a": [
      "Ik blijf thuis, omdat ik moe ben.",
      "Ik blijf thuis omdat ik moe ben."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Combine with **omdat**:\n\n*Ik neem een taxi. Het regent.*",
+      "a": [
+       "Ik neem een taxi, omdat het regent.",
+       "Ik neem een taxi omdat het regent."
+      ]
+     }
     ]
    },
    {
@@ -408,7 +741,19 @@
     ],
     "a": 0,
     "keep": true,
-    "x": "After *dat* the verb goes to the **end**."
+    "x": "After *dat* the verb goes to the **end**.",
+    "vars": [
+     {
+      "t": "mc",
+      "q": "Ik weet dat hij _____.",
+      "o": [
+       "thuis is",
+       "is thuis"
+      ],
+      "a": 0,
+      "x": "After *dat* the verb goes to the **end**."
+     }
+    ]
    },
    {
     "t": "type",
@@ -416,19 +761,48 @@
     "a": [
      "Als het mooi weer is, gaan we naar het strand.",
      "Als het mooi weer is gaan we naar het strand."
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Combine with **als**, starting with the *als*-clause:\n\n*Je hebt tijd. We drinken koffie.*",
+      "a": [
+       "Als je tijd hebt, drinken we koffie.",
+       "Als je tijd hebt drinken we koffie.",
+       "Als jij tijd hebt, drinken we koffie.",
+       "Als je tijd hebt, drinken wij koffie."
+      ]
+     }
     ]
    },
    {
     "t": "tf",
     "q": "This is correct: *Ik hoop dat je komt morgen.*",
     "a": false,
-    "x": "The verb goes to the end of the *dat*-clause: ==Ik hoop dat je morgen komt.=="
+    "x": "The verb goes to the end of the *dat*-clause: ==Ik hoop dat je morgen komt.==",
+    "vars": [
+     {
+      "t": "tf",
+      "q": "This is correct: *Ik denk dat hij komt vanavond.*",
+      "a": false,
+      "x": "The verb goes to the end of the *dat*-clause: ==Ik denk dat hij vanavond komt.=="
+     }
+    ]
    },
    {
     "t": "order",
     "q": "*I think that the mentor is nice.*",
     "a": [
      "Ik denk dat de mentor aardig is."
+    ],
+    "vars": [
+     {
+      "t": "order",
+      "q": "*I know that the test is difficult.*",
+      "a": [
+       "Ik weet dat de toets moeilijk is."
+      ]
+     }
     ]
    },
    {
@@ -436,6 +810,15 @@
     "q": "Fill in: **Ik weet niet of de les morgen _____.** (beginnen, present)",
     "a": [
      "begint"
+    ],
+    "vars": [
+     {
+      "t": "type",
+      "q": "Fill in: **Ik vraag of de bus om acht uur _____.** (vertrekken, present)",
+      "a": [
+       "vertrekt"
+      ]
+     }
     ]
    }
   ]

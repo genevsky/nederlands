@@ -122,6 +122,8 @@ def gate_check(m, mid):
         need(not bad, f"{where}: asks for forms not taught yet: {', '.join(sorted(bad))}")
 
     check(produced(m.get("personal")), before, "personal (warm-up, before any explanation)")
+    check(produced(all_vars(m)), self_, "vars (twin exercises)")
+    check([e[1] for w in m["words"] + m.get("preps", []) for e in w.get("more", [])], self_, "words.more")
     if m.get("kind") == "les":
         check(produced(m["discover"]["qs"]), self_, "discover.qs")
         for k, c in enumerate(m["chunks"]):
@@ -176,6 +178,52 @@ def check_items(items, where, kinds=("mc", "tf", "type", "order")):
             need(len(base) >= 3, f"{w}: order item too short")
 
 
+def item_lists(m):
+    """Every self-contained exercise list of a session (the ones that come back in the review)."""
+    if m.get("kind") == "les":
+        L = [c["items"] for c in m["chunks"]] + [m["practice"], m.get("review", [])]
+    else:
+        G = m["gram"]
+        L = [G["items"], G.get("check", []), G.get("review", []), m.get("personal", [])]
+    return L + [(m.get("tenses") or {}).get(k, []) for k in TENSE_PRE]
+
+
+def all_vars(m):
+    return [v for L in item_lists(m) for it in L for v in it.get("vars", [])]
+
+
+def variant_check(m, mid):
+    """Variety (Alex, 2026-12-19: "the sentence changes, perhaps the conjugation as well"):
+    - an exercise may carry "vars": twin exercises, the same rule in a new sentence, asked instead of it in the review;
+    - a word or preposition may carry "more": [[sentence, gap, form], …], extra sentences its review card rotates through.
+      form names what the gap asks for when it isn't the word as listed (present, past, participle, plural, …)."""
+    for li, L in enumerate(item_lists(m)):
+        for k, it in enumerate(L):
+            V = it.get("vars", [])
+            need(isinstance(V, list), f"{mid} list {li} item {k}: vars must be a list")
+            check_items(V, f"{mid} list {li} item {k} vars")
+            for j, v in enumerate(V):
+                hint_check(v, f"{mid} list {li} item {k} vars[{j}]")
+                need("vars" not in v, f"{mid}: vars inside vars")
+                need((v.get("q"), v.get("o"), v.get("a")) != (it.get("q"), it.get("o"), it.get("a")), f"{mid} list {li} item {k} vars[{j}]: same exercise as the original")
+    tense_check({"gram": {"items": all_vars(m)}}, f"{mid} vars")
+    preps = {id(w) for w in m.get("preps", [])}
+    for w in m.get("words", []) + m.get("preps", []):
+        base = re.sub(r"^(de|het) ", "", w["nl"])
+        seen = {w["ex"]}
+        for j, e in enumerate(w.get("more", [])):
+            where = f"{mid} {w['nl']!r} more[{j}]"
+            need(isinstance(e, list) and len(e) == 3 and all(isinstance(x, str) for x in e), f"{where}: use [sentence, gap, form]")
+            ex, cz, form = e
+            need(ex not in seen, f"{where}: same sentence twice")
+            seen.add(ex)
+            if id(w) in preps:
+                need(re.search(r"(^|[^A-Za-zÀ-ÿ])" + re.escape(cz) + r"(?![A-Za-zÀ-ÿ])", ex), f"{where}: {cz!r} is not a whole word in the sentence")
+            else:
+                need(cz in ex, f"{where}: gap {cz!r} not in the sentence")
+                need(cz.lower() == base.lower() or form, f"{where}: the gap {cz!r} is not {base!r}: name the form it asks for")
+
+
 def validate_les(m, mid):
     for k in ("les", "title", "lvl", "goals", "discover", "chunks", "practice", "words", "write"):
         need(k in m, f"missing {k}")
@@ -199,6 +247,7 @@ def validate_les(m, mid):
             need(w["cz"] in w["ex"], f"words[{i}]: cz {w['cz']!r} not in example")
     Wr = m["write"]
     need(all(Wr.get(k) for k in ("task", "min", "max", "check", "model")), "write: needs task, min, max, check, model")
+    variant_check(m, mid)
 
 
 def validate(m, mid):
@@ -277,6 +326,7 @@ def validate(m, mid):
                 need(f != t, f"feedback.text: mark {t!r}: the fix is the same as the original")
         bad = sorted(set(codes) - CODES)
         need(not bad, f"feedback.text: unknown codes {bad}; use {sorted(CODES)}")
+    variant_check(m, mid)
     gate_check(m, mid)
 
 
@@ -514,6 +564,8 @@ def item_index(ready):
         for pre, items in groups:
             for k, it in enumerate(items):
                 idx[pre + str(k)] = {f: it[f] for f in keep if f in it}
+                if it.get("vars"):
+                    idx[pre + str(k)]["vars"] = [{f: v[f] for f in keep if f in v} for v in it["vars"]]
         # the words step: odd items are gaps, even ones recall (same rule as the app); lesson past cards ask for the singular
         for k, w in enumerate(m.get("words", [])):
             cz = w.get("cz")
@@ -523,7 +575,22 @@ def item_index(ready):
                 F = w["say"].split(", ")
                 gl = re.sub(r"^past of \S+\s*", "", w["en"])
                 idx[f"{mid}.w.{k}"] = {"t": "type", "q": "Past of **" + F[0] + "**, singular: **ik / jij / hij / zij** _____\n\n*" + gl + "*", "a": [F[1]]}
+            # the word behind the exercise: a mistake on it comes back in one of the word's other sentences
+            idx.setdefault(f"{mid}.w.{k}", {"t": "type", "q": "In Dutch: **" + w["en"] + "**", "a": [w["nl"]], "art": True})["wd"] = w["nl"]
+        for k, w in enumerate(m.get("preps", [])):
+            idx[f"{mid}.pr.{k}"] = {"wd": w["nl"]}
     return idx
+
+
+def word_more(ready):
+    """word -> extra sentences [[sentence, gap, form], …]; cards already in the review pick them up by word."""
+    out = {}
+    for mid in ready:
+        m = json.load(open(os.path.join(CONTENT, mid + ".json"), encoding="utf-8"))
+        for w in m.get("words", []) + m.get("preps", []):
+            if w.get("more"):
+                out[w["nl"]] = w["more"]
+    return out
 
 
 def main():
@@ -549,6 +616,8 @@ def main():
         f.write("window.NL_Q=%s;\n" % json.dumps(item_index(ready), ensure_ascii=False, separators=(",", ":")))
         f.write("/* the form a word's gap asks for (past, participle, plural…), for cards already in the review */\n")
         f.write("window.NL_WF=%s;\n" % json.dumps(word_forms(ready), ensure_ascii=False, separators=(",", ":")))
+        f.write("/* extra sentences per word: its review card rotates through them (Alex, 2026-12-19) */\n")
+        f.write("window.NL_WX=%s;\n" % json.dumps(word_more(ready), ensure_ascii=False, separators=(",", ":")))
         f.write("/* underlined words in texts -> dictionary form, for adding them to the review */\n")
         try:
             f.write("window.NL_GL=%s;\n" % json.dumps(gloss_lex(ready), ensure_ascii=False, separators=(",", ":")))

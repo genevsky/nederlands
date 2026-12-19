@@ -246,18 +246,46 @@
     "krijgt",
     "krijgen"
    ],
-   "a": 0
+   "a": 0,
+   "vars": [
+    {
+     "t": "mc",
+     "q": "Which one is a past form?",
+     "o": [
+      "zag",
+      "ziet",
+      "zien"
+     ],
+     "a": 0
+    }
+   ]
   },
   {
    "t": "tf",
    "q": "*wist* is the past of *weten*.",
-   "a": true
+   "a": true,
+   "vars": [
+    {
+     "t": "tf",
+     "q": "*bleef* is the past of *blijven*.",
+     "a": true
+    }
+   ]
   },
   {
    "t": "type",
    "q": "**Vorige week _____ ik naar Amsterdam.** (gaan, past)",
    "a": [
     "ging"
+   ],
+   "vars": [
+    {
+     "t": "type",
+     "q": "**Gisteren _____ mijn zus op bezoek.** (komen, past)",
+     "a": [
+      "kwam"
+     ]
+    }
    ]
   },
   {
@@ -265,6 +293,15 @@
    "q": "**Hij _____ niets.** (zeggen, past)",
    "a": [
     "zei"
+   ],
+   "vars": [
+    {
+     "t": "type",
+     "q": "**Wat _____ de dokter?** (zeggen, past)",
+     "a": [
+      "zei"
+     ]
+    }
    ]
   },
   {
@@ -272,6 +309,15 @@
    "q": "**Ik _____ hem niet op het station.** (zien, past)",
    "a": [
     "zag"
+   ],
+   "vars": [
+    {
+     "t": "type",
+     "q": "**We _____ de film niet.** (zien, past)",
+     "a": [
+      "zagen"
+     ]
+    }
    ]
   },
   {
@@ -279,6 +325,15 @@
    "q": "**De kinderen _____ buiten.** (blijven, past)",
    "a": [
     "bleven"
+   ],
+   "vars": [
+    {
+     "t": "type",
+     "q": "**Mijn ouders _____ een week bij ons.** (blijven, past)",
+     "a": [
+      "bleven"
+     ]
+    }
    ]
   },
   {
@@ -286,6 +341,15 @@
    "q": "**We _____ een taxi.** (nemen, past)",
    "a": [
     "namen"
+   ],
+   "vars": [
+    {
+     "t": "type",
+     "q": "**Ik _____ de bus naar het centrum.** (nemen, past)",
+     "a": [
+      "nam"
+     ]
+    }
    ]
   },
   {
@@ -294,7 +358,17 @@
    "a": [
     "werkte"
    ],
-   "x": "*werken* is **regular** (Module 5): *werk-* ends in k → **-te**."
+   "x": "*werken* is **regular** (Module 5): *werk-* ends in k → **-te**.",
+   "vars": [
+    {
+     "t": "type",
+     "q": "Regular or irregular? **Gisteren _____ ik de hele avond.** (koken, past)",
+     "a": [
+      "kookte"
+     ],
+     "x": "*koken* is **regular** (Module 5): *kook-* ends in k → **-te**."
+    }
+   ]
   },
   {
    "t": "type",
@@ -302,13 +376,32 @@
    "a": [
     "kwam"
    ],
-   "x": "*komen* is irregular: **kwam**."
+   "x": "*komen* is irregular: **kwam**.",
+   "vars": [
+    {
+     "t": "type",
+     "q": "Regular or irregular? **Toen _____ ik een mail van school.** (krijgen, past)",
+     "a": [
+      "kreeg"
+     ],
+     "x": "*krijgen* is irregular: **kreeg**."
+    }
+   ]
   },
   {
    "t": "type",
    "q": "Make it past: **Ik heb geen tijd.**",
    "a": [
     "Ik had geen tijd."
+   ],
+   "vars": [
+    {
+     "t": "type",
+     "q": "Make it past: **Ik ben erg moe.**",
+     "a": [
+      "Ik was erg moe."
+     ]
+    }
    ]
   },
   {
@@ -317,6 +410,16 @@
    "a": [
     "We moesten lang wachten.",
     "Wij moesten lang wachten."
+   ],
+   "vars": [
+    {
+     "t": "type",
+     "q": "Make it past: **We kunnen niet komen.**",
+     "a": [
+      "We konden niet komen.",
+      "Wij konden niet komen."
+     ]
+    }
    ]
   },
   {
@@ -325,6 +428,15 @@
    "a": [
     "Ze kreeg een vergoeding.",
     "Zij kreeg een vergoeding."
+   ],
+   "vars": [
+    {
+     "t": "type",
+     "q": "Make it past: **Hij doet de deur dicht.**",
+     "a": [
+      "Hij deed de deur dicht."
+     ]
+    }
    ]
   },
   {
@@ -334,7 +446,18 @@
     "Gisteren ging ik met de trein naar Utrecht.",
     "Ik ging gisteren met de trein naar Utrecht."
    ],
-   "x": "Time word first → verb next: *Gisteren **ging** ik …*"
+   "x": "Time word first → verb next: *Gisteren **ging** ik …*",
+   "vars": [
+    {
+     "t": "order",
+     "q": "*Last week I took the bus to school.*",
+     "a": [
+      "Vorige week nam ik de bus naar school.",
+      "Ik nam vorige week de bus naar school."
+     ],
+     "x": "Time phrase first → verb next: *Vorige week **nam** ik …*"
+    }
+   ]
   },
   {
    "t": "type",
@@ -346,7 +469,21 @@
     "We konden niet zitten dus we moesten staan.",
     "Wij konden niet zitten, dus we moesten staan."
    ],
-   "x": "*kunnen* → **konden**, *moeten* → **moesten**; the infinitive goes to the end."
+   "x": "*kunnen* → **konden**, *moeten* → **moesten**; the infinitive goes to the end.",
+   "vars": [
+    {
+     "t": "type",
+     "q": "Translate: *We had no time, so we took a taxi.*",
+     "a": [
+      "We hadden geen tijd, dus we namen een taxi.",
+      "Wij hadden geen tijd, dus wij namen een taxi.",
+      "We hadden geen tijd, dus namen we een taxi.",
+      "We hadden geen tijd dus we namen een taxi.",
+      "Wij hadden geen tijd, dus we namen een taxi.",
+      "We hadden geen tijd, dus wij namen een taxi."
+     ]
+    }
+   ]
   }
  ],
  "words": [
@@ -355,112 +492,304 @@
    "say": "zijn, was, waren",
    "en": "past of zijn (to be)",
    "ex": "Gisteren was ik erg moe.",
-   "cz": "was"
+   "cz": "was",
+   "more": [
+    [
+     "Het feest was erg leuk.",
+     "was",
+     "past"
+    ],
+    [
+     "De kinderen waren moe.",
+     "waren",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "had",
    "say": "hebben, had, hadden",
    "en": "past of hebben (to have)",
    "ex": "Ik had geen tijd.",
-   "cz": "had"
+   "cz": "had",
+   "more": [
+    [
+     "Mijn zoon had koorts.",
+     "had",
+     "past"
+    ],
+    [
+     "We hadden geen geld bij ons.",
+     "hadden",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "ging",
    "say": "gaan, ging, gingen",
    "en": "past of gaan (to go)",
    "ex": "Ik ging met de trein naar Utrecht.",
-   "cz": "ging"
+   "cz": "ging",
+   "more": [
+    [
+     "Hij ging vroeg naar bed.",
+     "ging",
+     "past"
+    ],
+    [
+     "We gingen naar het strand.",
+     "gingen",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "kwam",
    "say": "komen, kwam, kwamen",
    "en": "past of komen (to come)",
    "ex": "De trein kwam te laat.",
-   "cz": "kwam"
+   "cz": "kwam",
+   "more": [
+    [
+     "Mijn moeder kwam op bezoek.",
+     "kwam",
+     "past"
+    ],
+    [
+     "De gasten kwamen om acht uur.",
+     "kwamen",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "zag",
    "say": "zien, zag, zagen",
    "en": "past of zien (to see)",
    "ex": "Ik zag een storing op het bord.",
-   "cz": "zag"
+   "cz": "zag",
+   "more": [
+    [
+     "Ik zag je gisteren in de winkel.",
+     "zag",
+     "past"
+    ],
+    [
+     "We zagen een mooie film.",
+     "zagen",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "deed",
    "say": "doen, deed, deden",
    "en": "past of doen (to do)",
    "ex": "Wat deed je gisteren?",
-   "cz": "deed"
+   "cz": "deed",
+   "more": [
+    [
+     "Hij deed de deur dicht.",
+     "deed",
+     "past"
+    ],
+    [
+     "Wat deden jullie in het weekend?",
+     "deden",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "nam",
    "say": "nemen, nam, namen",
    "en": "past of nemen (to take)",
    "ex": "Ze nam de bus naar huis.",
-   "cz": "nam"
+   "cz": "nam",
+   "more": [
+    [
+     "Ik nam een taxi naar huis.",
+     "nam",
+     "past"
+    ],
+    [
+     "Ze namen de trein naar Amsterdam.",
+     "namen",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "stond",
    "say": "staan, stond, stonden",
    "en": "past of staan (to stand)",
    "ex": "Ik stond een uur op het perron.",
-   "cz": "stond"
+   "cz": "stond",
+   "more": [
+    [
+     "Mijn fiets stond voor de deur.",
+     "stond",
+     "past"
+    ],
+    [
+     "We stonden lang in de rij.",
+     "stonden",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "zat",
    "say": "zitten, zat, zaten",
    "en": "past of zitten (to sit)",
    "ex": "Hij zat naast mij in de trein.",
-   "cz": "zat"
+   "cz": "zat",
+   "more": [
+    [
+     "Ik zat de hele dag achter de computer.",
+     "zat",
+     "past"
+    ],
+    [
+     "De kinderen zaten aan tafel.",
+     "zaten",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "reed",
    "say": "rijden, reed, reden",
    "en": "past of rijden (to ride, drive)",
    "ex": "De trein reed heel langzaam.",
-   "cz": "reed"
+   "cz": "reed",
+   "more": [
+    [
+     "Mijn vader reed te snel.",
+     "reed",
+     "past"
+    ],
+    [
+     "We reden met de auto naar Frankrijk.",
+     "reden",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "kon",
    "say": "kunnen, kon, konden",
    "en": "past of kunnen (can)",
    "ex": "Ik kon niet zitten.",
-   "cz": "kon"
+   "cz": "kon",
+   "more": [
+    [
+     "Ik kon niet slapen.",
+     "kon",
+     "past"
+    ],
+    [
+     "Ze konden het huis niet vinden.",
+     "konden",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "moest",
    "say": "moeten, moest, moesten",
    "en": "past of moeten (must)",
    "ex": "Ik moest de hele reis staan.",
-   "cz": "moest"
+   "cz": "moest",
+   "more": [
+    [
+     "Hij moest lang wachten.",
+     "moest",
+     "past"
+    ],
+    [
+     "We moesten om zes uur opstaan.",
+     "moesten",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "wist",
    "say": "weten, wist, wisten",
    "en": "past of weten (to know)",
    "ex": "Ik wist het niet.",
-   "cz": "wist"
+   "cz": "wist",
+   "more": [
+    [
+     "Ik wist het antwoord niet.",
+     "wist",
+     "past"
+    ],
+    [
+     "Wisten jullie dat?",
+     "Wisten",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "zei",
    "say": "zeggen, zei, zeiden",
    "en": "past of zeggen (to say)",
    "ex": "Wat zei de conducteur?",
-   "cz": "zei"
+   "cz": "zei",
+   "more": [
+    [
+     "Mijn dochter zei niets.",
+     "zei",
+     "past"
+    ],
+    [
+     "De buren zeiden dat het feest leuk was.",
+     "zeiden",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "kreeg",
    "say": "krijgen, kreeg, kregen",
    "en": "past of krijgen (to get)",
    "ex": "Ik kreeg een berichtje van NS.",
-   "cz": "kreeg"
+   "cz": "kreeg",
+   "more": [
+    [
+     "Ik kreeg een mooi cadeau.",
+     "kreeg",
+     "past"
+    ],
+    [
+     "De kinderen kregen een ijsje.",
+     "kregen",
+     "past"
+    ]
+   ]
   },
   {
    "nl": "bleef",
    "say": "blijven, bleef, bleven",
    "en": "past of blijven (to stay)",
    "ex": "Ze bleef de hele dag thuis.",
-   "cz": "bleef"
+   "cz": "bleef",
+   "more": [
+    [
+     "Hij bleef de hele avond.",
+     "bleef",
+     "past"
+    ],
+    [
+     "We bleven een week in Parijs.",
+     "bleven",
+     "past"
+    ]
+   ]
   }
  ],
  "write": {
