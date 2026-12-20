@@ -61,9 +61,14 @@ const nrm=s=>String(s||'').normalize('NFC').toLowerCase().replace(/[’‘ʼ`´]
 const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
 const lev=(a,b)=>{const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
 const ART=/^(de|het|een) /;
+/* stressed and unstressed subject pronouns are both right in a sentence (Alex, 2026-12-20): wij = we everywhere,
+   zij = ze as the subject (first word, or right after a conjunction). Object ze (ik zie ze) stays strict. */
+const SUBJ_AFTER=new Set(['maar','en','want','dus','omdat','dat','als','toen','of']);
+const subjN=s=>{const w=s.split(' ');if(w.length<3)return s;return w.map((t,i)=>t==='wij'?'we':t==='zij'&&(i===0||SUBJ_AFTER.has(w[i-1]))?'ze':t).join(' ')};
 /* returns {ok, note}: ok=true correct (note = small warning), ok=false wrong (note = why) */
 function judge(input,answers,opts){opts=opts||{};const u=nrm(input);if(!u)return{ok:false,note:''};
   for(const a of answers){const A=nrm(a);if(u===A)return{ok:true}}
+  for(const a of answers){const A=nrm(a);if(subjN(u)===subjN(A))return{ok:true}}
   for(const a of answers){const A=nrm(a);if(deacc(u)===deacc(A))return{ok:true,note:'Watch the accents: **'+a+'**'}}
   if(opts.article){for(const a of answers){const A=nrm(a);if(ART.test(A)){const bare=A.replace(ART,'');
     if(u===bare)return{ok:false,note:'Right word, but learn it with its article: **'+a+'**'};
