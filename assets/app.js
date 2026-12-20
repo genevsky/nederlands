@@ -189,9 +189,14 @@ function diffWords(input,target){const a=nrm(input).split(' ').filter(Boolean),b
     const c=charOps(o[1],o[2]),ins=c.filter(x=>x[0]==='+').map(x=>x[1]),del=c.filter(x=>x[0]==='-').map(x=>x[1]);
     const what=deacc(o[1])===deacc(o[2])?'accent':ins.length&&!del.length?`missing letter${ins.length>1?'s':''} <b>${esc(ins.join(', '))}</b>`:del.length&&!ins.length?`extra letter${del.length>1?'s':''} <b>${esc(del.join(', '))}</b>`:`<b>${esc(ins.join(''))}</b> instead of <b>${esc(del.join(''))}</b>`;
     return`<li>You wrote <s>${esc(o[1])}</s>, correct is <b>${esc(o[2])}</b>: ${what}</li>`};
+  /* a word that is both "extra" and "missing" was only put in the wrong place: say so once, where it belongs (Alex, 2026-12-20) */
+  const plus=ops.filter(o=>o[0]==='+').map(o=>o[1]),moved=new Set(ops.filter(o=>o[0]==='-'&&plus.includes(o[2])).map(o=>o[2]));
+  const whyAll=ops.map((o,k)=>{if(o[0]==='+'&&moved.has(o[1]))return'';if(o[0]==='-'&&moved.has(o[2])){const prev=ops.slice(0,k).reverse().find(q=>q[2]&&q[0]!=='+');
+      return`<li>Word order: <b>${esc(o[2])}</b> is in the wrong place. It goes ${prev?'after <b>'+esc(prev[2])+'</b>':'at the start'}.</li>`}
+    return o[0]==='='?'':why(o)}).join('');
   const merged=(x,y)=>charOps(x,y).map(c=>c[0]==='='?esc(c[1]):c[0]==='+'?`<ins>${esc(c[1])}</ins>`:`<del>${esc(c[1])}</del>`).join('');
   const html='<div class="diff">'+ops.map(o=>o[0]==='='?`<span>${esc(o[1])}</span>`:o[0]==='~'?`<span class="dm">${merged(o[1],o[2])}</span>`:o[0]==='x'?`<s>${esc(o[1])}</s> <span class="dmiss">${esc(o[2])}</span>`:o[0]==='-'?`<span class="dmiss">${esc(o[2])}</span>`:`<s>${esc(o[1])}</s>`).join(' ')+'</div>'+
-    `<ul class="dwhy">${ops.filter(o=>o[0]!=='=').map(why).join('')}</ul><p class="small mut">Correct: <b>${esc(target)}</b></p>`;
+    `<ul class="dwhy">${whyAll}</ul><p class="small mut">Correct: <b>${esc(target)}</b></p>`;
   return{ok:bad===0&&minor<=1,minor:minor>0,bad,cost:D[m][n],html:bad||minor?html:''}}
 
 /* ---------- logging: error bank + SRS ---------- */

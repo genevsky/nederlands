@@ -509,7 +509,7 @@
     "Het weer is slecht dus we blijven thuis.",
     "Het weer is slecht dus blijven we thuis."
    ],
-   "x": "**het weer**: no rule, just learn it.",
+   "x": "**dus** doesn't send the verb to the end. After *dus* use normal order (*dus ==we blijven== thuis*) or inversion (*dus ==blijven we== thuis*). Only words like *omdat, dat, als* put the verb last (Module 4). And **het weer** is a het-word: just learn it.",
    "vars": [
     {
      "t": "type",
@@ -520,7 +520,8 @@
       "Het eten is klaar, dus eten we nu.",
       "Het eten is klaar, dus eten wij nu.",
       "Het eten is klaar dus we eten nu."
-     ]
+     ],
+     "x": "**dus** doesn't send the verb to the end. After *dus* use normal order (*dus ==we eten== nu*) or inversion (*dus ==eten we== nu*). Only words like *omdat, dat, als* put the verb last (Module 4)."
     }
    ]
   }
