@@ -196,3 +196,4 @@ details.vmapc summary h2::before{content:'\25B8  ';color:var(--muted)}details.vm
 details.vmapc[open] summary{margin-bottom:8px}
 details.vstudy{margin:0 0 12px}details.vstudy summary{list-style:none;cursor:pointer;margin:0}details.vstudy summary::-webkit-details-marker{display:none}
 details.vstudy summary::before{content:'\25B8  '}details.vstudy[open] summary::before{content:'\25BE  '}details.vstudy[open] summary{margin-bottom:8px}
+.skipau{flex-wrap:wrap;gap:8px;margin:4px 0 8px}.skipau .chip{font-size:.85rem}

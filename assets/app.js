@@ -110,11 +110,18 @@ const icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7
 /* ---------- item runner ----------
    items: [{t:'mc'|'tf'|'type'|'order'|'dict'|'card', id, q, ...}]
    opts: {retry:true (wrong items come back once at the end), sk, mod, ctx, onDone(score)} */
+/* audio questions can be skipped (Alex, 2026-12-21: in a public place without earbuds): dictation, "write the word you
+   hear" cards and the listening questions. A skipped question isn't scored or logged, and a review card stays due.
+   "Skip all audio today" skips them for the rest of the day (nl:noau = today's day number), on every page. */
+const isAud=it=>!!it&&(it.t==='dict'||Array.isArray(it.l)||!!(it.au&&it.au.length&&/\bhear\b/i.test(it.q||'')));
+const noAu=()=>{try{return localStorage.getItem('nl:noau')===String(today())}catch(e){return false}};
+const setNoAu=on=>{try{on?localStorage.setItem('nl:noau',String(today())):localStorage.removeItem('nl:noau')}catch(e){}};
 function runItems(root,items,opts){
   const queue=items.map(it=>({it,first:true}));let ok=0,n=0,i=0;const total=items.length;
   const bar=()=>`<div class="ibar"><i style="width:${Math.round(100*Math.min(i,total)/total)}%"></i></div>`;
   function next(){busyItem=false;if(!queue.length){opts.onDone&&opts.onDone([ok,n]);return}
-    const q=queue.shift();render(q)}
+    const q=queue.shift();if(isAud(q.it)&&noAu()){skip(q);return}render(q)}
+  function skip(q){busyItem=false;stopAudio();if(q.first)i++;next()}
   function finish(q,res){busyItem=false;
     const it=q.it;if(q.first){n++;if(res.ok&&!res.typo)ok++;else if(res.ok&&res.typo)ok+=.5;/* a slip (shown and corrected) only counts as a mistake on word cards, where the spelling is what is being learnt (Alex, 2026-12-11) */
       logResult(it,res.ok&&(!res.typo||!(it.word||it._word)),opts)}
@@ -123,10 +130,12 @@ function runItems(root,items,opts){
   /* every new question starts at normal speed (Alex, 2026-12-19) */
   function render(q){const it=q.it;busyItem=true;stopAudio();window.__curItem=it;slow=0;
     const ctx=it.ctx?`<blockquote class="ctx">${md(it.ctx)}</blockquote>`:'';
-    const lines=it.au&&it.au.length?`<div class="row"><button class="btn sm ghost" type="button" data-pl>${icoPlay} Listen</button>${speedBtn()}</div>`:'';
+    const lines=(it.au&&it.au.length?`<div class="row"><button class="btn sm ghost" type="button" data-pl>${icoPlay} Listen</button>${speedBtn()}</div>`:'')+
+      (isAud(it)?`<div class="row skipau"><button class="chip" type="button" data-skip>🔇 Skip: can't listen now</button><button class="chip" type="button" data-skipall>Skip all audio today</button></div>`:'');
     root.innerHTML=bar()+`<div class="item">${q.first?'':'<p class="again">Try this one again</p>'}${it.kind?`<p class="kind">${esc(it.kind)}</p>`:''}${ctx}${lines}<div class="q">${md(it.q||'')}</div><div class="ans"></div><div class="fb" aria-live="polite"></div></div>`;
     $$('[data-speed]').forEach(x=>x.classList.toggle('on',false));bindSpeed(root);const pl=$('[data-pl]',root);if(pl){pl.onclick=()=>playSeq(it.au,pl);if(it.t==='dict')setTimeout(()=>pl.click(),250)}
     const A=$('.ans',root),F=$('.fb',root);let answered=false;
+    const sk1=$('[data-skip]',root),ska=$('[data-skipall]',root);if(sk1)sk1.onclick=()=>{if(!answered){answered=true;skip(q)}};if(ska)ska.onclick=()=>{if(!answered){answered=true;setNoAu(true);skip(q)}};
     const done=(res,shown)=>{if(answered)return;answered=true;finish(q,res);
       F.innerHTML=`<div class="fbx ${res.ok?(res.typo||res.note?'mid':'good'):'bad'}"><b>${res.ok?(res.typo?'Almost!':'Goed zo!'):'Niet helemaal.'}</b>${res.note?' '+md(res.note).replace(/^<p>|<\/p>$/g,''):''}${shown?'<div class="sol">'+shown+'</div>':''}${it.x?'<div class="x">'+md(it.x)+'</div>':''}</div>`;
       setAct('Continue',next,true);$$('input,textarea,button.opt,button.tok',A).forEach(e=>{e.disabled=true});
@@ -212,7 +221,11 @@ function logResult(it,ok,opts){if(!it.id)return;const d=today();if(curMod)sessio
 const IV=[0,1,3,7,14,30,60,120];
 /* intervals vary by about ±15%, so cards learned on the same day don't keep coming back together;
    cards and topics you got wrong 2+ times come back sooner (×0.7, from 3 times ×0.5) */
-const jit=n=>n<=1?n:Math.max(1,Math.round(n*(0.85+Math.random()*0.3)));
+/* load levelling (Alex, 2026-12-21: 81 cards on one day): an interval of n days may land anywhere in n ±15% (at least
+   ±1 day from 3 days up), and the least busy day in that window is picked (ties: closest to n). Before, the day in the
+   window was random, so cards learned together came back together. base = the day the interval counts from. */
+const jit=(n,base)=>{if(n<=1)return n;const b0=base??today(),lo=Math.max(1,Math.min(n-1,Math.round(n*.85))),hi=Math.max(n+1,Math.round(n*1.15));
+  let best=n,bl=Infinity;for(let k=lo;k<=hi;k++){const l=loadOn(b0+k)+Math.abs(k-n)*.01;if(l<bl){bl=l;best=k}}return best};
 /* known although overdue: you remembered it over a longer gap, so the next gap grows by half the delay (at most one interval) */
 const lateBonus=(late,b)=>Math.min(Math.floor(late/2),IV[b]);
 const nextIv=(b,w)=>jit(Math.max(1,Math.round(IV[b]*((w||0)>=3?.5:(w||0)>=2?.7:1))));
@@ -234,6 +247,21 @@ function deferDue(){const d=today(),L=[1,2,3].map(k=>loadOn(d+k)),mv=x=>{const k
   Object.values(S.errs).filter(e=>(!e.res||isCheck(e))&&e.due<=d).sort((a,b)=>a.due-b.due).forEach(mv);
   Object.entries(S.gram).filter(([k,g])=>k[0]!=='_'&&g.due<=d).map(([k,g])=>g).sort((a,b)=>a.due-b.due).forEach(mv);
   Object.values(S.srs).filter(w=>w.due<=d).sort((a,b)=>a.due-b.due).forEach(mv);save()}
+/* one-time smoothing of the dates already planned (Alex, 2026-12-21), with the same windows as jit: every card that
+   is not due tomorrow because of a miss moves to the least busy day in its window (never today). It runs once per
+   device, after a sync has brought the latest state (or at once without sync), and never during a session or review. */
+let syncFresh=!(window.NLSync&&NLSync.enabled&&NLSync.status().code);
+if(window.NLSync)NLSync.onChange(st=>{if(st.last&&!st.busy&&!st.error){syncFresh=true;trySmooth()}});
+function trySmooth(){if(!syncFresh||curMod||ticking||busyItem)return;let f;try{f=localStorage.getItem('nl:lvl1')}catch(e){}if(f)return;
+  const d=today(),C=[],L={},add=(x,w)=>{if(x.due>d&&w>0)C.push([x,w])};
+  Object.values(S.srs).forEach(w=>{if(w.due>d&&(w.b||1)>=2)add(w,Math.max(1,Math.round(IV[w.b]*.15)))});
+  Object.entries(S.gram).forEach(([k,g])=>{if(k[0]!=='_'&&(g.b||1)>=2)add(g,Math.max(1,Math.round(IV[g.b]*.15)))});
+  Object.values(S.errs).forEach(e=>{if(isCheck(e))add(e,e.cb===1?2:4);else if(!e.res&&(e.ok||0)>=1)add(e,1)});
+  const ld=k=>L[k]??(L[k]=loadOn(k));let moved=0;
+  C.sort((a,b)=>a[0].due-b[0].due).forEach(([x,w])=>{const o=x.due;L[o]=ld(o)-1;let best=o,bl=Infinity;
+    for(let k=Math.max(d+1,o-w);k<=o+w;k++){const l=ld(k)+Math.abs(k-o)*.01;if(l<bl){bl=l;best=k}}
+    L[best]=ld(best)+1;if(best!==o){x.due=best;x.ts=Date.now();moved++}});
+  try{localStorage.setItem('nl:lvl1','1')}catch(e){}if(moved)save()}
 /* star / less often in a session's word recall (Alex, 2026-12-13). The word's review card is created when the step is
    finished, so the choice is kept in PEND until then. Star: the card comes first in tomorrow's review and its next two
    gaps are halved. Less often: its gaps are doubled; a mistake from this recall leaves the mistakes pile (check-backs only). */
@@ -258,7 +286,7 @@ function varyErr(it,e){if(it.t==='dict')return it;const V=versions(it);if(!V)ret
 /* most-missed first, then mixed up */
 const pickErrs=(L,n)=>shuffle(shuffle(L).sort((a,b)=>b._n-a._n).slice(0,n));
 (function(){let ch=0;Object.entries(S.errs).forEach(([k,e])=>{if(COMP(k)&&!(e.res&&e.cb===3)){e.res=true;e.cb=3;e.comp=1;e.ts=Date.now();ch=1}});if(ch)save()})();
-(function(){const d=today();let ch=0;Object.values(S.errs).forEach(e=>{if(e.res&&e.cb==null){e.cb=1;e.due=Math.max(dayOf(e.ts||Date.now())+jit(14),d+1+Math.floor(Math.random()*7));ch=1}});if(ch)save()})();
+(function(){const d=today();let ch=0;Object.values(S.errs).forEach(e=>{if(e.res&&e.cb==null){e.cb=1;e.due=Math.max(dayOf(e.ts||Date.now())+jit(14,dayOf(e.ts||Date.now())),d+1+Math.floor(Math.random()*7));ch=1}});if(ch)save()})();
 /* grammar review deck: the grammar of every finished session comes back on the same spaced schedule as words,
    each time with a different question from that topic (preferring ones you got wrong before).
    A topic starts as 'hard' (shorter intervals) for each grammar mistake from it that is still open or was made 2+ times. */
@@ -396,7 +424,7 @@ function loadModule(id){return new Promise((res,rej)=>{if(window.NL_MOD&&NL_MOD[
 
 /* ---------- views ---------- */
 let curMod=null;
-function route(){stopSeq();slow=0;if(reloadLater){reloadLater=false;S=load();try{fixGloss()}catch(e){}}AHEAD=false;ticking=false;curMod=null;setAct(null);busyItem=false;
+function route(){stopSeq();slow=0;if(reloadLater){reloadLater=false;S=load();try{fixGloss()}catch(e){}}AHEAD=false;ticking=false;curMod=null;setAct(null);busyItem=false;try{trySmooth()}catch(e){}
   const h=location.hash.replace(/^#\/?/,'').split('/');
   if(h[0]==='m'&&h[1])return viewModule(h[1],h[2]==='end'?-1:h[2]!=null&&h[2]!==''?+h[2]:null);
   if(h[0]==='grammar')return viewGrammar();
@@ -479,7 +507,7 @@ async function viewModule(id,stepArg){setNav('home');view.innerHTML='<p class="m
   const head=()=>`<div class="mhead"><a href="#/" class="back" aria-label="Back to overview">←</a><div><p class="eyebrow">${nameOf(CM)} · ${esc(M.lvl)}</p><h1>${esc(M.title)}</h1></div></div>
     <ol class="steps">${STEPS.map((s,k)=>`<li class="${k<step?'ok':k===step?'cur':''}${k<=(st.step||0)||st.done?' reach':''}"><a href="#/m/${id}/${k}" ${k<=(st.step||0)||st.done?'':'tabindex="-1" aria-disabled="true"'}><i></i><span>${s[1]}</span></a></li>`).join('')}</ol>`;
   view.innerHTML=head()+'<section id="stage"></section>';const stage=$('#stage');window.scrollTo(0,0);
-  const sc=(k,v)=>{st.sc[k]=v;st.ts=Date.now();save()};
+  const sc=(k,v)=>{if(!v||!v[1])return;st.sc[k]=v;st.ts=Date.now();save()};
   const kind=STEPS[step][0];
   if(kind==='warm'){
     const fb=M.feedback;const goals=M.goals||[];
@@ -637,15 +665,15 @@ function reviewBatch(n){const eDue=x=>(S.errs[x.id]||{}).due||0,sf=x=>(cardOf(x)
   shuffle(errs);shuffle(gram);const items=[];
   while(errs.length||words.length||gram.length){if(words.length)items.push(words.shift());if(errs.length)items.push(errs.shift());if(gram.length)items.push(gram.shift());if(words.length)items.push(words.shift())}
   items.forEach(it=>{const o=cardOf(it);if(o&&o.star)it.kind='★ Starred · '+(it.kind||'');else if(LESS.can(it)&&LESS.is(it))it.kind='⤓ Less often · '+(it.kind||'')});
-  return items}
+  return noAu()?items.filter(it=>!isAud(it)):items}
 function viewReview(){setNav('review');ticking=true;AHEAD=false;SEEN.clear();
   try{const r=JSON.parse(localStorage.getItem('nl:seen')||'{}');if(r.d===today())(r.k||[]).forEach(k=>SEEN.add(k))}catch(e){}
   const keepSeen=()=>{try{localStorage.setItem('nl:seen',JSON.stringify({d:today(),k:[...SEEN]}))}catch(e){}};
   const items=reviewBatch(40),left=stillDue()-items.length;
   const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.entries(S.gram).filter(([k])=>k[0]!=='_').map(([k,g])=>g.due)).sort((a,b)=>a-b)[0];
   const intro=items.length?`${items.length} card${items.length===1?'':'s'}${left>0?` · ${left} more due after these (you can do them in batches of 10, or leave them for next time)`:''}.`:`Nothing due right now${nx?' (next cards: '+fmt(dayDate(nx))+')':''}.${movedOn(today())?' You started a session or the verb drill today, so today\'s cards moved to the next three days.':''}`;
-  view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut" id="rvn">${intro}</p><p class="small stk" id="stk"></p><div id="run"></div><p class="small mut rvhelp">Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble; a bit later if you still knew them after a delay); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks). Every day there is also one perfectum and one past-tense question, from everything you've done so far. A new session's words are spread over the next three days.</p></div>`;
-  let tot=[0,0],batch=0;
+  view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut" id="rvn">${intro}</p><p class="small stk" id="stk"></p>${noAu()?'<p class="small mut" id="noau">🔇 Audio questions are skipped today; they stay due. <button class="chip" type="button" id="auon">Turn audio back on</button></p>':''}<div id="run"></div><p class="small mut rvhelp">Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble; a bit later if you still knew them after a delay); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks). Every day there is also one perfectum and one past-tense question, from everything you've done so far. A new session's words are spread over the next three days.</p></div>`;
+  let tot=[0,0],batch=0;{const ao=$("#auon");if(ao)ao.onclick=()=>{setNoAu(false);viewReview()}}
   const aheadLeft=()=>{const a=AHEAD;AHEAD=true;const n=dueErrs().length+dueGram().length+dueWords().length;AHEAD=a;return n};
   const deckN=()=>{const k=[...SEEN];SEEN.clear();const n=aheadLeft();k.forEach(x=>SEEN.add(x));return n};
   const stack=()=>{const n=deckN(),l=aheadLeft(),a0=AHEAD;AHEAD=false;/* the two daily tense questions aren't stack cards */const dd=stillDue()-strandItems(9).length;AHEAD=a0;return `Due today: ${dd} · Whole stack: ${n} card${n===1?'':'s'}, ${l} not practised yet today.`};
