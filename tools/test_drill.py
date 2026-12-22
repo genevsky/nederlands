@@ -204,10 +204,29 @@ with sync_playwright() as p:
                     vals[3] = wrongaux + " " + e["pp"] if e["aux"] != "hz" else "x" + vals[3]
                 persons.add(who)
                 ins = pg.locator(".vq .inp")
-                for i, v in enumerate(vals):
-                    ins.nth(i).fill(v)
+                # every field is checked as soon as it's finished: Enter, moving to another field, or the Check button
+                n0 = state(pg)["vb"].get(e["v"], {}).get("n", 0)
+                ins.nth(0).fill(vals[0])
+                ins.nth(0).press("Enter")
+                check(pg.locator(".vq .okf").count() == 1 and ins.nth(0).is_disabled() and not pg.inner_text("#vrun .fb").strip(), f"{name}: quick field 1 checked on Enter")
+                check(ins.nth(1).evaluate("x => x === document.activeElement"), f"{name}: Enter moves on to field 2")
+                ins.nth(1).fill("fout" if k == 1 else vals[1])
+                ins.nth(2).click()
+                check(pg.locator(".vq .badf").count() == k and pg.locator(".vq .vfix").count() == k and ins.nth(1).is_disabled(), f"{name}: quick field 2 checked when field 3 is tapped")
+                if k == 1:  # leaving halfway keeps the checked fields, mistake included
+                    pg.reload()
+                    pg.wait_for_selector("#vq")
+                    if not pg.locator(".vq").count():
+                        pg.click("#vq")
+                    pg.wait_for_selector(".vq .inp")
+                    check(pg.locator(".vq .badf").count() == 1 and pg.locator(".vq .okf").count() == 1 and who in pg.inner_text(".vq"), f"{name}: checked fields kept after a reload")
+                ins.nth(2).fill(vals[2])
                 pg.click("#act button")
+                check(ins.nth(2).is_disabled() and not ins.nth(3).is_disabled() and state(pg)["vb"].get(e["v"], {}).get("n", 0) == n0, f"{name}: quick field 3 checked with the button, verb not recorded yet")
+                ins.nth(3).fill(vals[3])
+                ins.nth(3).press("Enter")
                 fb = pg.inner_text("#vrun .fb")
+                check(state(pg)["vb"][e["v"]]["n"] == n0 + 1, f"{name}: verb recorded once")
                 check(("Goed" in fb) == (k == 0), f"{name}: quick {e['v']} {'right' if k == 0 else 'wrong aux'}: {fb.splitlines()[0]}")
                 if k == 1 and e["aux"] != "hz":
                     check("hebben" in fb or "zijn" in fb, f"{name}: aux hint shown")

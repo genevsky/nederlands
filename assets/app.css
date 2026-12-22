@@ -188,7 +188,7 @@ h3.vc{margin-top:18px}
 .vforms{font-weight:700;margin:10px 0 4px}
 .vstep{margin-top:16px}.vstep+.vstep{border-top:1px dashed var(--line);padding-top:14px}
 .vq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.vql{display:flex;flex-direction:column;gap:4px}
-.vq .inp.okf{border-color:var(--good);background:var(--good-bg)}.vq .inp.badf{border-color:var(--bad);background:var(--bad-bg)}.vfix{color:var(--bad)}
+.vq .inp.okf{border-color:var(--good);background:var(--good-bg)}.vq .inp.badf{border-color:var(--bad);background:var(--bad-bg)}.vfix{color:var(--bad)}.vok{color:var(--good)}
 @media (max-width:420px){.vq{grid-template-columns:1fr}}
 details.vmapc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
 details.vmapc summary::-webkit-details-marker{display:none}details.vmapc summary h2{margin:0}

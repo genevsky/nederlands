@@ -796,12 +796,12 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
       $('#vdet').innerHTML=`<div class="vdet"><p class="vforms">${esc(e.forms)}</p><p class="small mut">${esc(e.en)}${e.grp&&GRPT[e.grp]?' · '+md(GRPT[e.grp]).replace(/^<p>|<\/p>$/g,''):''}</p><p class="small">${esc(s.q)}<br>→ ${esc(s.i[0])}<br>→ ${esc(s.p[0])}</p><p class="small mut">${vbOpen(e)?(r&&r.n?`Practised ${r.n}× · ${r.miss} missed · level ${r.lv}/3`:'Not practised yet'):'Unlocks after '+esc(nameOf(C.find(c=>c.id===e.src)||{n:'?'}))}</p></div>`});
     setAct(null);window.scrollTo(0,0);lbl();if(cur)cur.e?ask(cur.e):next()};
   const RD={},LBL={false:'Sentences',true:'Quick forms'};let cur=null;
-  const ser=o=>o&&{list:o.list.map(e=>e.v),i:o.i,res:o.res.map(([e,ok,r])=>[e.v,ok,r?1:0]),e:o.e?o.e.v:null,card:o.card,rp:o.rp};
+  const ser=o=>o&&{list:o.list.map(e=>e.v),i:o.i,res:o.res.map(([e,ok,r])=>[e.v,ok,r?1:0]),e:o.e?o.e.v:null,card:o.card,rp:o.rp,qa:o.qa||null};
   const saveRD=()=>{S.vb._rd={d:today(),ts:Date.now(),s:ser(RD[false]),q:ser(RD[true])};save()};
   {const sv=S.vb._rd,BY=new Map(L.map(e=>[e.v,e]));if(sv&&sv.d===today())[[false,sv.s],[true,sv.q]].forEach(([q,x])=>{if(!x)return;let list=x.list.map(v=>BY.get(v)).filter(Boolean);if(!list.length)return;
     /* a round saved with an older, larger size is cut to the current one (5 / 10 + repeats), keeping what's already done */
     const N=5+Object.keys(x.rp||{}).length;if(list.length>N)list=list.slice(0,Math.max(N,Math.min(x.i,list.length)));
-    RD[q]={quick:q,list,i:Math.min(x.i,list.length),res:x.res.filter(([v])=>BY.has(v)).map(([v,ok,r])=>[BY.get(v),ok,r]),e:(x.e&&BY.get(x.e))||null,card:!!x.card,rp:x.rp||{}}})}
+    RD[q]={quick:q,list,i:Math.min(x.i,list.length),res:x.res.filter(([v])=>BY.has(v)).map(([v,ok,r])=>[BY.get(v),ok,r]),e:(x.e&&BY.get(x.e))||null,card:!!x.card,rp:x.rp||{},qa:x.qa||null}})}
   const lbl=()=>{const P=pool();[[false,'#vgo'],[true,'#vq']].forEach(([q,id])=>{const b=$(id);if(!b)return;const o=RD[q];b.textContent=o?`${LBL[q]} · ${o.res.length}/${o.list.length} done`:`${LBL[q]} · ${Math.min(5,P.length)} verbs`;b.disabled=!o&&!P.length;const on=cur?cur.quick===q:!q;b.classList.toggle('go',on);b.classList.toggle('ghost',!on)})};
   const start=quick=>{if(!RD[quick]){const list=vbPick(pool(),5,prio);if(!list.length)return;RD[quick]={quick,list,i:0,res:[],e:null,card:false,rp:{}};saveRD()}
     cur=RD[quick];ticking=true;busyItem=true;lbl();$('#vrun').scrollIntoView({behavior:'smooth',block:'start'});cur.e?ask(cur.e):next()};
@@ -826,20 +826,32 @@ async function viewVerbs(){setNav('');view.innerHTML='<p class="mut" style="padd
         inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(!inp.disabled)check();else if(actFn)actFn()}});setAct('Check',check)};
       run()};
     const askQuick=(e,head)=>{const box=$('#vrun'),o=cur,pre=e.sep?e.sep+' ':'',bare=x=>x.replace(/\s+/g,' ').trim();
-      const rep=o.rp[o.i-1],pi=rep&&rep.pr!=null?rep.pr:Math.floor(Math.random()*VPP.length),pr=VPP[pi];o.cx={pr:pi};const sub=pr[0].replace(/ \(.*/,''),hb=pr[0]==='u'?['hebt','heeft']:[pr[1]];
+      const rep=o.rp[o.i-1],qa=o.qa&&o.qa.v===e.v&&o.qa.i===o.i?o.qa:null,pi=qa?qa.pr:rep&&rep.pr!=null?rep.pr:Math.floor(Math.random()*VPP.length),pr=VPP[pi];o.cx={pr:pi};const sub=pr[0].replace(/ \(.*/,''),hb=pr[0]==='u'?['hebt','heeft']:[pr[1]];
       const auxs=e.aux==='z'?[pr[2]]:e.aux==='h'?hb:hb.concat(pr[2]),ref=e.refl?[pr[3]+' ',''].concat(pr[0]==='u'?['zich ']:[]):[''];
       const pf=[].concat(...auxs.map(a=>ref.map(z=>bare(a+' '+z+e.pp))));
       /* separable verbs need the particle in the past (maakte schoon); reflexives may leave out zich (meldde zich aan / meldde aan) */
       const imp=f=>e.sep?(e.refl?[f+' zich '+e.sep,f+' '+e.sep]:[f+' '+e.sep]):(e.refl?[f,f+' zich']:[f]);
       const F=[['Infinitive','',e.inf],['Imperfectum · ik / hij','',imp(e.ps[0])],['Imperfectum · wij','',imp(e.ps[1])],
         [`Perfectum · ${pr[0]} …`,'',pf.concat(pf.map(x=>sub+' '+x))]];
-      box.innerHTML=head+`<div class="item"><div class="q"><p><b>${esc(e.en)}</b></p>${e.sep?'<p class="small mut">Separable: give the particle too in the past (<i>stond op</i>, <i>maakte schoon</i>).</p>':''}</div><div class="vq">${F.map((f,k)=>`<label class="vql"><span class="small mut">${f[0]}</span><input class="inp" data-k="${k}" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label>`).join('')}</div><div class="fb"></div></div>`;
-      const ins=$$('.inp',box);if(matchMedia('(pointer:fine)').matches)setTimeout(()=>ins[0].focus(),50);
-      ins.forEach((inp,k)=>inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(k<3&&!inp.disabled)ins[k+1].focus();else if(actFn)actFn()}}));
-      const check=()=>{if(ins.some(x=>!x.value.trim())){ins.find(x=>!x.value.trim()).focus();return}answered();let all=true;
-        ins.forEach((inp,k)=>{const good=F[k][2].some(a=>nrm(a)===nrm(inp.value));inp.disabled=true;inp.classList.add(good?'okf':'badf');if(!good){all=false;inp.insertAdjacentHTML('afterend',`<span class="small vfix">→ <b>${esc(F[k][2][0])}</b></span>`)}});
-        if(!rep)record(e,all,true);o.res.push([e,all,rep?1:0]);o.e=null;o.card=false;lbl();saveRD();const H=all?[]:vbHints(e,ins[3].value,F[3][2][0],'p');
+      box.innerHTML=head+`<div class="item"><div class="q"><p><b>${esc(e.en)}</b></p>${e.sep?'<p class="small mut">Separable: give the particle too in the past (<i>stond op</i>, <i>maakte schoon</i>).</p>':''}</div><div class="vq" aria-live="polite">${F.map((f,k)=>`<label class="vql"><span class="small mut">${f[0]}</span><input class="inp" data-k="${k}" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></label>`).join('')}</div><div class="fb"></div></div>`;
+      const ins=$$('.inp',box),G=[null,null,null,null];if(!qa)o.qa={v:e.v,i:o.i,pr:pi,val:{}};
+      /* each field is checked as soon as it's finished (Alex, 2026-12-22): Enter, going to another field, or Check. The answer
+         is then locked and kept in the round (o.qa), so leaving the page halfway doesn't undo a mistake. The explanations
+         wait until all four are in, because they list the other forms. */
+      const mark=k=>{const inp=ins[k],good=F[k][2].some(a=>nrm(a)===nrm(inp.value));G[k]=good;inp.disabled=true;inp.classList.add(good?'okf':'badf');
+        inp.insertAdjacentHTML('afterend',good?'<span class="small vok">✓ Goed</span>':`<span class="small vfix">✗ → <b>${esc(F[k][2][0])}</b></span>`)};
+      const grade=k=>{if(G[k]!=null||!ins[k].value.trim())return;answered();o.qa.val[k]=ins[k].value;mark(k);if(G.every(x=>x!=null))finish();else saveRD()};
+      const go=()=>{const k=ins.findIndex((x,n)=>G[n]==null);if(k>=0)ins[k].focus()};
+      const finish=()=>{const all=G.every(Boolean);if(document.activeElement)document.activeElement.blur();
+        if(!rep)record(e,all,true);o.res.push([e,all,rep?1:0]);o.e=null;o.card=false;o.qa=null;lbl();saveRD();
+        /* the past-tense note for a wrong past, the participle note for a wrong perfectum (zich may be left out here) */
+        const H=[...new Set([].concat(G[1]&&G[2]?[]:vbHints(e,ins[G[1]?2:1].value+' zich',F[1][2][0],'i'),G[3]?[]:vbHints(e,ins[3].value+' zich',F[3][2][0],'p')))];
         $('.fb',box).innerHTML=fbBox(all?'good':'bad',all?'Goed zo!':'Not all four right.',`<p class="vforms">${esc(e.forms)}</p>`+(H.length?'<div class="x">'+H.map(h=>md(h)).join('')+'</div>':''));againBtn(o,e,$('.item',box));setAct('Next verb',next,true)};
+      const check=()=>{ins.forEach((x,k)=>grade(k));go()};
+      ins.forEach((inp,k)=>{inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();if(!inp.value.trim()){const n=ins.findIndex((x,m)=>m>k&&G[m]==null);if(n>=0)ins[n].focus();return}grade(k);go()}});
+        inp.addEventListener('focus',()=>ins.forEach((x,m)=>{if(m!==k)grade(m)}))});
+      if(qa)Object.entries(qa.val).forEach(([k,v])=>{ins[k].value=v;mark(+k)});
+      if(matchMedia('(pointer:fine)').matches)setTimeout(go,50);
       setAct('Check',check)};
     const againBtn=(o,e,el)=>{const cx=o.cx,b=document.createElement('button');b.type='button';b.className='chip vagain';let at=-1;
       const txt=()=>{b.textContent=at<0?'↻ Review again at the end of this round':'✓ Comes back at the end of this round · tap to undo';b.classList.toggle('on',at>=0);b.setAttribute('aria-pressed',at>=0)};txt();
