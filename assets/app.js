@@ -118,35 +118,40 @@ const noAu=()=>{try{return localStorage.getItem('nl:noau')===String(today())}cat
 const setNoAu=on=>{try{on?localStorage.setItem('nl:noau',String(today())):localStorage.removeItem('nl:noau')}catch(e){}};
 function runItems(root,items,opts){
   const queue=items.map(it=>({it,first:true}));let ok=0,n=0,i=0;const total=items.length;
-  const bar=()=>`<div class="ibar"><i style="width:${Math.round(100*Math.min(i,total)/total)}%"></i></div>`;
+  /* opts.count: "3 done · 7 left" (Alex, 2026-12-22); the open question counts as left until it is answered, skipped audio isn't counted.
+     opts.once: exactly these questions, a miss or a star doesn't repeat a card in the same batch */
+  const cnt=open=>{const L=queue.filter(q=>!(isAud(q.it)&&noAu())),rep=L.filter(q=>!q.first).length+(open&&!open.first?1:0),left=L.filter(q=>q.first).length+(open&&open.first?1:0);
+    return `${n} done · ${left} left${rep?` · ${rep} to try again`:''}`};
+  const bar=q=>`${opts.count?`<p class="icnt">${cnt(q)}</p>`:''}<div class="ibar"><i style="width:${Math.round(100*Math.min(i,total)/total)}%"></i></div>`;
   function next(){busyItem=false;if(!queue.length){opts.onDone&&opts.onDone([ok,n]);return}
     const q=queue.shift();if(isAud(q.it)&&noAu()){skip(q);return}render(q)}
   function skip(q){busyItem=false;stopAudio();if(q.first)i++;next()}
   function finish(q,res){busyItem=false;
     const it=q.it;if(q.first){n++;if(res.ok&&!res.typo)ok++;else if(res.ok&&res.typo)ok+=.5;/* a slip (shown and corrected) only counts as a mistake on word cards, where the spelling is what is being learnt (Alex, 2026-12-11) */
       logResult(it,res.ok&&(!res.typo||!(it.word||it._word)),opts)}
-    if(!res.ok&&opts.retry&&q.first)queue.push({it:altOf(it)||it,first:false});
+    if(!res.ok&&opts.retry&&!opts.once&&q.first)queue.push({it:altOf(it)||it,first:false});
     if(q.first)i++}
   /* every new question starts at normal speed (Alex, 2026-12-19) */
   function render(q){const it=q.it;busyItem=true;stopAudio();window.__curItem=it;slow=0;
     const ctx=it.ctx?`<blockquote class="ctx">${md(it.ctx)}</blockquote>`:'';
     const lines=(it.au&&it.au.length?`<div class="row"><button class="btn sm ghost" type="button" data-pl>${icoPlay} Listen</button>${speedBtn()}</div>`:'')+
       (isAud(it)?`<div class="row skipau"><button class="chip" type="button" data-skip>🔇 Skip: can't listen now</button><button class="chip" type="button" data-skipall>Skip all audio today</button></div>`:'');
-    root.innerHTML=bar()+`<div class="item">${q.first?'':'<p class="again">Try this one again</p>'}${it.kind?`<p class="kind">${esc(it.kind)}</p>`:''}${ctx}${lines}<div class="q">${md(it.q||'')}</div><div class="ans"></div><div class="fb" aria-live="polite"></div></div>`;
+    root.innerHTML=bar(q)+`<div class="item">${q.first?'':'<p class="again">Try this one again</p>'}${it.kind?`<p class="kind">${esc(it.kind)}</p>`:''}${ctx}${lines}<div class="q">${md(it.q||'')}</div><div class="ans"></div><div class="fb" aria-live="polite"></div></div>`;
     $$('[data-speed]').forEach(x=>x.classList.toggle('on',false));bindSpeed(root);const pl=$('[data-pl]',root);if(pl){pl.onclick=()=>playSeq(it.au,pl);if(it.t==='dict')setTimeout(()=>pl.click(),250)}
     const A=$('.ans',root),F=$('.fb',root);let answered=false;
     const sk1=$('[data-skip]',root),ska=$('[data-skipall]',root);if(sk1)sk1.onclick=()=>{if(!answered){answered=true;skip(q)}};if(ska)ska.onclick=()=>{if(!answered){answered=true;setNoAu(true);skip(q)}};
-    const done=(res,shown)=>{if(answered)return;answered=true;finish(q,res);
+    const recount=()=>{const c=$('.icnt',root);if(c)c.textContent=cnt()};
+    const done=(res,shown)=>{if(answered)return;answered=true;finish(q,res);recount();
       F.innerHTML=`<div class="fbx ${res.ok?(res.typo||res.note?'mid':'good'):'bad'}"><b>${res.ok?(res.typo?'Almost!':'Goed zo!'):'Niet helemaal.'}</b>${res.note?' '+md(res.note).replace(/^<p>|<\/p>$/g,''):''}${shown?'<div class="sol">'+shown+'</div>':''}${it.x?'<div class="x">'+md(it.x)+'</div>':''}</div>`;
       setAct('Continue',next,true);$$('input,textarea,button.opt,button.tok',A).forEach(e=>{e.disabled=true});
       if(opts.star||opts.less&&q.first){const fbx=$('.fbx',F),row=document.createElement('div');row.className='fbtns';const again={it,first:false};
         const mk=(cls,lab,on0,fn)=>{const b=document.createElement('button');b.type='button';b.className='chip '+cls+(on0?' on':'');b.setAttribute('aria-pressed',!!on0);b.textContent=lab(!!on0);
           b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';fn(on);paint(b,on,lab)};row.appendChild(b);return b};
         const paint=(b,on,lab)=>{b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);b.textContent=lab(on)};
-        const sLab=on=>on?'★ Starred: back in this batch, tomorrow, and more often after that':'☆ Star this card to practise it more';
+        const sLab=on=>on?(opts.once?'★ Starred: back tomorrow, and more often after that':'★ Starred: back in this batch, tomorrow, and more often after that'):'☆ Star this card to practise it more';
         const lLab=on=>on?'⤓ Less often: '+opts.less.what(it):'⤓ Show this less often';
         let sb=null,lb=null;
-        const setStar=on=>{opts.star.set(it,on);if(on)queue.splice(Math.min(3,queue.length),0,again);else{const j=queue.indexOf(again);if(j>=0)queue.splice(j,1)}};
+        const setStar=on=>{opts.star.set(it,on);if(opts.once)return;if(on)queue.splice(Math.min(3,queue.length),0,again);else{const j=queue.indexOf(again);if(j>=0)queue.splice(j,1)}recount()};
         if(opts.star&&opts.star.can(it))sb=mk('star',sLab,opts.star.is(it),on=>{if(on&&lb&&lb.getAttribute('aria-pressed')==='true'){opts.less.set(it,false);paint(lb,false,lLab)}setStar(on)});
         if(q.first&&opts.less&&opts.less.can(it))lb=mk('less',lLab,opts.less.is(it),on=>{if(on&&sb&&sb.getAttribute('aria-pressed')==='true'){setStar(false);paint(sb,false,sLab)}opts.less.set(it,on)});
         if(row.children.length)fbx.appendChild(row)}};
@@ -680,12 +685,12 @@ function viewReview(){setNav('review');ticking=true;AHEAD=false;SEEN.clear();
   const offerAhead=n=>{const k=aheadLeft();if(!k)return false;
     setAct(`Practise ${Math.min(n,k)}${batch?' more':' cards'} ahead of schedule`,()=>{AHEAD=true;const its=reviewBatch(n).map(it=>Object.assign(it,{_ahead:1}));if(!its.length){location.hash='#/';return}
       run(its,`Extra practice · ${its.length} cards that aren't due yet. A right answer doesn't change when a card comes back; a wrong one brings it back tomorrow.`)},true);return true};
-  const run=(its,label)=>{batch++;ticking=true;setAct(null);its.forEach(it=>{const k=keyOf(it);if(k)SEEN.add(k)});keepSeen();$('#rvn').textContent=label;$('#stk').textContent=stack();go(its);$('#run').scrollIntoView({behavior:'smooth',block:'start'})};
-  const go=its=>runItems($('#run'),its,{retry:true,review:reviewHook,star:STAR,less:LESS,onDone:s=>{tot[0]+=s[0];tot[1]+=s[1];const k=AHEAD?0:stillDue();ticking=false;
+  const run=(its,label)=>{batch++;ticking=true;setAct(null);its.forEach(it=>{const k=keyOf(it);if(k)SEEN.add(k)});keepSeen();$('#rvn').textContent=label;$('#stk').textContent=stack();go(its,true);$('#run').scrollIntoView({behavior:'smooth',block:'start'})};
+  const go=(its,once)=>runItems($('#run'),its,{retry:true,once,count:true,review:reviewHook,star:STAR,less:LESS,onDone:s=>{tot[0]+=s[0];tot[1]+=s[1];const k=AHEAD?0:stillDue();ticking=false;
     $('#run').innerHTML=`<p class="good-t">✓ ${AHEAD?'Extra practice done':batch>1?'Batch '+batch+' done':'Review done'}: ${Math.round(s[0])}/${s[1]} right first time${batch>1?` (today: ${Math.round(tot[0])}/${tot[1]})`:''}.</p>`+
       (k?`<p class="small mut">${k} card${k>1?'s':''} still due. Do 10 more now, or leave them: they come first next time.</p>`:`<p class="small mut">Nothing due left for today. You can keep practising cards ahead of schedule.</p>`)+`<p><a href="#/">Back to overview</a></p>`;
     $('#stk').textContent=stack();
-    if(k)setAct(`Do ${Math.min(10,k)} more (${k} still due)`,()=>{const nx=reviewBatch(10);if(!nx.length){location.hash='#/';return}run(nx,`Batch ${batch+1} · ${nx.length} cards.`)},true);
+    if(k)setAct(`Do ${Math.min(10,k)} more (${k} still due)`,()=>{const nx=reviewBatch(10);if(!nx.length){location.hash='#/';return}run(nx,`Batch ${batch+1} · ${nx.length} card${nx.length===1?'':'s'}. A miss comes back tomorrow, not again in this batch.`)},true);
     else if(!offerAhead(10))setAct('Back to overview',()=>{location.hash='#/'},true)}});
   $('#stk').textContent=stack();
   if(items.length){batch=1;items.forEach(it=>{const k=keyOf(it);if(k)SEEN.add(k)});keepSeen();go(items);return}
