@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Daily review batches: "Do 10 more" asks exactly the number it promises, also after misses and stars; the counter
-("3 done · 7 left") is right at every step; the first batch still repeats misses; skipped audio leaves the count.
+"""Daily review batches: "Do 10 more" asks the number it promises, then each miss one more time at the end (stars add none); the counter
+("3 done · 7 left") is right at every step; with nothing due, 10 cards ahead are offered; skipped audio leaves the count.
 Usage: ~/.venvs/studie/bin/python -I tools/test_review.py [http://localhost:8765] [phone|desktop]"""
 import re, sys, time
 from playwright.sync_api import sync_playwright
@@ -16,11 +16,12 @@ def nums(pg):
 
 def batch(pg, k, miss, star=False, skip=False, shot=None):
     """answer one batch of k cards; returns the number of questions asked (skipped audio not included)"""
-    asked = done = skipped = 0
+    asked = done = skipped = missed = 0
     while pg.locator("#run .item").count():
         d, l, r = nums(pg)
         again = pg.locator("#run .again").count()
         assert d == done and d + l + skipped == k, (d, l, r, done, k, skipped)
+        assert not again or l == 0, "repeats come after all the new questions"
         if skip and pg.locator("[data-skip]").count():
             skipped += 1; pg.click("[data-skip]"); continue
         it = pg.evaluate("window.__curItem"); wrong = miss(asked)
@@ -33,13 +34,14 @@ def batch(pg, k, miss, star=False, skip=False, shot=None):
         else:
             pg.fill(".ans .inp", "xyz fout" if wrong else it["a"][0]); pg.click("#act button")
         pg.wait_for_selector(".fbx")
-        asked += 1; done += not again
+        asked += 1; done += not again; missed += wrong and not again
         assert nums(pg)[0] == done, "counter must move as soon as the question is answered"
         if star and pg.locator(".fbx .chip.star").count():
             pg.click(".fbx .chip.star"); assert "this batch" not in pg.inner_text(".fbx .chip.star")
         if shot and asked == 3: pg.screenshot(path=shot)
         pg.click("#act button")
-    return asked, skipped
+    assert asked == done + missed, (asked, done, missed)
+    return asked, skipped, missed
 
 errs = []
 with sync_playwright() as p:
@@ -56,20 +58,22 @@ with sync_playwright() as p:
         mods = {"m01": {"step": 8, "done": now - 9 * 864e5, "ts": now}}
         pg.evaluate("s=>{localStorage.clear();localStorage.setItem('nl:state',JSON.stringify(s))}", {"mods": mods, "srs": srs})
         pg.goto(URL + "#/review"); pg.reload(); pg.wait_for_selector("#run .item")
-        first, _ = batch(pg, 40, lambda n: n % 8 == 3)
-        assert first > 40, "the first batch should still repeat misses"
+        first, _, ms = batch(pg, 40, lambda n: n % 8 == 3)
+        assert ms and first == 40 + ms
         seen = [first]; k = 40
         for j in range(8):
             lbl = pg.inner_text("#act button"); m = re.search(r"(?:Do|Practise) (\d+) more", lbl)
             assert m, lbl
             k = int(m.group(1)); pg.click("#act button"); pg.wait_for_selector("#run .item")
             shot = next((a for a in sys.argv if a.startswith("/") and j == 1), None)
-            asked, sk = batch(pg, k, lambda n: True, star=j != 1, skip=j == 0, shot=shot and f"{shot}/review-{name}.png")
-            assert asked + sk == k, f"{lbl}: asked {asked} + skipped {sk}"
+            asked, sk, ms = batch(pg, k, lambda n: True, star=j != 1, skip=j == 0, shot=shot and f"{shot}/review-{name}.png")
+            assert ms == k - sk and asked == 2 * ms, f"{lbl}: asked {asked}, skipped {sk}, missed {ms}"
             seen.append((lbl, asked, sk))
             if "ahead" in lbl: break
         assert "ahead" in lbl, "never reached the ahead-of-schedule batch"
         assert any(x[2] for x in seen[1:]), "no audio question was skipped"
+        pg.evaluate("localStorage.removeItem('nl:seen')"); pg.reload(); pg.wait_for_selector("#act button")
+        assert pg.inner_text("#act button").startswith("Practise 10 cards ahead"), pg.inner_text("#act button")
         ov = pg.evaluate("document.documentElement.scrollWidth - innerWidth"); assert ov <= 0, ov
         print(name, seen); pg.close()
     br.close()

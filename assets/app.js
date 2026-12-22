@@ -119,7 +119,7 @@ const setNoAu=on=>{try{on?localStorage.setItem('nl:noau',String(today())):localS
 function runItems(root,items,opts){
   const queue=items.map(it=>({it,first:true}));let ok=0,n=0,i=0;const total=items.length;
   /* opts.count: "3 done · 7 left" (Alex, 2026-12-22); the open question counts as left until it is answered, skipped audio isn't counted.
-     opts.once: exactly these questions, a miss or a star doesn't repeat a card in the same batch */
+     opts.once (extra batches): the only repeats are the misses, one time each, at the end; a star adds none */
   const cnt=open=>{const L=queue.filter(q=>!(isAud(q.it)&&noAu())),rep=L.filter(q=>!q.first).length+(open&&!open.first?1:0),left=L.filter(q=>q.first).length+(open&&open.first?1:0);
     return `${n} done · ${left} left${rep?` · ${rep} to try again`:''}`};
   const bar=q=>`${opts.count?`<p class="icnt">${cnt(q)}</p>`:''}<div class="ibar"><i style="width:${Math.round(100*Math.min(i,total)/total)}%"></i></div>`;
@@ -129,7 +129,7 @@ function runItems(root,items,opts){
   function finish(q,res){busyItem=false;
     const it=q.it;if(q.first){n++;if(res.ok&&!res.typo)ok++;else if(res.ok&&res.typo)ok+=.5;/* a slip (shown and corrected) only counts as a mistake on word cards, where the spelling is what is being learnt (Alex, 2026-12-11) */
       logResult(it,res.ok&&(!res.typo||!(it.word||it._word)),opts)}
-    if(!res.ok&&opts.retry&&!opts.once&&q.first)queue.push({it:altOf(it)||it,first:false});
+    if(!res.ok&&opts.retry&&q.first)queue.push({it:altOf(it)||it,first:false});
     if(q.first)i++}
   /* every new question starts at normal speed (Alex, 2026-12-19) */
   function render(q){const it=q.it;busyItem=true;stopAudio();window.__curItem=it;slow=0;
@@ -690,13 +690,13 @@ function viewReview(){setNav('review');ticking=true;AHEAD=false;SEEN.clear();
     $('#run').innerHTML=`<p class="good-t">✓ ${AHEAD?'Extra practice done':batch>1?'Batch '+batch+' done':'Review done'}: ${Math.round(s[0])}/${s[1]} right first time${batch>1?` (today: ${Math.round(tot[0])}/${tot[1]})`:''}.</p>`+
       (k?`<p class="small mut">${k} card${k>1?'s':''} still due. Do 10 more now, or leave them: they come first next time.</p>`:`<p class="small mut">Nothing due left for today. You can keep practising cards ahead of schedule.</p>`)+`<p><a href="#/">Back to overview</a></p>`;
     $('#stk').textContent=stack();
-    if(k)setAct(`Do ${Math.min(10,k)} more (${k} still due)`,()=>{const nx=reviewBatch(10);if(!nx.length){location.hash='#/';return}run(nx,`Batch ${batch+1} · ${nx.length} card${nx.length===1?'':'s'}. A miss comes back tomorrow, not again in this batch.`)},true);
+    if(k)setAct(`Do ${Math.min(10,k)} more (${k} still due)`,()=>{const nx=reviewBatch(10);if(!nx.length){location.hash='#/';return}run(nx,`Batch ${batch+1} · ${nx.length} card${nx.length===1?'':'s'}. Misses come back one time at the end.`)},true);
     else if(!offerAhead(10))setAct('Back to overview',()=>{location.hash='#/'},true)}});
   $('#stk').textContent=stack();
   if(items.length){batch=1;items.forEach(it=>{const k=keyOf(it);if(k)SEEN.add(k)});keepSeen();go(items);return}
   ticking=false;
   $('#run').innerHTML=nx||aheadLeft()?`<p>Nothing is due today, but you can still practise: the button below gives you the cards that are due soonest. <a href="#/">Back</a></p>`:`<p>Finish a module to fill your review deck. <a href="#/">Back</a></p>`;
-  offerAhead(20)}
+  offerAhead(10)}
 
 /* ----- word bank ----- */
 function viewWords(){setNav('words');const W=Object.values(S.srs).sort((a,b)=>a.nl.replace(ART,'').localeCompare(b.nl.replace(ART,'')));

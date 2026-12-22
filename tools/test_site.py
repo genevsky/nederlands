@@ -115,7 +115,7 @@ def main():
             while True:
                 k = int(re.search(r"(\d+) cards?", page.locator("#rvn").inner_text()).group(1))
                 assert k <= (40 if not batches else 10), (batches, k)
-                r = run_items(page, 200); assert not batches or r <= k, f"extra batch of {k} asked {r}"
+                r = run_items(page, 200); assert r <= 2 * k, f"batch of {k} asked {r}"
                 batches.append(k); n += r
                 lbl = page.locator("#act button").inner_text()
                 if "more" not in lbl or "ahead" in lbl: break  # due cards done; "ahead of schedule" is optional extra practice
