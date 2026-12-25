@@ -49,6 +49,7 @@ with sync_playwright() as p:
     for name in WANT:
         w, h = VPS[name]
         pg = br.new_page(viewport={"width": w, "height": h})
+        pg.set_default_timeout(8000)
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(URL)
         today = pg.evaluate("(()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)})()")
@@ -74,8 +75,30 @@ with sync_playwright() as p:
         assert any(x[2] for x in seen[1:]), "no audio question was skipped"
         pg.evaluate("localStorage.removeItem('nl:seen')"); pg.reload(); pg.wait_for_selector("#act button")
         assert pg.inner_text("#act button").startswith("Practise 10 cards ahead"), pg.inner_text("#act button")
+        # "Skip all audio today": held audio cards are never promised, and come back when audio is turned on
+        srs = {k: dict(v, due=today) for k, v in list(srs.items())[:8]}
+        for i, v in enumerate(srs.values()):
+            if i < 3: v.update(b=5, cz="", au="audio/x.m4a", due=today - 5)
+        pg.goto(URL + "#/words")
+        pg.evaluate("s=>{localStorage.clear();localStorage.setItem('nl:state',JSON.stringify(s))}", {"srs": srs, "vb": {"_def": {"d": today, "ts": now}}})
+        pg.goto("about:blank"); pg.goto(URL + "#/review"); pg.wait_for_selector("[data-skipall]"); pg.click("[data-skipall]")
+        asked = 0
+        while pg.locator("#run .item").count():
+            pg.fill(".ans .inp", pg.evaluate("window.__curItem.a[0]")); pg.click("#act button"); pg.click("#act button"); asked += 1
+        assert asked == 5, asked
+        t = pg.inner_text("#run"); b = pg.inner_text("#act button")
+        assert "3 audio questions" in t and "still due" not in t + b, (t, b)
+        pg.goto(URL + "#/"); pg.wait_for_selector(".card.rev"); t = pg.inner_text(".card.rev >> nth=0"); assert "3 audio" in t and t.strip().endswith("0"), t
+        pg.goto(URL + "#/review"); pg.wait_for_selector("#auon"); assert "3 audio" in pg.inner_text("#noau")
+        pg.click("#auon"); pg.wait_for_selector("#run .item"); assert nums(pg)[1] == 3, nums(pg)
         ov = pg.evaluate("document.documentElement.scrollWidth - innerWidth"); assert ov <= 0, ov
         print(name, seen); pg.close()
+    # day labels are right on both sides of Greenwich
+    for tz in ("America/New_York", "Europe/Amsterdam", "Pacific/Auckland"):
+        cx = br.new_context(timezone_id=tz); pg = cx.new_page(); pg.set_default_timeout(8000); pg.goto(URL + "#/activity")
+        pg.wait_for_selector(".cal .cd.now"); lab = pg.get_attribute(".cal .cd.now", "data-lab"); d = pg.evaluate("new Date().getDate()")
+        assert lab.split()[1] == str(d) and pg.inner_text(".cal .cd.now") == str(d), (tz, lab, d)
+        cx.close()
     br.close()
 assert not errs, errs
 print("ALL OK")

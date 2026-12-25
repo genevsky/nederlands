@@ -14,7 +14,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let AHEAD=false;const SEEN=new Set();/* review: practising ahead of schedule (see stillDue) */
 const DAYMS=864e5,today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAYMS);
-const dayDate=d=>new Date(d*DAYMS);
+const dayDate=d=>new Date(d*DAYMS);/* midnight UTC: read it with getUTC… only */
+const locDay=d=>{const t=dayDate(d);return new Date(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())};/* for fmt(): right in every time zone */
 const VER=window.NL_VER||'1';
 const view=$('#view');
 const C=window.CURRICULUM,CO=window.COURSE;
@@ -452,7 +453,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer()
 window.addEventListener('hashchange',checkVer);
 setTimeout(checkVer,3000);
 
-function viewHome(){setNav('home');const nm=nextModule(),due=dueErrs().length+dueWords().length;const wk=weekMins(),st=streak();
+function viewHome(){setNav('home');const nm=nextModule(),due=askable([...dueErrs(),...dueWords()]).length,held=heldAu();const wk=weekMins(),st=streak();
   const d0=today(),dow=(new Date().getDay()+6)%7;const strip=[0,1,2,3,4,5,6].map(k=>{const d=d0-dow+k,s=S.days[d]||0;return`<div class="dd${s>=60?' on':''}${d===d0?' now':''}"><span>${['M','T','W','T','F','S','S'][k]}</span><i></i></div>`}).join('');
   const doneN=Object.values(S.mods).filter(m=>m.done).length;
   let h=`<section class="hero"><p class="eyebrow">Nederlands · A2 → B2</p><h1>${greet()}</h1>
@@ -461,7 +462,7 @@ function viewHome(){setNav('home');const nm=nextModule(),due=dueErrs().length+du
   if(nm){const id=nm.id,m=S.mods[id];const dt=planDate(nm.slot);
     h+=`<a class="card next" href="#/m/${id}"><p class="eyebrow">${m&&m.step?'Continue':nm.les?'Next: grammar lesson':'Next module'} · ${fmt(dt)}</p><h2><span class="num">${lab(nm)}</span> ${esc(nm.title)}</h2><p class="mut">${esc(nm.en)} · ${esc(nm.gram)}</p><span class="btn go">${m&&m.step?'Resume':'Start'} · ~${nm.les?15:20} min</span></a>`}
   else h+=`<div class="card"><h2>All built modules done 🎉</h2><p class="mut">The next module appears on its planned day. Keep your words fresh with the daily review.</p></div>`;
-  h+=`<a class="card rev" href="#/review"><div><h3>Daily review</h3><p class="mut small">${due?due+' cards due: words + your past mistakes':'Nothing due today. Tap to practise ahead of schedule.'}</p></div><span class="badge${due?'':' zero'}">${due}</span></a>`;
+  h+=`<a class="card rev" href="#/review"><div><h3>Daily review</h3><p class="mut small">${due?due+' cards due: words + your past mistakes':held?'🔇 '+heldTxt(held)+'.':'Nothing due today. Tap to practise ahead of schedule.'}</p></div><span class="badge${due?'':' zero'}">${due}</span></a>`;
   {const V=Object.entries(S.vb||{}).filter(([k])=>k[0]!=='_').map(([k,r])=>r),sol=V.filter(r=>r.lv>=3&&!r.mr&&r.st>=2).length;
    h+=`<a class="card rev" href="#/verbs"><div><h3>Werkwoorden: verb drill</h3><p class="mut small">Any time: every verb so far, in the imperfectum and the perfectum${V.length?` · ${V.length} practised, ${sol} solid`:''}.</p></div><span class="badge zero">🔁</span></a>`}
   CO.phases.forEach(p=>{const mods=C.filter(c=>c.ph===p.id);const dn=mods.filter(c=>(S.mods[c.id]||{}).done).length;
@@ -483,12 +484,12 @@ function viewActivity(){setNav('');const A=activeDays(),d0=today(),fin={};
   const block=([y,m])=>{const start=Math.round(Date.UTC(y,m,1)/DAYMS),n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
     const days=[...Array(n).keys()].map(k=>start+k),act=days.filter(d=>lvl(d)),sec=act.reduce((a,d)=>a+(S.days[d]||0),0);
     const cells=Array(lead).fill('<span class="cd pad"></span>').concat(days.map(d=>{const f=fin[d];
-      const lb=fmt(dayDate(d))+(lvl(d)?' · '+mins(S.days[d])+' min':' · no practice')+(f?' · finished '+f.join(', '):'');
+      const lb=fmt(locDay(d))+(lvl(d)?' · '+mins(S.days[d])+' min':' · no practice')+(f?' · finished '+f.join(', '):'');
       return `<button type="button" class="cd l${lvl(d)}${d===d0?' now':''}${f?' fin':''}${d>d0?' fut':''}" data-lab="${esc(lb)}" aria-label="${esc(lb)}">${dayDate(d).getUTCDate()}</button>`})).join('');
     return `<section class="cal"><h2>${MONTHS[m]} ${y}</h2><p class="small mut">${act.length} day${act.length===1?'':'s'} · ${hm(sec)}</p>
       <div class="cgrid">${['ma','di','wo','do','vr','za','zo'].map(w=>`<span class="cw">${w}</span>`).join('')}${cells}</div><p class="cday small" aria-live="polite">Tap a day for details.</p></section>`};
   view.innerHTML=`<div class="card"><p class="eyebrow">Your practice</p><h1>Calendar</h1>
-    <p>${A.length?`<b>${A.length} day${A.length===1?'':'s'} practised</b> since ${fmt(dayDate(A[0]))} · ${hm(tot)} in total.`:'No practice yet: finish a session or a review and it shows up here.'}</p>
+    <p>${A.length?`<b>${A.length} day${A.length===1?'':'s'} practised</b> since ${fmt(locDay(A[0]))} · ${hm(tot)} in total.`:'No practice yet: finish a session or a review and it shows up here.'}</p>
     <p class="small mut">A day counts from one minute of practice in a session or the review.</p>
     <div class="clegend small"><span><i class="cd l1"></i>under 15 min</span><span><i class="cd l2"></i>15–44 min</span><span><i class="cd l3"></i>45 min or more</span><span><i class="cd fin"></i>finished a session</span></div>
     ${months.map(block).join('')}<a class="btn" href="#/">Back</a></div>`;
@@ -659,9 +660,15 @@ function bindGloss(root){$$('.gl',root).forEach(b=>b.onclick=e=>{e.stopPropagati
    cards ahead of schedule, soonest-due first, each at most once per visit. A right answer leaves its schedule alone;
    a wrong one sends it back to tomorrow, like any mistake. */
 const keyOf=it=>it._err?it.id:it._gram?'g:'+it._gram:it._word?'w:'+it._word:null;
-const stillDue=()=>{const a=AHEAD;AHEAD=false;const n=dueErrs().length+dueGram().length+dueWords().length+strandItems(9).length;AHEAD=a;return n};
+/* with "Skip all audio today" on, audio cards stay due but can't be asked: never count them as cards you can do now
+   (Alex, 2026-12-25: "3 still due", but the batch was empty). stillDue = can be asked now; heldAu = due, waiting for audio */
+const askable=L=>noAu()?L.filter(it=>!isAud(it)):L;
+const dueAll=()=>{const a=AHEAD;AHEAD=false;const L=[...dueErrs(),...dueGram(),...dueWords(),...strandItems(9)];AHEAD=a;return L};
+const stillDue=()=>askable(dueAll()).length;
+const heldAu=()=>noAu()?dueAll().filter(isAud).length:0;
+const heldTxt=n=>`${n} audio question${n===1?' is':'s are'} skipped today and stay${n===1?'s':''} due`;
 function reviewBatch(n){const eDue=x=>(S.errs[x.id]||{}).due||0,sf=x=>(cardOf(x)||{}).star?0:1,sfirst=L=>L.sort((a,b)=>sf(a)-sf(b));
-  const E=dueErrs().sort((a,b)=>sf(a)-sf(b)||eDue(a)-eDue(b)||b._n-a._n),G=sfirst(dueGram()),W=sfirst(dueWords());
+  const E=askable(dueErrs()).sort((a,b)=>sf(a)-sf(b)||eDue(a)-eDue(b)||b._n-a._n),G=sfirst(askable(dueGram())),W=sfirst(askable(dueWords()));
   const st=strandItems(2,G.map(g=>g._gid)),ne=Math.min(E.length,Math.round(n*.4)),ng=Math.min(G.length,Math.max(0,Math.round(n*.25)-st.length));
   const errs=E.splice(0,ne),gram=G.splice(0,ng).concat(st);let words=W.splice(0,Math.max(0,n-errs.length-gram.length));
   let room=n-errs.length-gram.length-words.length;
@@ -675,27 +682,28 @@ function viewReview(){setNav('review');ticking=true;AHEAD=false;SEEN.clear();
   try{const r=JSON.parse(localStorage.getItem('nl:seen')||'{}');if(r.d===today())(r.k||[]).forEach(k=>SEEN.add(k))}catch(e){}
   const keepSeen=()=>{try{localStorage.setItem('nl:seen',JSON.stringify({d:today(),k:[...SEEN]}))}catch(e){}};
   const items=reviewBatch(40),left=stillDue()-items.length;
-  const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.entries(S.gram).filter(([k])=>k[0]!=='_').map(([k,g])=>g.due)).sort((a,b)=>a-b)[0];
-  const intro=items.length?`${items.length} card${items.length===1?'':'s'}${left>0?` · ${left} more due after these (you can do them in batches of 10, or leave them for next time)`:''}.`:`Nothing due right now${nx?' (next cards: '+fmt(dayDate(nx))+')':''}.${movedOn(today())?' You started a session or the verb drill today, so today\'s cards moved to the next three days.':''}`;
-  view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut" id="rvn">${intro}</p><p class="small stk" id="stk"></p>${noAu()?'<p class="small mut" id="noau">🔇 Audio questions are skipped today; they stay due. <button class="chip" type="button" id="auon">Turn audio back on</button></p>':''}<div id="run"></div><p class="small mut rvhelp">Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble; a bit later if you still knew them after a delay); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks). Every day there is also one perfectum and one past-tense question, from everything you've done so far. A new session's words are spread over the next three days.</p></div>`;
-  let tot=[0,0],batch=0;{const ao=$("#auon");if(ao)ao.onclick=()=>{setNoAu(false);viewReview()}}
+  const nx=Object.values(S.srs).map(w=>w.due).concat(Object.values(S.errs).filter(e=>!e.res||isCheck(e)).map(e=>e.due),Object.entries(S.gram).filter(([k])=>k[0]!=='_').map(([k,g])=>g.due)).filter(x=>x>today()).sort((a,b)=>a-b)[0];
+  const intro=items.length?`${items.length} card${items.length===1?'':'s'}${left>0?` · ${left} more due after these (you can do them in batches of 10, or leave them for next time)`:''}.`:`Nothing due right now${nx?' (next cards: '+fmt(locDay(nx))+')':''}.${movedOn(today())?' You started a session or the verb drill today, so today\'s cards moved to the next three days.':''}`;
+  view.innerHTML=`<div class="card"><p class="eyebrow">Spaced repetition</p><h1>Daily review</h1><p class="small mut" id="rvn">${intro}</p><p class="small stk" id="stk"></p>${noAu()?'<p class="small mut" id="noau">🔇 '+(heldAu()?heldTxt(heldAu()):'Audio questions are skipped today; they stay due')+'. <button class="chip" type="button" id="auon">Turn audio back on</button></p>':''}<div id="run"></div><p class="small mut rvhelp">Words and grammar topics return after about 1, 3, 7, 14, 30… days when you know them (sooner if they gave you trouble; a bit later if you still knew them after a delay); a mistake sends them back to tomorrow. Mistakes leave the deck after two correct answers on different days, then come back twice more as a check (after about 2 and 6 weeks). Every day there is also one perfectum and one past-tense question, from everything you've done so far. A new session's words are spread over the next three days.</p></div>`;
+  const auOn=()=>{setNoAu(false);viewReview()};
+  let tot=[0,0],batch=0;{const ao=$("#auon");if(ao)ao.onclick=auOn}
   const aheadLeft=()=>{const a=AHEAD;AHEAD=true;const n=dueErrs().length+dueGram().length+dueWords().length;AHEAD=a;return n};
   const deckN=()=>{const k=[...SEEN];SEEN.clear();const n=aheadLeft();k.forEach(x=>SEEN.add(x));return n};
-  const stack=()=>{const n=deckN(),l=aheadLeft(),a0=AHEAD;AHEAD=false;/* the two daily tense questions aren't stack cards */const dd=stillDue()-strandItems(9).length;AHEAD=a0;return `Due today: ${dd} · Whole stack: ${n} card${n===1?'':'s'}, ${l} not practised yet today.`};
-  const offerAhead=n=>{const k=aheadLeft();if(!k)return false;
+  const stack=()=>{const n=deckN(),l=aheadLeft(),a0=AHEAD;AHEAD=false;/* the two daily tense questions aren't stack cards */const dd=stillDue()-strandItems(9).length;AHEAD=a0;const ha=heldAu();return `Due today: ${dd}${ha?` (+ ${ha} audio, skipped)`:''} · Whole stack: ${n} card${n===1?'':'s'}, ${l} not practised yet today.`};
+  const offerAhead=n=>{const a=AHEAD;AHEAD=true;const k=askable([...dueErrs(),...dueGram(),...dueWords()]).length;AHEAD=a;if(!k)return false;
     setAct(`Practise ${Math.min(n,k)}${batch?' more':' cards'} ahead of schedule`,()=>{AHEAD=true;const its=reviewBatch(n).map(it=>Object.assign(it,{_ahead:1}));if(!its.length){location.hash='#/';return}
       run(its,`Extra practice · ${its.length} cards that aren't due yet. A right answer doesn't change when a card comes back; a wrong one brings it back tomorrow.`)},true);return true};
   const run=(its,label)=>{batch++;ticking=true;setAct(null);its.forEach(it=>{const k=keyOf(it);if(k)SEEN.add(k)});keepSeen();$('#rvn').textContent=label;$('#stk').textContent=stack();go(its,true);$('#run').scrollIntoView({behavior:'smooth',block:'start'})};
   const go=(its,once)=>runItems($('#run'),its,{retry:true,once,count:true,review:reviewHook,star:STAR,less:LESS,onDone:s=>{tot[0]+=s[0];tot[1]+=s[1];const k=AHEAD?0:stillDue();ticking=false;
     $('#run').innerHTML=`<p class="good-t">✓ ${AHEAD?'Extra practice done':batch>1?'Batch '+batch+' done':'Review done'}: ${Math.round(s[0])}/${s[1]} right first time${batch>1?` (today: ${Math.round(tot[0])}/${tot[1]})`:''}.</p>`+
-      (k?`<p class="small mut">${k} card${k>1?'s':''} still due. Do 10 more now, or leave them: they come first next time.</p>`:`<p class="small mut">Nothing due left for today. You can keep practising cards ahead of schedule.</p>`)+`<p><a href="#/">Back to overview</a></p>`;
-    $('#stk').textContent=stack();
+      (k?`<p class="small mut">${k} card${k>1?'s':''} still due. Do ${k>10?'10 more':k>1?'them':'it'} now, or leave ${k>1?'them: they come':'it: it comes'} first next time.</p>`:`<p class="small mut">${heldAu()?'Nothing else is due today.':'Nothing due left for today.'} You can keep practising cards ahead of schedule.</p>`)+(heldAu()?`<p class="small mut" id="held">🔇 ${heldTxt(heldAu())}. <button class="chip" type="button" id="auon2">Turn audio on and do ${heldAu()===1?'it':'them'} now</button></p>`:'')+`<p><a href="#/">Back to overview</a></p>`;
+    $('#stk').textContent=stack();{const b=$('#auon2');if(b)b.onclick=auOn}
     if(k)setAct(`Do ${Math.min(10,k)} more (${k} still due)`,()=>{const nx=reviewBatch(10);if(!nx.length){location.hash='#/';return}run(nx,`Batch ${batch+1} · ${nx.length} card${nx.length===1?'':'s'}. Misses come back one time at the end.`)},true);
     else if(!offerAhead(10))setAct('Back to overview',()=>{location.hash='#/'},true)}});
   $('#stk').textContent=stack();
   if(items.length){batch=1;items.forEach(it=>{const k=keyOf(it);if(k)SEEN.add(k)});keepSeen();go(items);return}
   ticking=false;
-  $('#run').innerHTML=nx||aheadLeft()?`<p>Nothing is due today, but you can still practise: the button below gives you the cards that are due soonest. <a href="#/">Back</a></p>`:`<p>Finish a module to fill your review deck. <a href="#/">Back</a></p>`;
+  $('#run').innerHTML=nx||aheadLeft()?`<p>${heldAu()?'Nothing else is due today':'Nothing is due today'}, but you can still practise: the button below gives you the cards that are due soonest. <a href="#/">Back</a></p>`:`<p>Finish a module to fill your review deck. <a href="#/">Back</a></p>`;
   offerAhead(10)}
 
 /* ----- word bank ----- */
